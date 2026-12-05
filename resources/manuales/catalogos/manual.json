@@ -1,0 +1,359 @@
+{
+  "slug": "catalogos",
+  "titulo": "Los catálogos: lo que se llena primero",
+  "subtitulo": "Sin catálogos, ninguna otra pantalla da resultados correctos",
+  "audiencia": "perfil",
+  "perfiles": [
+    "admin",
+    "almacen",
+    "jefa-enfermeria"
+  ],
+  "version": "2026-10-20",
+  "resumen": "Un catálogo es una lista que el sistema usa para todo lo demás: los servicios que ofrece el hospital y su precio, los departamentos, los quirófanos y consultorios, los convenios, los cargos hospitalarios, los insumos y medicamentos, los proveedores y los médicos. Si un servicio no está en el catálogo, no se puede agendar, ni cobrar, ni reportar, y no se arregla después escribiéndolo a mano. Por eso este cuadernillo va primero: es el orden en que se llena el sistema. Las pestañas de «Catálogos» las edita el administrador; almacén mantiene el catálogo de materiales y los proveedores, y la jefatura de enfermería consulta aquí cómo está armado lo que usa su personal.",
+  "flujo": {
+    "recibe_de": "De la dirección del hospital: qué servicios se ofrecen, a qué precio, con quién hay convenio y qué salas, consultorios y departamentos existen.",
+    "entrega_a": "A TODAS las demás áreas. Admisión, urgencias, quirófano, piso, farmacia, almacén, caja y los reportes leen de aquí."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Servicios y precios",
+      "ruta": "Menú → Catálogos → pestaña «Catálogo de Servicios»",
+      "descripcion": "La lista de todo lo que el hospital cobra: cirugías, consultas, estudios de laboratorio, procedimientos de hemodinamia, sesiones, atención de urgencias. Cada renglón trae su modalidad o departamento, a qué agenda va, si requiere nota del médico, su precio general SIN IVA y el porcentaje de puntos. Es el primer catálogo que se llena, porque la agenda, la Lista de Trabajo y el cobro sólo ofrecen lo que esté aquí.",
+      "pasos": [
+        "En el menú de la izquierda haga clic en «Catálogos». Abre en la pestaña «Catálogo de Servicios».",
+        "Para agregar uno, haga clic en el botón azul de arriba a la derecha «+ Nuevo Servicio».",
+        "Escriba el nombre del procedimiento tal como debe salir en el impreso y en la factura, y elija su modalidad o departamento.",
+        "Marque «Es QX (se programa en quirófano)» SÓLO si se programa en quirófano: marcado aparece únicamente en AgendaQX; sin marcar, únicamente en Consulta Externa. El servidor rechaza la agenda equivocada.",
+        "Marque «¿Requiere nota / reporte?» si el médico debe dejar nota o reporte del procedimiento.",
+        "«Puntos % (Tarjeta Cliente Frecuente)»: el porcentaje que acumula el paciente. Ponga 0 si ese servicio no debe dar puntos.",
+        "En «Precios por Dependencia / Convenio» escriba el precio SIN IVA de cada convenio. El IVA del 16 % lo calcula el sistema al cobrar: no lo sume usted.",
+        "En «Material necesario» agregue los insumos que consume el servicio con su cantidad: con eso se prellena la pestaña de insumos del procedimiento.",
+        "Deje marcado «Servicio activo» y haga clic en «Guardar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La cirugía no aparece en AgendaQX.",
+          "solucion": "Le falta «Es QX (se programa en quirófano)». Edite el servicio con el lápiz, márquelo y guarde."
+        },
+        {
+          "problema": "El precio sale distinto al cobrar.",
+          "solucion": "El precio del catálogo es SIN IVA y cada convenio tiene el suyo. Revise la columna del convenio con el que se está cobrando."
+        },
+        {
+          "problema": "Ya no ofrecemos ese servicio, ¿lo borro?",
+          "solucion": "No lo borre: quítele «Servicio activo». Deja de ofrecerse y los cobros y reportes viejos siguen cuadrando."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Modo de cobro: paquete o cuenta desglosada",
+      "ruta": "Catálogos → Catálogo de Servicios → lápiz «Editar servicio» → «Modo de cobro»",
+      "descripcion": "Cada servicio se cobra de una de dos formas. «Paquete (precio de lista)»: un precio cerrado por convenio. «Cuenta desglosada (consumo + cargos hospitalarios)»: se cobra lo que de verdad se usó (insumos y medicamentos registrados en el procedimiento) más los cargos hospitalarios de la plantilla del servicio (día-cama, uso de quirófano, recuperación…), cada concepto con su propio IVA. Los medicamentos van sin IVA. El cambio de modo lo hace sólo el administrador y aplica a los procedimientos que aún no se cobran; queda registrado en la bitácora.",
+      "pasos": [
+        "En «Catálogo de Servicios», haga clic en el lápiz del servicio.",
+        "Baje hasta «Modo de cobro» y elija «Paquete» o «Cuenta desglosada».",
+        "Si es cuenta desglosada, en «Cargos hospitalarios (lo que la cuenta cobra y no es insumo)» elija cada cargo de la plantilla con su cantidad.",
+        "Haga clic en «Guardar».",
+        "En caja, al cobrar ese procedimiento, aparece el bloque «Cuenta desglosada» con el botón «Cargar cargos de la cirugía», como en la captura."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "En caja no aparece el botón «Cargar cargos de la cirugía».",
+          "solucion": "El servicio está en modo paquete o su plantilla no tiene cargos activos. Revise el modo de cobro y la lista de cargos del servicio."
+        },
+        {
+          "problema": "No me deja cambiar el modo de cobro.",
+          "solucion": "Sólo el administrador puede cambiarlo. Pídaselo: el cambio queda en la bitácora con su usuario."
+        },
+        {
+          "problema": "Un procedimiento ya cobrado salió con el modo viejo.",
+          "solucion": "Es correcto: el modo nuevo sólo aplica a lo que todavía no se cobra. Lo cobrado no se modifica."
+        }
+      ]
+    },
+    {
+      "id": "cap-12",
+      "titulo": "Cargos hospitalarios",
+      "ruta": "Menú → Catálogos → pestaña «Cargos hospitalarios»",
+      "descripcion": "Lo que la cuenta del paciente cobra y no es insumo: día-cama, uso de quirófano por hora, sala de recuperación, oxígeno, monitoreo, máquina de anestesia, bultos de ropa. Cada cargo tiene su precio SIN IVA y su tasa de IVA. Qué cargos lleva cada servicio se define en su ficha (capítulo anterior).",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Cargos hospitalarios».",
+        "Para agregar uno, haga clic en el botón azul «+ Nuevo cargo».",
+        "Escriba el nombre, el «Precio sin IVA» y el «IVA (%)».",
+        "Deje marcado «Se ofrece en plantillas y cuentas nuevas» y guarde.",
+        "Después agréguelo a la plantilla de los servicios que lo usan."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El cargo no aparece al cobrar.",
+          "solucion": "Revise que esté activo («Se ofrece en plantillas y cuentas nuevas») y que el servicio esté en cuenta desglosada."
+        },
+        {
+          "problema": "Cambié el precio y una cuenta abierta conserva el anterior.",
+          "solucion": "Los cargos ya cargados en una cuenta conservan su precio. Si debe corregirse, anule el renglón en la cuenta con su motivo y agréguelo de nuevo."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Convenios y dependencias",
+      "ruta": "Menú → Catálogos → pestaña «Convenios y Dependencias»",
+      "descripcion": "Con quién tiene convenio el hospital: aseguradoras, empresas, instituciones (IMSS, ISSSTE, Pensiones). «Público en General» es el paciente que paga por su cuenta y siempre debe existir. Cada convenio tiene su tipo de paciente, contraparte, vigencia y sus propios precios por servicio.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Convenios y Dependencias».",
+        "Haga clic en el botón azul de arriba a la derecha «+ Nueva Dependencia».",
+        "Escriba el nombre de la institución, elija el tipo de paciente (Particular, Convenio o Aseguradora), el contacto y las fechas de inicio y fin del convenio.",
+        "Deje marcado «Institución Activa» y guarde.",
+        "Enseguida capture sus precios en cada servicio del «Catálogo de Servicios»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Di de alta el convenio y los precios salen en cero.",
+          "solucion": "Un convenio nuevo nace sin precios: hay que capturarlos servicio por servicio en «Precios por Dependencia / Convenio»."
+        },
+        {
+          "problema": "El convenio ya terminó.",
+          "solucion": "No lo borre: quítele «Institución Activa». El histórico de cobros con ese convenio sigue cuadrando."
+        }
+      ]
+    },
+    {
+      "id": "cap-13",
+      "titulo": "Modalidades y departamentos",
+      "ruta": "Menú → Catálogos → pestaña «Modalidades / Departamentos»",
+      "descripcion": "Las modalidades definen los departamentos y procedimientos del hospital: Cirugía, Consulta Externa, Hemodinamia, Hemodiálisis, Laboratorio Clínico, Maternidad, Medicina Nuclear, Oncología / Quimioterapia, Rehabilitación, Urgencias. Es el catálogo base del que cuelgan los servicios y los equipos, y es como se agrupan los reportes por departamento.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Modalidades / Departamentos».",
+        "Revise cuántos servicios y equipos tiene cada departamento.",
+        "Para agregar uno, haga clic en «+ Nueva Modalidad», escriba nombre y código corto, y guarde.",
+        "Para dejar de usar uno, edítelo con el lápiz y desactívelo; no lo borre si ya tiene servicios."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un servicio no sale en el reporte de su departamento.",
+          "solucion": "Revise la modalidad que tiene el servicio en el «Catálogo de Servicios»: el reporte agrupa por ese dato."
+        },
+        {
+          "problema": "No me deja borrar un departamento.",
+          "solucion": "Tiene servicios o equipos ligados. Desactívelo en lugar de borrarlo."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Unidades, quirófanos y equipo quirúrgico",
+      "ruta": "Menú → Catálogos → pestañas «Unidades», «Quirófanos», «Equipos y Salas», «Cirujanos», «Anestesiólogos» y «Enfermería»",
+      "descripcion": "Las unidades son las sedes del hospital; los quirófanos son las salas donde se programa en AgendaQX. Si no hay quirófano activo, la agenda no tiene dónde poner la cirugía. En «Equipos y Salas» se registran los equipos (con su quirófano, número de serie y si es de «Primera necesidad para el quirófano»: un equipo así fuera de servicio, como la máquina de anestesia, bloquea la sala). Las pestañas «Cirujanos», «Anestesiólogos» y «Enfermería» son el equipo que se ofrece al programar una cirugía; cada persona se puede vincular a su cuenta del sistema y cargar su firma autógrafa en PNG para los impresos.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Quirófanos». Cada sala lleva su código corto, que es lo que se ve en la agenda.",
+        "Para agregar una sala, haga clic en «+ Nuevo Quirófano», asígnela a su unidad y déjela activa.",
+        "En «Equipos y Salas» registre los equipos con «+ Nuevo Equipo / Sala». Si marca el equipo como «Primera necesidad para el quirófano» y queda «Fuera de servicio», esa sala deja de admitir cirugías.",
+        "En «Cirujanos», «Anestesiólogos» y «Enfermería» dé de alta al equipo quirúrgico con su cédula y déjelo «Activo (aparece en los selects de AgendaQX)».",
+        "Use «+ Nueva Unidad» sólo si el hospital abre otra sede: cada unidad separa lo que ve cada quien."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "AgendaQX sale sin columnas.",
+          "solucion": "No hay quirófanos activos en la unidad elegida. Revise esta pestaña y el selector de unidad de la barra de arriba."
+        },
+        {
+          "problema": "El anestesiólogo no aparece al programar.",
+          "solucion": "Revise en la pestaña «Anestesiólogos» que esté activo."
+        },
+        {
+          "problema": "El quirófano no admite cirugías.",
+          "solucion": "Algún equipo crítico de esa sala está «Fuera de servicio» en «Equipos y Salas». Corrija el estado cuando el equipo regrese."
+        }
+      ]
+    },
+    {
+      "id": "cap-14",
+      "titulo": "Consultorios de Consulta Externa",
+      "ruta": "Menú → Catálogos → pestaña «Consultorios»",
+      "descripcion": "Los consultorios donde se atiende la Consulta Externa. Cada consultorio es una agenda. Los médicos que lo usan se asignan desde «Menú → Médicos» (un consultorio puede compartirse entre varios médicos). La pantalla indica cuántos consultorios hay de los permitidos.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Consultorios».",
+        "Para agregar uno, haga clic en el botón azul «+ Nuevo Consultorio», escriba el nombre (por ejemplo «Consultorio 101») y guarde.",
+        "Para asignar médicos, vaya a «Menú → Médicos», abra la ficha del médico y elija su consultorio.",
+        "Para retirarlo, edítelo y desactívelo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El consultorio no aparece al dar una cita.",
+          "solucion": "Revise que esté «Activo» en esta pestaña."
+        },
+        {
+          "problema": "Dice «Sin médico asignado».",
+          "solucion": "La asignación se hace desde la ficha del médico en «Menú → Médicos», no desde aquí."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Categorías de producto y la clasificación COFEPRIS",
+      "ruta": "Menú → Catálogos → pestaña «Categorías de producto»",
+      "descripcion": "Antes de capturar insumos hay que decir en qué cajones van. Son dos niveles: el nivel 1 dice QUÉ ES el producto (Medicamento, Material de curación, Material quirúrgico, Vía aérea y oxígeno…) y el nivel 2 dice PARA QUÉ SIRVE (antibióticos, soluciones y electrolitos, suturas, urgencias de carro rojo…). Una categoría marcada como «medicamento» enciende en Inventarios los campos clínicos: genérico, concentración, fracción COFEPRIS del artículo 226 y caducidad. Si el cajón está mal, esos campos no aparecen y el medicamento controlado no entra al libro de control.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Categorías de producto».",
+        "El sistema ya trae las categorías canónicas, iguales en todos los sistemas para poder comparar consumos. Normalmente no hay que crear ninguna.",
+        "Si de verdad falta una, use «+ Nueva categoría» (nivel 1) o «+ Nueva subcategoría» (nivel 2), arriba a la derecha.",
+        "Marque «medicamento» sólo en las categorías que lo sean.",
+        "Las categorías no se borran: se desactivan, porque el consumo histórico las sigue usando."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Al dar de alta un medicamento no me pide la fracción COFEPRIS.",
+          "solucion": "La categoría elegida no está marcada como «medicamento». Corrija la categoría del producto en Inventarios."
+        },
+        {
+          "problema": "La pantalla dice que no hay categorías.",
+          "solucion": "Avise de inmediato: el catálogo base no se sembró y todos los insumos quedarían «Sin clasificar»."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Insumos y medicamentos: el catálogo de materiales",
+      "ruta": "Menú → Inventarios → pestaña «Catálogo de Materiales»",
+      "descripcion": "Aquí vive cada insumo y medicamento con su clasificación, proveedor, marca, unidad de medida, presentación, precio unitario de compra, precio de venta, existencia disponible, lo utilizado en el periodo, cantidad mínima y caducidad. El «Precio venta» normalmente no se captura: se calcula del costo por el factor del hospital (por ejemplo ×1.4) y se muestra debajo; si se fija a mano, dice «manual». Los medicamentos se cobran sin IVA.",
+      "pasos": [
+        "En el menú, haga clic en «Inventarios» y luego en la pestaña «Catálogo de Materiales».",
+        "Haga clic en el botón azul «Nuevo Material», arriba a la derecha.",
+        "Escriba el nombre, elija la categoría (capítulo anterior) y el proveedor.",
+        "Capture la unidad de medida (pieza, frasco, paquete) y la presentación tal como viene la caja.",
+        "Escriba el precio unitario de compra. El precio de venta aparece solo, con el factor debajo.",
+        "Ponga la cantidad mínima: al bajar de ahí, el producto aparece en «Stock crítico».",
+        "Si es medicamento, capture genérico, concentración, fracción COFEPRIS y caducidad.",
+        "Guarde. La existencia se mete con «Entrada Stock», no editando el catálogo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El producto aparece «Sin clasificar».",
+          "solucion": "No se le eligió categoría. Edítelo y asígnela: sin eso no cuenta bien en los reportes de consumo."
+        },
+        {
+          "problema": "Capturé el material pero la existencia sigue en cero.",
+          "solucion": "Dar de alta sólo lo mete al catálogo. La existencia entra por «Entrada Stock», que además registra lote y caducidad."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Proveedores",
+      "ruta": "Menú → Proveedores",
+      "descripcion": "La ficha de cada proveedor: datos generales y de facturación, datos bancarios, qué vende y qué se le ha comprado. Arriba de la ficha se ven órdenes, total comprado, facturas y lo que está por pagar. Los datos bancarios sólo los ve quien tiene permiso.",
+      "pasos": [
+        "En el menú, haga clic en «Proveedores».",
+        "Haga clic en el botón azul de arriba a la derecha «+ Nuevo proveedor».",
+        "Capture nombre comercial, razón social, contacto, teléfono, correo, RFC, régimen fiscal y días de crédito.",
+        "Use las pestañas de la ficha: «Generales y facturación», «Datos bancarios», «Qué vende» y «Compras realizadas».",
+        "En «Qué vende», ligue los productos del catálogo que le compra, con días de entrega y si es el proveedor preferente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La orden de compra automática no propone proveedor.",
+          "solucion": "Al insumo le falta proveedor ligado. Agréguelo en la pestaña «Qué vende» del proveedor."
+        },
+        {
+          "problema": "No veo los datos bancarios.",
+          "solucion": "Son información sensible: sólo los ve el perfil autorizado. Pídalo al administrador si le corresponde pagar."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Médicos credencializados",
+      "ruta": "Menú → Médicos",
+      "descripcion": "El expediente de cada médico que atiende en el hospital, en tres clasificaciones: especialista, general y anestesiólogo. Incluye datos profesionales (cédula, cédula de especialidad, universidad, consejo certificador y «Certificación vigente hasta»), consultorio, firma autógrafa, datos bancarios y fiscales, y sus documentos en PDF o imagen. Es lo que sostiene la credencialización ante una revisión.",
+      "pasos": [
+        "En el menú, haga clic en «Médicos».",
+        "Los filtros de arriba separan por clasificación y dicen cuántos hay de cada una.",
+        "Para dar de alta, haga clic en el botón azul «+ Nuevo médico».",
+        "Capture nombre, clasificación, especialidad y cédula; luego la vigencia de la certificación.",
+        "Suba la cédula y la certificación con «Cargar documento (PDF o imagen)».",
+        "Para modificar uno, haga clic en «Abrir / editar» al final de su renglón."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La columna «Certificación» dice «Sin fecha».",
+          "solucion": "Falta capturar la vigencia. Mientras esté vacía nadie sabrá cuándo se vence, y eso es lo que pide una revisión."
+        },
+        {
+          "problema": "El médico no aparece al programar una cirugía.",
+          "solucion": "Revise que esté «Activo» y que esté dado de alta en Catálogos, pestaña «Cirujanos» o «Anestesiólogos»."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Tipos de terapia de rehabilitación",
+      "ruta": "Menú → Catálogos → pestaña «Terapias de rehabilitación»",
+      "descripcion": "Qué terapias ofrece el hospital (por ejemplo drenaje linfático manual, ejercicio terapéutico y movilidad, rehabilitación de cicatriz…). Es la lista que aparece al registrar una sesión en la pestaña «Terapias» del procedimiento y la que agrupa el reporte semanal. Es dato del hospital: él decide qué terapias existen.",
+      "pasos": [
+        "En «Catálogos», haga clic en la pestaña «Terapias de rehabilitación».",
+        "Haga clic en el botón azul «+ Nuevo tipo de terapia».",
+        "Escriba el nombre, para qué es y la duración típica en minutos.",
+        "Deje marcado «Se ofrece al capturar sesiones» y guarde.",
+        "Un tipo con sesiones ya registradas no se borra: se da de baja."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Al registrar una sesión no aparece la terapia que se dio.",
+          "solucion": "Falta darla de alta aquí. No use una «parecida»: el reporte semanal quedaría mal contado."
+        },
+        {
+          "problema": "Una terapia ya no se ofrece.",
+          "solucion": "Quítele «Se ofrece al capturar sesiones». Las sesiones viejas conservan su nombre."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Usuarios y perfiles de acceso",
+      "ruta": "Menú → Perfiles de acceso",
+      "descripcion": "Un perfil es un puesto: lo que puede ver, agregar, editar y eliminar. El sistema trae siete: Administrador, Admisión, Almacén, Enfermera quirúrgica, Enfermería (recuperación y hospitalaria), Jefa de enfermería y Médico especialista. Los permisos los aplica el servidor, no la pantalla: ocultar un menú no protege nada; quitar la capacidad sí. Sólo el administrador ve esta pantalla.",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Perfiles de acceso».",
+        "A la izquierda elija el perfil; a la derecha marque sus capacidades y haga clic en «Guardar capacidades».",
+        "Abajo, en «Personas», asigne a cada usuario su perfil.",
+        "Si aparece el aviso «Hay N persona(s) sin perfil», asígneselo: mientras tanto sus permisos salen del rol anterior.",
+        "Para un puesto nuevo, use «+ Nuevo perfil» y marque sólo lo indispensable."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Le quité un permiso a alguien y lo sigue viendo.",
+          "solucion": "Pídale que cierre sesión y vuelva a entrar: los permisos se leen al entrar."
+        },
+        {
+          "problema": "Alguien necesita entrar «sólo por hoy» a algo que no le toca.",
+          "solucion": "No preste cuentas. Dele la capacidad en su perfil y quítesela después: así queda registrado quién hizo qué."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Empleados (expediente laboral)",
+      "ruta": "Menú → Personal",
+      "descripcion": "El expediente laboral de cada trabajador: puesto, unidad, fecha de ingreso, datos de seguridad social y su PIN de kiosco para checar entrada y salida. Las pestañas son «Empleados», «Asistencia del día», «Horas de la semana», «Incidencias» y «Horarios». «Personal» es el expediente de trabajo; «Perfiles de acceso» son los permisos del sistema: se llenan los dos. El menú sólo aparece con el módulo «Personal y checador» encendido.",
+      "pasos": [
+        "En el menú, haga clic en «Personal».",
+        "Para dar de alta, haga clic en el botón azul «Dar de alta», arriba a la derecha.",
+        "Capture nombre, puesto, unidad, fecha de ingreso y el PIN de kiosco de 4 dígitos.",
+        "En «Horarios» asigne su plantilla de turno; en «Incidencias» registre faltas, permisos y vacaciones.",
+        "Una baja se registra con fecha y motivo y CONSERVA el expediente: es prueba de jornada."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La persona no puede checar en la tableta.",
+          "solucion": "Revise que tenga PIN asignado y que no esté dada de baja."
+        },
+        {
+          "problema": "No aparece el menú «Personal».",
+          "solucion": "El módulo «Personal y checador» está apagado. Lo enciende el administrador en Configuración → Módulos del sistema."
+        }
+      ]
+    }
+  ]
+}

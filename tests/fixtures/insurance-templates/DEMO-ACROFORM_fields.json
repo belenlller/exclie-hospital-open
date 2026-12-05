@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Lugar",
+    "type": "text"
+  },
+  {
+    "name": "Apellido paterno",
+    "type": "text"
+  },
+  {
+    "name": "Nombres",
+    "type": "text"
+  }
+]

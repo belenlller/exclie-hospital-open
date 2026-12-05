@@ -1,0 +1,23 @@
+# Qué NO se sube a Cloud Build. Sintaxis de .gitignore.
+#
+# ── POR QUÉ EXISTE ESTE ARCHIVO ────────────────────────────────────────────────────────
+# Sin él, gcloud genera uno automático que —además de aplicar las reglas de `.gitignore`—
+# excluye el propio `.gitignore`. Eso rompía la compuerta de pruebas del build: la guardia
+# `NoSecretsInRepoTest` comprueba que `.gitignore` cubra cualquier variante de `.env`, y en
+# Cloud Build ese archivo no existía, así que la prueba moría con «Failed to open stream».
+#
+# Una guardia que no puede correr donde importa no es una guardia. Se arregla trayendo el
+# archivo, NO relajando la prueba.
+#
+# ⚠️ ESTE ARCHIVO NO AFLOJA NINGUNA EXCLUSIÓN DE SECRETOS. El `#!include` de abajo aplica
+# `.gitignore` entero, y ahí `.env` y `.env.*` siguen fuera (con la excepción de la
+# plantilla). Antes de tocarlo, comprueba qué se subiría:
+#     gcloud meta list-files-for-upload | grep -E '^\.env'
+# Debe devolver SÓLO `.env.example`.
+
+# `.gcloudignore` NO se excluye a sí mismo a propósito: la prueba
+# `NoSecretsInRepoTest::test_el_gcloudignore_sigue_heredando_las_reglas_de_gitignore`
+# lo lee dentro del build para comprobar que sigue heredando las exclusiones de secretos.
+.git
+
+#!include:.gitignore

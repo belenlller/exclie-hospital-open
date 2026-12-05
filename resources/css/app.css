@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+/* Fuentes autohospedadas (sin CDN): UI y titulares en Figtree. */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+@import '@fontsource/figtree/800.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/geist-mono/600.css';
+@import '@fontsource/baloo-2/700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.{vue,js}';
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Tokens de color de la interfaz.
+   Azul #1d4ed8 como primario, navy profundo como shell, azules
+   claros como acento. Light mode primero. Mapeados a shadcn-vue.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+    /* Paleta — lienzo claro azulado */
+    --bg: #f4f6fa;            /* lienzo */
+    --surface: #ffffff;
+    --surface-2: #eef1f7;     /* superficie clara secundaria */
+    --border-token: #e6eaf2;  /* borde neutro suave */
+    --text: #172a54;          /* navy texto */
+    --text-muted: #45577c;    /* navy medio (labels) */
+    --text-subtle: #9aa7bd;   /* subtle (placeholders/iconos) */
+    /* Shell oscuro = navy profundo */
+    --nav: #0c1e45;           /* navy del shell */
+    --nav-2: #16337a;         /* navy claro */
+    /* Primario interactivo = azul primario (default de tema) */
+    --primary-token: #1d4ed8; /* azul primario */
+    --primary-hover: #002d8a; /* azul +oscuro */
+
+    /* Semánticos sobrios (§3) */
+    --success: #059669;       /* emerald-600 */
+    --warning: #d97706;       /* amber-600   */
+    --danger: #e11d48;        /* rose-600    */
+    --info: #0284c7;          /* sky-600     */
+
+    /* Variables que espera shadcn-vue (Reka UI) */
+    --background: var(--bg);
+    --foreground: var(--text);
+    --card: var(--surface);
+    --card-foreground: var(--text);
+    --popover: var(--surface);
+    --popover-foreground: var(--text);
+    --primary: var(--primary-token);
+    --primary-foreground: #ffffff;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--text);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--text);
+    --destructive: var(--danger);
+    --destructive-foreground: #ffffff;
+    --border: var(--border-token);
+    --input: var(--border-token);
+    --ring: var(--primary-token);   /* foco visible teal (§6.2) */
+
+    --radius: 0.625rem;             /* 10px base — formas más suaves/redondas (carácter de marca) */
+}
+
+/* Mapeo de tokens → utilidades de Tailwind v4 (bg-background, text-foreground, …) */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-nav: var(--nav);
+    --color-nav-2: var(--nav-2);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-info: var(--info);
+
+    --radius-sm: 8px;
+    --radius-md: 9px;
+    --radius-lg: 14px;
+
+    /* UI: Figtree. Titulares: Baloo 2 (utilidad `font-display`). */
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
+
+    /* ── Rampa `teal-*` re-mapeada a la gama del producto ─────────────────────────
+       Todo `teal-*` hardcodeado en la app (badges, acentos, links) hereda la marca
+       sin tocar cada archivo: azules claros arriba, azul primario #1d4ed8
+       en los medios, navy al fondo. */
+    --color-teal-50:  #eef3fc;   /* fondo de ítem activo / pills */
+    --color-teal-100: #dbe6f9;
+    --color-teal-200: #b7cdf2;
+    --color-teal-300: #8fb0ea;   /* azul claro — acento firma */
+    --color-teal-400: #5c85d9;
+    --color-teal-500: #2f5cc4;
+    --color-teal-600: #1d4ed8;   /* azul primario */
+    --color-teal-700: #002d8a;   /* hover */
+    --color-teal-800: #04246d;
+    --color-teal-900: #0a1e52;
+
+    /* Azul claro disponible como utilidad directa (bg-aqua / text-aqua) */
+    --color-aqua: #8fb0ea;
+}
+
+/* Base del shell shadcn — acotado a .app-shell para NO interferir con páginas Vuetify */
+.app-shell {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: 'cv11', 'ss01';
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Animación de entrada (sutil, con propósito — DESIGN-SYSTEM §5).
+   Todo desactivado bajo prefers-reduced-motion.
+   ────────────────────────────────────────────────────────────────────────── */
+@keyframes cr-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cr-rise {
+    animation: cr-rise 200ms ease-out both;
+}
+
+/* Stagger leve: el índice lo pone el componente con --i */
+.cr-stagger {
+    animation: cr-rise 200ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Overlays / diálogos / drawer (DESIGN-SYSTEM §5: 200ms para overlays) */
+@keyframes cr-overlay-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes cr-modal-in {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes cr-drawer-in {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+.cr-dialog-overlay { animation: cr-overlay-in 200ms ease-out; }
+.cr-dialog-modal   { animation: cr-modal-in 200ms ease-out; }
+.cr-dialog-drawer  { animation: cr-drawer-in 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cr-rise,
+    .cr-stagger,
+    .cr-dialog-overlay,
+    .cr-dialog-modal,
+    .cr-dialog-drawer {
+        animation: none;
+    }
+    .app-shell * {
+        transition-duration: 0.01ms !important;
+    }
+}

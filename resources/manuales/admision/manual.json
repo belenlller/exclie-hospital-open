@@ -1,0 +1,501 @@
+{
+  "slug": "admision",
+  "titulo": "Manual de Admisión",
+  "subtitulo": "Recibir al paciente, registrar su atención y cobrar",
+  "audiencia": "perfil",
+  "perfiles": [
+    "admision"
+  ],
+  "version": "2026-10-20",
+  "resumen": "Admisión es la puerta del hospital: casi todo lo que después hacen el médico, la enfermera, el laboratorio y el almacén depende de que aquí se haya capturado bien. Este cuadernillo cubre dar de alta al paciente, revisar los pre-registros del portal, registrar la atención en la Lista de Trabajo, la Consulta Externa y Urgencias, cotizar y programar cirugías, cobrar con el IVA por concepto y la cuenta desglosada de cargos hospitalarios, facturar, hacer el corte de caja y entregar resultados con folio y código QR verificable.",
+  "flujo": {
+    "recibe_de": "Del paciente que llega al mostrador, a Urgencias o a Consulta Externa; del portal del paciente (pre-registros que él mismo llenó desde casa), y del médico que indicó la cirugía, el estudio o la consulta.",
+    "entrega_a": "Al médico, a enfermería y al laboratorio, a través de la Lista de Trabajo, la Bandeja de Procedimientos, la agenda de Consulta Externa y el tablero de Urgencias. Esto es lo más importante del puesto: si Admisión no registró la atención, el médico entra a Procedimientos y no encuentra nada que hacer. El sistema no adivina."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Dar de alta a un paciente",
+      "ruta": "Menú → Pacientes → botón azul «Nuevo Paciente»",
+      "descripcion": "Antes de registrar cualquier atención hay que tener al paciente en el sistema. Búsquelo SIEMPRE antes de crearlo: los pacientes duplicados parten el expediente clínico en dos, y después no hay forma limpia de unirlos. El expediente es uno por persona para toda su vida en el hospital (NOM-004).",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Pacientes».",
+        "Escriba el apellido en la caja de búsqueda de arriba y haga clic en el botón azul «Buscar». Busque por apellido y sin acentos: encuentra más. También puede buscar por expediente, correo o teléfono.",
+        "Si aparece, no lo vuelva a crear: ábralo con el ícono de carpeta de su renglón y siga con el capítulo siguiente.",
+        "Si de verdad no existe, haga clic en el botón azul «Nuevo Paciente» de arriba a la derecha.",
+        "Se abre una ventana en dos pasos. En «Datos generales» capture el nombre separado (nombre, apellido paterno, apellido materno), sexo, fecha de nacimiento, CURP, tipo de sangre si lo sabe y teléfono. Revise el sexo: no lo deje en el valor que viene puesto si no corresponde.",
+        "Si prefiere, use «Escanear identificación (IA)» arriba de la ventana: toma una foto de la identificación y llena los datos. Revíselos uno por uno antes de seguir.",
+        "Haga clic en «Siguiente», capture los antecedentes clínicos que tenga (alergias sobre todo) y guarde.",
+        "Si va a darle seguimiento cercano, abra su expediente y haga clic en «Fijar en seguimientos»: queda en el pin de la barra superior, a un clic desde cualquier pantalla."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Creé al paciente dos veces.",
+          "solucion": "Avise al administrador de inmediato, antes de que se le registren atenciones a los dos. Mientras más tarde, más difícil es separar lo que pertenece a cada uno. Para evitar duplicados, busque siempre primero."
+        },
+        {
+          "problema": "No lo encuentro y estoy seguro de que existe.",
+          "solucion": "Pruebe con el apellido materno, con media palabra o con el teléfono. Active «Ver padrón completo» si lo buscó en una lista filtrada. El buscador no adivina los errores de dedo del alta original."
+        },
+        {
+          "problema": "El botón «Siguiente» no avanza.",
+          "solucion": "Falta un campo obligatorio (marcado con asterisco) o tiene un formato inválido, como una CURP incompleta. Suba dentro de la ventana y busque el campo marcado en rojo."
+        }
+      ]
+    },
+    {
+      "id": "cap-12",
+      "titulo": "La lista de pacientes y sus atajos",
+      "ruta": "Menú → Pacientes",
+      "descripcion": "La lista de pacientes es el padrón del hospital. Cada renglón trae sus datos de contacto, cuándo vino por primera y por última vez y cuántos procedimientos tiene. Los íconos del extremo derecho son atajos al trabajo de mostrador.",
+      "pasos": [
+        "En el menú, haga clic en «Pacientes».",
+        "Use los filtros rápidos de arriba («Frecuentes», «Sin venir 6 meses», «Nuevos del mes», «Hoy») para listas de trabajo comunes.",
+        "En cada renglón, los íconos de la derecha sirven para: escribirle por WhatsApp, abrir el «Expediente Clínico», ver el historial, sacar su «Estado de cuenta», exportar sus datos (derechos ARCO / portabilidad) y «Editar Datos».",
+        "El botón «Exportar» de arriba descarga la lista tal como la tiene filtrada.",
+        "El botón «Pre-registros» lleva a los pacientes que se registraron solos en el portal (vea el capítulo correspondiente)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Corregí un dato y no se ve el cambio en un impreso ya entregado.",
+          "solucion": "Los documentos ya emitidos no se reescriben: guardan los datos del momento en que se emitieron (NOM-004). El dato corregido sale en los impresos nuevos."
+        },
+        {
+          "problema": "El paciente pide una copia de sus datos personales.",
+          "solucion": "Use el ícono «Exportar datos (ARCO / portabilidad)» de su renglón. Si la solicitud es formal (acceso, rectificación, cancelación u oposición), regístrela con el administrador en «Derechos ARCO» para que quede el trámite con su plazo."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "El expediente del paciente",
+      "ruta": "Menú → Pacientes → ícono de carpeta del renglón",
+      "descripcion": "El expediente reúne todo lo del paciente: resumen clínico, notas, laboratorio e imágenes, todos sus procedimientos y episodios, su monedero de puntos y sus compras. Es la primera parada cuando el paciente o un familiar llama para preguntar algo.",
+      "pasos": [
+        "En «Pacientes» busque al paciente y haga clic en el ícono de carpeta de su renglón.",
+        "«Resumen clínico» muestra alergias, antecedentes y datos generales. Las alergias se ven antes que todo lo demás a propósito.",
+        "«Procedimientos» lista cada atención (cirugía, consulta, urgencia, estudio de laboratorio) con su estado.",
+        "«Compras» muestra lo que ha pagado y lo que debe; «Puntos», el saldo de su Tarjeta Cliente Frecuente.",
+        "Arriba a la derecha, «Fijar en seguimientos» lo deja a un clic en el pin de la barra superior."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Faltan procedimientos del paciente.",
+          "solucion": "Revise el selector de unidad de la barra de arriba: si está en otra unidad, solo ve lo de esa unidad."
+        },
+        {
+          "problema": "Un familiar pide información clínica por teléfono.",
+          "solucion": "No la dé. La información clínica es dato personal sensible (LFPDPPP): se entrega al paciente o a quien él autorizó, en persona o por el portal. Admisión no interpreta resultados."
+        }
+      ]
+    },
+    {
+      "id": "cap-13",
+      "titulo": "Pre-registros del portal del paciente",
+      "ruta": "Menú → Pacientes → botón «Pre-registros»",
+      "descripcion": "El paciente puede crear su cuenta en el portal del paciente desde casa, llenar sus datos, su historia clínica y subir sus estudios antes de llegar. Eso NO crea un expediente: deja un pre-registro que Admisión revisa. Usted decide si se une a un expediente que ya existe o si se abre uno nuevo, o lo devuelve al paciente para que corrija.",
+      "pasos": [
+        "En «Pacientes», haga clic en el botón «Pre-registros» de arriba.",
+        "Las pestañas separan los pre-registros por estado: «Borrador» (el paciente no lo ha enviado), «Por revisar», «En expediente» y «Devuelto». Trabaje la pestaña «Por revisar».",
+        "Abra el pre-registro. El sistema busca solo si ya hay un expediente con la misma CURP, fecha de nacimiento y apellido, o con el mismo teléfono, y se lo muestra en «¿Ya tiene expediente?».",
+        "Si es la misma persona, haga clic en «Unir a este expediente». Así no se duplica.",
+        "Si de verdad es nuevo, haga clic en «Abrir expediente nuevo». El botón no se activa mientras falten datos obligatorios.",
+        "Si algo está mal (un nombre incompleto, un estudio ilegible), escriba la nota en «Devolver al paciente para que corrija» y haga clic en «Devolver». El paciente lo ve en su portal."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente dice que ya se registró y no aparece en «Por revisar».",
+          "solucion": "Revise la pestaña «Borrador»: quiere decir que llenó sus datos pero no pulsó «Enviar a recepción» en su portal. Pídale que entre y lo envíe."
+        },
+        {
+          "problema": "«Abrir expediente nuevo» está gris.",
+          "solucion": "Faltan datos obligatorios del pre-registro; la pantalla dice cuáles. Devuélvalo al paciente con una nota o capture lo que falta después de unirlo."
+        }
+      ]
+    },
+    {
+      "id": "cap-14",
+      "titulo": "Lo que ve el paciente en su portal",
+      "ruta": "hospital.example.com/portal",
+      "descripcion": "Conviene que usted conozca el portal para orientar al paciente por teléfono. El paciente crea su cuenta con su correo y una contraseña, acepta el aviso de privacidad y el consentimiento para datos sensibles, y llena sus datos por secciones: datos personales, domicilio, responsable, facturación, historia clínica y estudios. Sus cuentas son distintas de las del personal: un paciente nunca entra al sistema del hospital.",
+      "pasos": [
+        "Para crear la cuenta, el paciente entra a la hospital.example.com/portal y hace clic en «Crea tu cuenta».",
+        "Llena nombre, apellidos, fecha de nacimiento, teléfono, correo y contraseña, y marca las dos casillas de privacidad. Sin ellas el botón no se activa.",
+        "Dentro del portal completa lo que sepa y pulsa «Guardar» cuando quiera. Lo que no sepa lo deja en blanco.",
+        "Cuando termina, pulsa «Enviar a recepción». En ese momento le aparece a usted en «Por revisar».",
+        "Si olvidó su contraseña, se la puede dar una temporal en recepción."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente no puede crear su cuenta.",
+          "solucion": "Revise que haya marcado las dos casillas (aviso de privacidad y datos sensibles) y que la contraseña tenga al menos 8 caracteres. Si su correo ya tiene cuenta, que entre con «¿Ya tienes cuenta? Entra aquí»."
+        },
+        {
+          "problema": "El paciente subió un estudio equivocado.",
+          "solucion": "Mientras no lo envíe, él mismo puede borrarlo desde la sección «Estudios». Si ya lo envió, devuélvale el pre-registro con una nota."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Registrar una atención en la Lista de Trabajo",
+      "ruta": "Menú → Lista de Trabajo → botón azul «+ Nuevo Registro»",
+      "descripcion": "La Lista de Trabajo es el tablero del día: cada renglón es una atención (cirugía, estudio de laboratorio, consulta, procedimiento) con su paciente, su convenio, su importe, su estado y su pago. De aquí toman el trabajo el médico, la enfermería y el laboratorio. Las cirugías programadas en AgendaQX y las citas de Consulta Externa aparecen solas; este alta es para lo que no pasa por esas agendas.",
+      "pasos": [
+        "En el menú, haga clic en «Lista de Trabajo».",
+        "Haga clic en el botón azul «+ Nuevo Registro» de arriba a la derecha.",
+        "Busque y elija al paciente. Si no existe, dele de alta primero (capítulo 1).",
+        "Elija la unidad, el convenio (de eso depende el precio) y el médico que solicita.",
+        "Elija el servicio del catálogo. Si no aparece el que necesita, NO escriba uno parecido: pídale al administrador que lo dé de alta en Catálogos, porque el precio y los reportes saldrían mal.",
+        "Haga clic en «Registrar». El renglón aparece con su estado y el pago «Sin pago».",
+        "Si no ve lo que capturó, amplíe la fecha «Desde» y haga clic en «Filtrar»: la lista abre filtrada solo en hoy."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Guardé y el renglón no aparece.",
+          "solucion": "Casi siempre son los filtros: la fecha «Desde» está en hoy, o el selector de unidad de la barra de arriba está en otra unidad."
+        },
+        {
+          "problema": "Una cirugía debía ir a quirófano y no aparece en AgendaQX.",
+          "solucion": "Las cirugías se programan desde AgendaQX (capítulo de programar), no desde aquí. Y el servicio debe estar marcado como de quirófano en Catálogos; si no lo está, avise al administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Cotizar una cirugía o una estancia",
+      "ruta": "Menú → Cotizaciones → botón azul «+ Nueva cotización»",
+      "descripcion": "La cotización se arma sola con lo que el hospital definió para cada procedimiento: los insumos de su receta, los medicamentos (que van sin IVA) y los cargos hospitalarios (día-cama, quirófano, recuperación, monitoreo…). Esos tres renglones NO se editan: si un precio está mal, se corrige en el catálogo. Lo que sí se captura son los honorarios médicos y de anestesiología. Cada concepto lleva su propia tasa de IVA y el servidor calcula el total; usted nunca teclea el IVA.",
+      "pasos": [
+        "En el menú haga clic en «Cotizaciones» y luego en el botón azul «+ Nueva cotización».",
+        "Busque al paciente en «Cliente / paciente» (o regístrelo como prospecto). La cotización queda ligada a su expediente.",
+        "Elija el procedimiento y la vigencia.",
+        "Revise los conceptos automáticos: «Insumos y material», «Medicamentos» y «Cargos hospitalarios».",
+        "Capture los honorarios médicos y de anestesiología. Déjelos en cero si no aplican.",
+        "Revise abajo el subtotal, una línea de IVA por cada tasa y el total.",
+        "Guarde. Desde la lista puede imprimirla, cambiar su estatus (Borrador, Enviada…) o ligarla a AgendaQX cuando el paciente acepte."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un precio de la cotización está mal.",
+          "solucion": "No se corrige aquí: los insumos, medicamentos y cargos salen del catálogo. Avise al administrador para que lo corrija; la siguiente cotización ya sale bien."
+        },
+        {
+          "problema": "El recuadro «Comisión» no aparece.",
+          "solucion": "Es normal: es un dato interno que solo ve el administrador y nunca sale en la cotización impresa."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Programar la cirugía en AgendaQX",
+      "ruta": "Menú → AgendaQX → botón azul «+ Programar Cirugía»",
+      "descripcion": "Al programar en AgendaQX, la cirugía aparece también en la Lista de Trabajo de ese día y en la Bandeja de Procedimientos del equipo: no hay que capturarla dos veces.",
+      "pasos": [
+        "En el menú haga clic en «AgendaQX» y luego en el botón azul «+ Programar Cirugía».",
+        "Busque al paciente (o regístrelo si es nuevo).",
+        "Elija el servicio quirúrgico, la unidad, el quirófano y la dependencia (convenio).",
+        "Elija el equipo quirúrgico: cirujano principal, ayudantes, anestesiólogo, instrumentista y circulante.",
+        "Elija la hora de inicio y la duración estimada.",
+        "Haga clic en «Programar». La cirugía queda en la agenda del quirófano."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El servicio no aparece en la lista.",
+          "solucion": "Solo aparecen los servicios marcados como de quirófano en Catálogos. Avise al administrador."
+        },
+        {
+          "problema": "El quirófano ya está ocupado a esa hora.",
+          "solucion": "Cambie la hora o el quirófano; revise las vistas «Día», «Semana» o «Recurso» de la agenda para ver los huecos."
+        }
+      ]
+    },
+    {
+      "id": "cap-15",
+      "titulo": "Agendar en Consulta Externa",
+      "ruta": "Menú → Consulta Externa → botón azul «+ Nueva cita»",
+      "descripcion": "La Consulta Externa tiene su propia agenda del día por consultorio. La cita recorre un ciclo: se confirma, el paciente llega (Llegada), espera, pasa a consulta y termina. Al «Pasar a consulta» se crea el episodio en el expediente, y el médico lo encuentra en su Bandeja de Procedimientos.",
+      "pasos": [
+        "En el menú haga clic en «Consulta Externa». Arriba ve los totales del día: citas, en espera, en consulta, atendidas y no acudió.",
+        "Para una cita nueva, haga clic en el botón azul «+ Nueva cita».",
+        "Busque al paciente; elija el servicio, el consultorio, el tipo de cita, la fecha y hora, y si quiere el médico y el convenio. Escriba el motivo de consulta y guarde.",
+        "Cuando el paciente llegue, haga clic en «Llegada» en su renglón: empieza a contar el tiempo de espera.",
+        "Al pasar con el médico, «Pasar a consulta». Si no llegó, «No acudió»; si la cancela, «Cancelar» con su motivo.",
+        "«Hoja del día» imprime la agenda del día; «Comprobante de cita» imprime el comprobante para el paciente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El consultorio que necesito no aparece.",
+          "solucion": "Los consultorios y tipos de cita se dan de alta en Catálogos → «Consultorios». Pídaselo al administrador."
+        },
+        {
+          "problema": "El médico no encuentra la consulta en su bandeja.",
+          "solucion": "El episodio se crea al hacer clic en «Pasar a consulta». Si solo marcó «Llegada», todavía no existe para él."
+        }
+      ]
+    },
+    {
+      "id": "cap-16",
+      "titulo": "La agenda del día de Consulta Externa",
+      "ruta": "Menú → Consulta Externa",
+      "descripcion": "La tabla del día muestra la hora, el consultorio, el paciente, el tipo de cita, el médico, el convenio, el estado, la hora de llegada y cuánto lleva esperando. Es la herramienta para que la sala de espera no se desordene.",
+      "pasos": [
+        "Use las flechas junto a la fecha para ver el día anterior o el siguiente.",
+        "Fíjese en la columna «Espera»: los minutos se ponen en color cuando el paciente lleva mucho tiempo.",
+        "Los botones del renglón cambian según el estado de la cita: «Confirmar», «Llegada», «Pasar a consulta», «Terminar», «No acudió», «Cancelar».",
+        "Al final del día, revise que ninguna cita quede «En espera»: márquela como atendida o como no acudió."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Marqué «Llegada» al paciente equivocado.",
+          "solucion": "No marque al otro paciente encima. Avise al administrador o al médico: el cambio de estado queda registrado y debe corregirse con su motivo."
+        },
+        {
+          "problema": "No veo las citas de mañana.",
+          "solucion": "La agenda abre en hoy. Use la flecha de «Día siguiente» junto a la fecha."
+        }
+      ]
+    },
+    {
+      "id": "cap-17",
+      "titulo": "Registrar la llegada a Urgencias",
+      "ruta": "Menú → Urgencias → botón azul «+ Registrar llegada»",
+      "descripcion": "El tablero de Urgencias muestra a todos los pacientes que llegaron hoy, ordenados por prioridad clínica, no por orden de llegada. Admisión registra la llegada; el triage (nivel de urgencia de 5 niveles y signos vitales) lo asigna el personal clínico. Arriba se ven los totales: en espera, en atención, críticos (niveles 1 y 2) y llegadas del día.",
+      "pasos": [
+        "En el menú haga clic en «Urgencias».",
+        "Haga clic en el botón azul «+ Registrar llegada» de arriba a la derecha.",
+        "Elija al paciente. Si no existe, dele de alta primero en Pacientes; si llega grave, registre lo mínimo y complete después.",
+        "Escriba el motivo de consulta tal como lo dice el paciente o su acompañante, y notas si hacen falta.",
+        "Haga clic en «Registrar llegada». El paciente aparece «En espera» con «Asignar triage» pendiente.",
+        "Avise al personal clínico. El botón «Imprimir Hoja de Urgencias» de cada renglón imprime la hoja con folio."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente llega inconsciente y sin identificación.",
+          "solucion": "La atención va primero. Registre al paciente con los datos que haya (sexo, edad aproximada) y complete el expediente cuando aparezca un familiar. Avise al administrador para que no quede como duplicado."
+        },
+        {
+          "problema": "Un paciente que llegó después aparece más arriba.",
+          "solucion": "Es correcto: la fila se ordena por nivel de triage, no por hora de llegada. Un nivel 1 (rojo) pasa antes que un nivel 4."
+        }
+      ]
+    },
+    {
+      "id": "cap-18",
+      "titulo": "El tablero de Urgencias",
+      "ruta": "Menú → Urgencias",
+      "descripcion": "Cada renglón trae la hora de llegada, el paciente, el motivo, el nivel de triage con su color y su tiempo máximo de espera, los signos vitales y el estado. Desde aquí el personal clínico atiende, da de alta o ingresa a hospitalización asignando cama.",
+      "pasos": [
+        "Lea los colores del triage: N1 rojo (atención inmediata), N2 naranja (10 minutos), N3 amarillo (60 minutos); los niveles 4 y 5 pueden esperar más.",
+        "«Atender» pasa al paciente a atención. «Alta» lo egresa de Urgencias.",
+        "«Ingresar» lo hospitaliza: se elige la cama o el sillón y se crea el episodio de hospitalización en su expediente.",
+        "Use «Imprimir Hoja de Urgencias» para el impreso con folio y QR verificable."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No sé qué nivel de triage poner.",
+          "solucion": "No lo adivine. El triage es una valoración clínica: aunque la pantalla le deje abrir «Triage», pídale al médico o a la enfermera de Urgencias que lo asigne con los signos vitales."
+        },
+        {
+          "problema": "Al ingresar no aparece la cama libre.",
+          "solucion": "Solo se ofrecen camas disponibles. Si la cama está en limpieza o mantenimiento, la jefa de enfermería debe liberarla en Inventarios → «Camas / Carro rojo»."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Cobrar (punto de venta)",
+      "ruta": "Menú → Lista de Trabajo → botón azul «$ Cobrar» del renglón",
+      "descripcion": "El cobro se hace desde el renglón de la Lista de Trabajo. La ventana muestra el servicio, el consumo de cafetería, la Tarjeta Cliente Frecuente con su saldo de puntos, el descuento, las formas de pago y el resumen. El IVA va por concepto: los medicamentos con 0 % y los insumos, el material, los cargos hospitalarios y los servicios con 16 %. Los precios del catálogo son sin IVA y el servidor recalcula siempre el total: usted nunca teclea el IVA.",
+      "pasos": [
+        "En la Lista de Trabajo, localice el renglón y haga clic en el botón azul «$ Cobrar» del extremo derecho.",
+        "Revise arriba que sean el paciente y el convenio correctos.",
+        "Para cobrar con puntos de la Tarjeta Cliente Frecuente: el recuadro amarillo muestra el saldo (1 punto = $1). Escriba cuántos puntos usar y haga clic en «Aplicar», o «Usar todos». Para usar el monedero de otra persona, escriba su expediente en «Monedero de otra persona» y haga clic en «Buscar».",
+        "Si hay descuento, elija el tipo (pesos o porcentaje), la cantidad y el motivo del descuento.",
+        "En «Forma(s) de pago» elija cómo paga. Si paga con dos formas (parte efectivo, parte tarjeta), use «+ Agregar forma».",
+        "Revise el resumen: subtotal sin IVA, descuento, base gravable, IVA y «Total neto c/IVA». Abajo, «Suma formas» debe coincidir con el total y «Cambio» le dice cuánto devolver.",
+        "Haga clic en el botón azul «Confirmar y cobrar». La nota de venta recibe su folio consecutivo sola."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El sistema no deja usar todos los puntos que pidió el paciente.",
+          "solucion": "El servidor aplica las reglas del programa de puntos. Cobre lo que sí alcanza; el resto del saldo se conserva para la próxima."
+        },
+        {
+          "problema": "El total no cuadra con lo que esperaba.",
+          "solucion": "Revise en este orden: el convenio (cada uno tiene su precio), el descuento capturado y que no haya quedado una forma de pago con el importe viejo."
+        },
+        {
+          "problema": "Cobré de más o con la forma de pago equivocada.",
+          "solucion": "No lo corrija creando otro cobro. Avise al administrador: la corrección tiene que quedar registrada para que el corte de caja cuadre."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "La cuenta del paciente: cargos hospitalarios desglosados",
+      "ruta": "Menú → Lista de Trabajo → «$ Cobrar» → «Cargar cargos de la cirugía»",
+      "descripcion": "En un hospital, muchas atenciones no se cobran como paquete sino con CUENTA DESGLOSADA: se cobra lo que realmente se usó. Los insumos y medicamentos llegan solos del consumo que enfermería registró en el procedimiento; los cargos hospitalarios (día-cama, quirófano por hora, recuperación, oxígeno, monitoreo…) se cargan de la plantilla del procedimiento con un botón y se agregan los que hagan falta. Los honorarios del médico se cobran aparte. Cada renglón enseña su tasa de IVA. Un cargo no se borra: se anula con motivo.",
+      "pasos": [
+        "En la Lista de Trabajo haga clic en «$ Cobrar» del renglón. Arriba verá el servicio con la leyenda «cuenta desglosada».",
+        "En el recuadro «CUENTA DESGLOSADA», haga clic en «Cargar cargos de la cirugía». Se agregan los cargos de la plantilla, cada uno con su cantidad, precio e IVA.",
+        "Si se usó algo más (por ejemplo, otro día de estancia), elíjalo en «Agregar cargo hospitalario», escriba la cantidad y haga clic en «+ Agregar». El precio lo pone el catálogo, no usted.",
+        "Si un cargo no aplica, haga clic en la ✕ de su renglón y escriba el motivo de la anulación. Queda tachado en «Ver cargo(s) anulado(s)».",
+        "Baje y revise el resumen y la forma de pago, y haga clic en «Confirmar y cobrar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparecen los insumos ni los medicamentos.",
+          "solucion": "Llegan del consumo que enfermería registra en la pestaña «Insumos Consumidos» del procedimiento. Si todavía no lo cargan, pídales que lo hagan antes de cobrar."
+        },
+        {
+          "problema": "El botón «Cargar cargos de la cirugía» no aparece.",
+          "solucion": "El procedimiento no tiene plantilla de cargos en el catálogo, o ya está cobrado (una cuenta cobrada ya no se modifica). Agregue los cargos uno por uno o pida al administrador que arme la plantilla."
+        },
+        {
+          "problema": "En la Lista de Trabajo el «Total s/IVA» dice $0.00.",
+          "solucion": "En la cuenta desglosada el importe real es la suma de los cargos. Ábrala con «$ Cobrar» para verlo."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Consultar los convenios",
+      "ruta": "Menú → Convenios",
+      "descripcion": "La lista de aseguradoras, dependencias y convenios con los que trabaja el hospital, de qué tipo son y si están vigentes. Sirve para saber, antes de cobrar, con qué convenio va el paciente: de eso depende el precio. Es una pantalla de CONSULTA. Dar de alta o corregir un convenio lo hace el administrador en Catálogos, porque el catálogo lleva también los precios de todos los servicios.",
+      "pasos": [
+        "En el menú de la izquierda, en el grupo «GESTIÓN», haga clic en «Convenios».",
+        "Use la caja de búsqueda para encontrar uno por nombre.",
+        "La columna «Estado» dice si el convenio está vigente. Uno fuera de vigencia no debe usarse para cobrar.",
+        "Si el convenio que necesita no aparece, pídaselo al administrador: no se puede agregar desde aquí."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito corregir el nombre o los datos de un convenio.",
+          "solucion": "No se hace desde aquí. Pídaselo al administrador, que lo corrige en Catálogos."
+        },
+        {
+          "problema": "El convenio aparece fuera de vigencia.",
+          "solucion": "No cobre con ese convenio sin confirmarlo: avise al administrador para que lo revise o lo renueve."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Facturar y reenviar la factura",
+      "ruta": "Menú → Facturación",
+      "descripcion": "Desde aquí se ven las facturas CFDI emitidas; de cada factura timbrada se descarga el PDF y el XML, se reenvía por correo o se cancela. Arriba están la «Factura global PG» (público en general) y la «Factura concentradora». Mientras el certificado de sello digital (CSD) del hospital no esté cargado en Config. Facturación, la pantalla funciona pero NO timbra: es un trámite pendiente, no una falla. Los medicamentos se facturan con tasa 0 % y el resto con 16 %, igual que en el cobro.",
+      "pasos": [
+        "En el menú, haga clic en «Facturación».",
+        "Busque la factura en la lista «Facturas emitidas».",
+        "Los íconos del renglón permiten descargar el PDF y el XML.",
+        "Para reenviarla, haga clic en el ícono de sobre («Reenviar por correo») y confirme el destinatario.",
+        "Si el paciente quiere factura con sus datos fiscales, pídale su Constancia de Situación Fiscal y cárguela en su expediente: así los datos no se teclean mal."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No timbra.",
+          "solucion": "Revise con el administrador si ya se cargó el CSD en Config. Facturación. Mientras no esté, ninguna factura se timbra; reintentar no lo arregla."
+        },
+        {
+          "problema": "El paciente dice que no le llegó la factura.",
+          "solucion": "Revise el correo capturado en su expediente (un error de dedo es lo más común) y reenvíela. Pídale que revise su correo no deseado."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Corte de caja",
+      "ruta": "Menú → Corte de Caja",
+      "descripcion": "Al cerrar el turno, el corte muestra cada cobro con su forma de pago y el resumen del día: efectivo, tarjetas, lo facturado, lo pendiente de pago y los descuentos. Es lo que se compara contra el efectivo del cajón. Un canje de puntos NO es dinero cobrado: aparece aparte y no infla la caja. Abajo se listan los pacientes con atenciones del día sin cobrar.",
+      "pasos": [
+        "En el menú, haga clic en «Corte de Caja».",
+        "Revise que el corte sea el suyo (arriba dice el usuario) y del día correcto.",
+        "Compare el total de efectivo contra lo que hay físicamente en el cajón.",
+        "Revise la tabla de «Clientes pendientes de pago»: son atenciones del día que nadie cobró.",
+        "Haga clic en «Imprimir» arriba a la derecha y entregue el corte firmado."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El efectivo no cuadra.",
+          "solucion": "Revise si algún cobro se registró con forma de pago equivocada. No ajuste el corte a mano: avise al administrador para corregir el cobro, y vuelva a sacarlo para que quede la huella."
+        },
+        {
+          "problema": "Quiero ver el corte de mis compañeros.",
+          "solucion": "Solo el administrador o quien tenga el permiso «Ver el corte de todos los cobradores» ve el corte maestro. Cada cajero ve el suyo."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Entregar resultados y documentos al paciente",
+      "ruta": "Menú → Lista de Trabajo → ícono «Entregar resultados» del renglón",
+      "descripcion": "Cuando el médico aprueba el resultado, el paciente puede recibirlo impreso en el mostrador o en línea con un enlace seguro. El enlace es personal, caduca a las 72 horas y, al abrirlo, se pide la fecha de nacimiento como segunda comprobación. No se entrega nada por WhatsApp o correo sin ese enlace.",
+      "pasos": [
+        "En la Lista de Trabajo, haga clic en el ícono «Entregar resultados (correo / WhatsApp / en persona)» del renglón.",
+        "EN PERSONA: imprima el documento y haga clic en «Entregar en persona». Queda registrado quién y cuándo entregó.",
+        "POR CORREO O WHATSAPP: elija el canal y el sistema envía el enlace seguro de resultados.",
+        "Si el paciente perdió el enlace, no le genere otro a mano: que entre a hospital.example.com/resultados, escriba su correo y el sistema le manda uno nuevo.",
+        "Si el procedimiento todavía no tiene un resultado aprobado por el médico, no se puede entregar: avísele al paciente cuándo estará."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice «El estudio no tiene un reporte aprobado».",
+          "solucion": "El médico todavía no aprueba el resultado. No se puede generar el enlace hasta que lo haga."
+        },
+        {
+          "problema": "El paciente dice que el enlace ya no funciona.",
+          "solucion": "Caduca a propósito. Que entre a hospital.example.com/resultados y escriba su correo: le llega uno nuevo."
+        },
+        {
+          "problema": "No le llega el correo con el enlace.",
+          "solucion": "Revise el correo capturado en su expediente y pídale que mire su correo no deseado. El sistema responde lo mismo aunque el correo no exista, así que la pantalla no le dirá si estaba mal escrito."
+        }
+      ]
+    },
+    {
+      "id": "cap-19",
+      "titulo": "Impresos con folio y código QR verificable",
+      "ruta": "Pie de cualquier impreso del sistema",
+      "descripcion": "Todo documento que imprime el sistema (notas, hojas de urgencias, resultados, comprobantes) lleva al pie un código de verificación y un código QR. Quien recibe el papel —el paciente, una aseguradora, otro hospital— escanea el QR y ve una página pública que confirma que el folio existe, qué documento es y cuándo se emitió. Por privacidad esa página NO muestra datos del paciente.",
+      "pasos": [
+        "Imprima el documento desde su pantalla con el botón «Imprimir».",
+        "Revise el pie: el texto de la NOM-004, los datos del hospital, el código de «Verificación» y el QR.",
+        "Si alguien duda de un papel, pídale que escanee el QR con la cámara de su teléfono.",
+        "La página de verificación debe mostrar el mismo folio y el mismo tipo de documento que el papel. Si no coincide, el papel no es auténtico."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una aseguradora dice que el QR no abre nada.",
+          "solucion": "Pídale que revise que el teléfono tenga internet y que escanee el código completo. También puede escribir hospital.example.com/impreso/ y el código que aparece junto al QR."
+        },
+        {
+          "problema": "La página de verificación no muestra el nombre del paciente.",
+          "solucion": "Es a propósito: la verificación es pública y por eso no expone datos personales. Para cotejar el contenido, el documento se solicita al hospital."
+        }
+      ]
+    },
+    {
+      "id": "cap-20",
+      "titulo": "La página pública de verificación",
+      "ruta": "Escanear el QR del impreso",
+      "descripcion": "Así se ve lo que obtiene quien escanea el QR de un impreso: el folio, el tipo de documento, la fecha y hora de emisión y una huella digital del contenido. Conviene que la conozca para explicarla en el mostrador.",
+      "pasos": [
+        "Escanee el QR del pie del documento con la cámara del teléfono y abra el enlace.",
+        "Compruebe que el folio coincide con el del papel.",
+        "Compruebe que el tipo de documento y la fecha coinciden.",
+        "Si algo no coincide, no acepte el papel y avise al administrador."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La página dice que el folio no existe.",
+          "solucion": "El papel no salió del sistema o el código se copió mal. Vuelva a escanear; si persiste, avise al administrador porque puede tratarse de un documento alterado."
+        },
+        {
+          "problema": "El paciente pide verificar un documento firmado con e.firma del médico.",
+          "solucion": "Esos documentos traen su propio QR que abre una verificación con los datos del médico y del sello. Funciona igual: se escanea y se compara."
+        }
+      ]
+    }
+  ]
+}

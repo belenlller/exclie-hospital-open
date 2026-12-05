@@ -1,0 +1,273 @@
+{
+  "slug": "jefa-enfermeria",
+  "titulo": "Manual de Jefa de enfermería",
+  "subtitulo": "Bitácoras de todas las áreas, supervisión del expediente de enfermería, camas, inventarios y dietas",
+  "audiencia": "perfil",
+  "perfiles": [
+    "jefa-enfermeria"
+  ],
+  "version": "2026-10-20",
+  "resumen": "La jefatura de enfermería hace todo lo del puesto de enfermería quirúrgica y además lo que sostiene la operación de los pisos: revisa, complementa y firma las bitácoras de todas las áreas, supervisa las hojas de enfermería, el kárdex y la recuperación de cada paciente, sube documentos al expediente clínico, vigila la ocupación de camas y el carro rojo, consulta los inventarios y el libro de controlados, y coordina con cocina el censo de dietas.",
+  "flujo": {
+    "recibe_de": "De todo el equipo de enfermería de quirófano, recuperación y hospitalización: sus hojas, sus cargos de insumos y sus bitácoras; y de los médicos, las indicaciones y las órdenes de dieta.",
+    "entrega_a": "A la dirección médica y a quien audite (verificación sanitaria, COFEPRIS): la firma de la jefatura cierra las bitácoras y sostiene que lo anotado fue revisado. Al almacén, los faltantes detectados; a cocina, la lista de dietas del día."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Revisar, complementar y firmar las bitácoras de todas las áreas",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "A diferencia del resto de enfermería, usted ve las bitácoras de TODAS las áreas: quirófano, recuperación, hospitalización, almacén, biomédica, esterilización (CEYE), limpieza y desinfección, farmacia y controlados, RPBI, anestesia, temperaturas, incidentes y eventos adversos, y capacitación del personal. Su trabajo es revisar lo que anotó el equipo, complementar lo que falte y firmar. La firma final es del médico y de la jefatura; es digital y no hace falta imprimir para firmar a mano.",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Bitácoras».",
+        "Deje el filtro en «Todas» para ver el conjunto, o haga clic en un área concreta. El número junto a cada área dice cuántos asientos tiene.",
+        "Use las fechas «Desde» y «Hasta» y el buscador por título, contenido o responsable; haga clic en «Filtrar».",
+        "Abra un asiento, revíselo y fírmelo. Si falta información, agregue un asiento complementario.",
+        "Para el libro físico de un área y un periodo, haga clic en «Imprimir» de arriba a la derecha: sale con membrete y con las firmas al pie."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un asiento tiene un error de fondo.",
+          "solucion": "No se borra ni se corrige encima. Agregue otro asiento que aclare. Lo que da valor a la bitácora ante una verificación sanitaria es que no se pueda maquillar."
+        },
+        {
+          "problema": "Falta un área que el hospital sí lleva.",
+          "solucion": "Las áreas sembradas están marcadas como provisionales. Pida al administrador que la dé de alta en «Áreas» y que asigne quién escribe en ella."
+        },
+        {
+          "problema": "Firmé un asiento por error.",
+          "solucion": "Las firmas no se borran: es registro con valor probatorio. Agregue un asiento posterior explicando la situación."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Capturar una bitácora nueva",
+      "ruta": "Menú → Bitácoras → botón azul «+ Nueva bitácora»",
+      "descripcion": "Cuando un hecho no tiene a nadie más que lo registre (un incidente, una revisión de temperaturas, una capacitación), usted puede capturarlo. Cada asiento queda con el nombre de quien lo escribió y la hora: por eso la sesión no se presta.",
+      "pasos": [
+        "En «Bitácoras», haga clic en el botón azul «+ Nueva bitácora» de arriba a la derecha.",
+        "Elija el «Área», la fecha y hora y el turno.",
+        "Escriba un título corto (por ejemplo «Mantenimiento preventivo de autoclave») y en «Contenido / observaciones» qué ocurrió, a qué hora y qué se hizo.",
+        "Elija el responsable del personal del sistema, o escriba el nombre de un responsable externo (por ejemplo, el técnico de biomédica).",
+        "Si hace falta, adjunte un PDF o una imagen (por ejemplo, la tira del indicador de la autoclave) y haga clic en «Guardar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El área que necesito no aparece en la lista «Área».",
+          "solucion": "Solo aparecen las áreas en las que usted tiene permiso de escribir. Pídale al administrador que revise su ámbito."
+        },
+        {
+          "problema": "El adjunto no sube.",
+          "solucion": "Revise que sea PDF o imagen y que no pase del tamaño indicado bajo el campo. Escanee en blanco y negro para que pese menos."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Supervisar el expediente de enfermería",
+      "ruta": "Menú → Procedimientos → expediente → pestañas «Enfermería» y «Kárdex»",
+      "descripcion": "Usted tiene acceso a todo lo que captura su equipo en cada paciente: el registro trans-operatorio, las hojas por turno, el registro clínico de enfermería (signos vitales por hora, control de líquidos con su balance, sondas y catéteres, soluciones y hemoderivados), el kárdex de medicamentos y la hoja de indicaciones médicas. Revise que cada indicación tenga su constancia y que los registros estén completos antes del egreso.",
+      "pasos": [
+        "En «Procedimientos», busque al paciente en la bandeja de la izquierda y haga clic en su tarjeta.",
+        "Abra la pestaña «Enfermería» y revise las hojas registradas de cada turno.",
+        "Baje hasta «Registro clínico de enfermería»: revise las tomas de signos, el balance de líquidos del día clínico y las sondas y soluciones instaladas.",
+        "En «Hoja de indicaciones médicas», verifique que cada indicación tenga su «Enterado» y su «Aplicada».",
+        "Imprima la hoja completa con «Imprimir hoja» para el expediente físico."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Encuentro un dato mal capturado por alguien del equipo.",
+          "solucion": "Pídale a quien lo capturó que lo anule con motivo y capture el correcto. El renglón anulado queda tachado en la hoja con su motivo: así queda la huella de quién corrigió."
+        },
+        {
+          "problema": "Una indicación médica no tiene «Aplicada».",
+          "solucion": "Pregunte a la enfermera del turno si se aplicó. Si se aplicó, que lo registre con la hora real; si no, que deje anotado el motivo."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "El kárdex de medicamentos",
+      "ruta": "Procedimientos → expediente → pestaña «Kárdex»",
+      "descripcion": "El kárdex reúne el encabezado del paciente (cama, alergias, diagnóstico, dieta y fórmula de soluciones) y el registro de cada medicamento con su dosis, frecuencia, vía, horario y la marca de administración por turno (matutino, vespertino, nocturno).",
+      "pasos": [
+        "Abra la pestaña «Kárdex» del procedimiento.",
+        "Revise el encabezado: alergias, diagnóstico y dieta deben coincidir con el expediente. Si cambia algo, haga clic en «Guardar encabezado».",
+        "En «Agregar medicamento», revise que cada medicamento tenga fecha, dosis, frecuencia, vía y horario.",
+        "Verifique que la administración esté marcada en el turno que corresponde.",
+        "Para el expediente físico, imprímalo desde «Imprimir» → «Kárdex de enfermería»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El kárdex dice «Alergias: negadas / sin registro» y el paciente sí tiene alergias.",
+          "solucion": "Las alergias se capturan en el expediente del paciente (Pacientes → expediente). Pídale a Admisión o al médico que las registre de inmediato y avise al equipo."
+        },
+        {
+          "problema": "Un medicamento del kárdex no coincide con la indicación médica vigente.",
+          "solucion": "La indicación del médico manda. Avise al médico tratante y que el kárdex se corrija con la indicación nueva; no administre lo que no está indicado."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Recuperación posanestésica (UCPA)",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia» → bloque «Recuperación post-anestésica (UCPA)»",
+      "descripcion": "La recuperación se documenta por intervalos con la escala de Aldrete, el dolor (EVA 0-10) y los signos. Su papel es verificar que los intervalos estén completos, que la nota de enfermería esté firmada y que el Aldrete de salida alcance el mínimo del hospital (8 por omisión) o que exista la indicación del médico, antes de que se autorice el egreso del área.",
+      "pasos": [
+        "Abra el procedimiento y vaya a la pestaña «Anestesia». Baje hasta «Recuperación post-anestésica (UCPA)».",
+        "Revise los datos de ingreso al área: hora, habitación, acceso venoso, sonda y drenaje.",
+        "Revise que cada intervalo (entrada, 30, 60, 90, 120 y salida) tenga su Aldrete, su dolor y sus signos.",
+        "Verifique que la nota de enfermería y la nota anestésica estén firmadas.",
+        "Confirme que el egreso del área se haya autorizado con «Autorizar egreso y finalizar»; después de eso el registro ya no se edita."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente salió de recuperación y el registro quedó sin finalizar.",
+          "solucion": "Pida a la enfermera responsable que lo complete con la verdad de lo ocurrido y que se autorice el egreso con el nombre de quien lo autorizó."
+        },
+        {
+          "problema": "El Aldrete de salida está por debajo del mínimo.",
+          "solucion": "El sistema avisa pero no bloquea. Verifique que la indicación del médico para el egreso esté escrita en el expediente."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Subir documentos al expediente clínico",
+      "ruta": "Procedimientos → expediente → pestaña «Archivos»",
+      "descripcion": "Estudios de laboratorio externos, consentimientos escaneados, hojas de referencia: lo que llega en papel y tiene que quedar en el expediente se sube en la pestaña «Archivos». Abajo se ven todos los archivos del paciente, de todos sus procedimientos.",
+      "pasos": [
+        "Abra el procedimiento del paciente en «Procedimientos».",
+        "Use las flechas ‹ › de la fila de pestañas hasta «Archivos».",
+        "En «Anexar archivo al expediente», elija el tipo (por ejemplo «Laboratorio») y escriba un título que se entienda dentro de seis meses, por ejemplo «Biometría hemática 14/07/2026».",
+        "Haga clic en «Choose File», elija el archivo (PDF, JPG, PNG, WebP o DICOM, máximo 25 MB) y haga clic en «Anexar archivo».",
+        "El archivo aparece en «Archivos del paciente (todo el expediente)»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El archivo pesa demasiado.",
+          "solucion": "Escanee en blanco y negro o baje la resolución. Un consentimiento no necesita calidad fotográfica."
+        },
+        {
+          "problema": "Subí el archivo al paciente equivocado.",
+          "solucion": "Avise de inmediato al administrador para retirarlo: es información de otra persona y su privacidad está protegida por la ley."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Camas y carro rojo",
+      "ruta": "Menú → Inventarios → pestaña «Camas / Carro rojo»",
+      "descripcion": "Aquí se ve el tablero de camas del hospital: cada cama o sillón con su área (recuperación, observación, terapia intensiva, maternidad, urgencias, hemodiálisis, quimioterapia…), si está disponible u ocupada y por qué paciente. Las camas disponibles se pueden marcar en limpieza o en mantenimiento. Más abajo se lleva la revisión del carro rojo.",
+      "pasos": [
+        "En el menú, haga clic en «Inventarios» y luego en la pestaña «Camas / Carro rojo».",
+        "Filtre por unidad y por tipo de área para ver solo un piso.",
+        "Una cama ocupada muestra el nombre del paciente. La cama se asigna desde la pestaña «Enfermería» del procedimiento del paciente («Asignar») y se libera con «Liberar cama (alta)» en esa misma pestaña al darlo de alta.",
+        "Cuando una cama queda libre, márquela en «Limpieza» o «Mantenimiento» según corresponda, y regrésela a disponible cuando esté lista.",
+        "Baje a la sección del carro rojo y registre su revisión del turno."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una cama sigue ocupada y el paciente ya se fue.",
+          "solucion": "Libere la cama desde el procedimiento del paciente: pestaña «Enfermería» → «Liberar cama (alta)». Si no la puede liberar, avise al administrador."
+        },
+        {
+          "problema": "No me deja asignar una cama.",
+          "solucion": "Revise que la cama esté disponible y no en limpieza o mantenimiento. Solo las camas disponibles se pueden asignar."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Consultar inventarios y CEYE",
+      "ruta": "Menú → Inventarios",
+      "descripcion": "Usted consulta los inventarios para saber con qué se cuenta antes de una jornada quirúrgica: el stock crítico, lo que está por caducar, el instrumental y las charolas, y las cargas de esterilización de CEYE. Las entradas de mercancía, los traspasos y las órdenes de compra los captura el almacén.",
+      "pasos": [
+        "En el menú, haga clic en «Inventarios». Abre en «Stock por Unidad».",
+        "Mire el recuadro «STOCK CRÍTICO (BAJO MÍNIMO)» de arriba: si trae un número, hay productos por reponer.",
+        "Revise la pestaña «Por caducar» antes de programar la semana.",
+        "En la pestaña «CEYE» revise las cargas de esterilización: si un indicador biológico falla, la columna «Procedimientos ligados» dice a qué pacientes avisar y «Piezas en la carga» qué reprocesar.",
+        "Si detecta un faltante, avise a almacén para que levante la orden de compra."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta insumo para la cirugía de mañana.",
+          "solucion": "Avise a almacén para que genere la orden de compra o un traspaso desde otro almacén. Desde su perfil se ve el faltante, pero la orden la levanta almacén."
+        },
+        {
+          "problema": "La existencia del sistema no coincide con lo que hay en el anaquel.",
+          "solucion": "Pídale a almacén que revise la bitácora de movimientos del producto. Lo más común es un consumo que no se cargó en el procedimiento."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Libro de control de medicamentos controlados",
+      "ruta": "Menú → Libro de controlados",
+      "descripcion": "El libro de control lo alimentan los hechos, no una captura a mano: cada receta de medicamento controlado que el médico finaliza y cada movimiento de almacén de esos productos deja su asiento. Usted lo consulta e imprime; nadie lo puede corregir a mano, y por eso tiene valor ante COFEPRIS.",
+      "pasos": [
+        "En el menú, haga clic en «Libro de controlados».",
+        "Elija las fechas «Desde» y «Hasta», el medicamento, la fracción y la unidad, y haga clic en «Consultar».",
+        "Revise los recuadros de arriba: prescrito, salidas quirúrgicas, entradas o devoluciones y el saldo al cierre.",
+        "Para la revisión sanitaria, haga clic en «Imprimir libro» de arriba a la derecha."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta el asiento de una receta controlada.",
+          "solucion": "El asiento nace cuando el médico finaliza la receta eligiendo el producto del catálogo. Si la receta sigue en borrador o se escribió sin elegir el producto, no hay asiento: avise al médico."
+        },
+        {
+          "problema": "Quiero corregir un asiento.",
+          "solucion": "El libro no se corrige a mano, a propósito. La corrección se hace con el movimiento que corresponda (por ejemplo, una devolución en almacén), que deja su propio asiento."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Censo de dietas y lista de cocina",
+      "ruta": "Menú → Dietas",
+      "descripcion": "El censo de dietas muestra, por cama ocupada, la dieta activa de cada paciente, sus restricciones y desde cuándo. Arriba están los totales: camas ocupadas, con dieta activa, sin dieta activa y en ayuno (NPO). La «Lista de cocina» es el impreso que se entrega al servicio de alimentos.",
+      "pasos": [
+        "En el menú, haga clic en «Dietas».",
+        "Revise los recuadros: una cama «sin dieta activa» es un pendiente que hay que aclarar con el médico.",
+        "En «Censo de dietas por cama», revise la dieta y las restricciones de cada paciente.",
+        "Haga clic en «Lista de cocina» para imprimir la lista del servicio de alimentos.",
+        "Abajo, en «Órdenes de dieta recientes», puede imprimir cada orden con su folio DIE- o suspenderla con «Suspender»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un paciente aparece «Sin dieta activa».",
+          "solucion": "Pregunte al médico tratante qué dieta indica. Hasta que la indique, cocina no tiene qué preparar para esa cama."
+        },
+        {
+          "problema": "La lista de cocina no trae a un paciente recién ingresado.",
+          "solucion": "El paciente necesita cama asignada y una orden de dieta activa. Revise las dos cosas y vuelva a imprimir la lista."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Cambiar la dieta de un paciente",
+      "ruta": "Menú → Dietas → botón «Cambiar» (o «Asignar dieta») del renglón de la cama",
+      "descripcion": "Cambiar una dieta no edita la anterior: genera una orden nueva y la anterior queda en el historial, como pide la NOM-004. La dieta es una indicación médica: regístrela solo cuando el médico la haya indicado.",
+      "pasos": [
+        "En el censo, localice la cama y haga clic en «Cambiar» (o en «Asignar dieta» si no tiene una).",
+        "En la ventana, elija la nueva dieta del catálogo del hospital.",
+        "Escriba las restricciones (por ejemplo «sin lácteos») y las indicaciones a cocina o al paciente.",
+        "Si hace falta, abra «Plan por tiempos de comida (opcional)» y escriba la indicación de cada comida.",
+        "Haga clic en «Guardar orden». El censo se actualiza y la orden queda con folio DIE- para imprimirse."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La dieta que necesito no está en la lista.",
+          "solucion": "El catálogo de dietas es del hospital. Pídale a quien lo administra que la agregue con «Nueva dieta»; no use una parecida."
+        },
+        {
+          "problema": "Registré la dieta en la cama equivocada.",
+          "solucion": "No se borra: registre en esa cama la dieta correcta (otra orden nueva) y suspenda la equivocada con «Suspender». El historial mostrará la corrección."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "slug": "admin",
+  "titulo": "Manual del Administrador",
+  "subtitulo": "Identidad del hospital, módulos, permisos, cumplimiento, finanzas y reportes",
+  "audiencia": "perfil",
+  "perfiles": [
+    "admin"
+  ],
+  "version": "2026-10-20",
+  "resumen": "El administrador ve todo y sostiene lo que los demás usan: la identidad del hospital que sale en los impresos, los módulos encendidos, los permisos de cada puesto, el cumplimiento regulatorio, la facturación y los reportes. Antes de este cuadernillo conviene leer «Los catálogos: lo que se llena primero», porque casi todo lo que aquí se revisa depende de que los catálogos estén bien.",
+  "flujo": {
+    "recibe_de": "De la dirección del hospital: qué servicios se ofrecen, quién trabaja en cada puesto, con quién hay convenio y qué módulos se usan.",
+    "entrega_a": "A todas las áreas: si un permiso, un módulo o un dato del membrete está mal, se nota aguas abajo en admisión, piso, quirófano, farmacia y caja."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "La identidad del hospital (lo que sale en los impresos)",
+      "ruta": "Menú → Configuración → pestaña «Empresa»",
+      "descripcion": "Todo lo que aparece en el membrete y al pie de recetas, notas, hojas de enfermería y resultados sale de aquí: nombre comercial, domicilio, teléfono, correo, licencia sanitaria y logotipo. Es UNA sola fuente a propósito: si estuviera en dos lugares, algún día no coincidirían. En la misma pestaña están las tasas de «IVA por concepto» que usa el cobro y los documentos del hospital (constancia fiscal, licencias, permisos) con su fecha de vencimiento. Las pestañas «Empresa», «Región» y «Módulos del sistema» sólo las ve el administrador; «Mi cuenta» la ve todo el personal para cambiar su contraseña.",
+      "pasos": [
+        "En el menú de la izquierda, en el grupo «MÁS», haga clic en «Configuración». Abre en la pestaña «Empresa».",
+        "Revise nombre comercial, calle, colonia, ciudad, estado, teléfono, correo y licencia sanitaria COFEPRIS. El recuadro «Así sale en los impresos» le muestra el resultado.",
+        "Si cambia el logotipo, haga clic en «Elegir imagen» (PNG o JPG, máximo 2 MB). Se aplica a todos los impresos a la vez.",
+        "Haga clic en el botón azul «Guardar empresa».",
+        "Más abajo, en «IVA por concepto», revise las tasas que le indique su contador y haga clic en «Guardar tasas».",
+        "En «Documentos de la empresa», haga clic en «Cargar documento» para subir licencias y permisos con su fecha de vencimiento.",
+        "Compruebe el resultado imprimiendo cualquier documento desde un expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Cambié un dato y el impreso sigue igual.",
+          "solucion": "Genere el impreso de nuevo desde el expediente: no reimprima un PDF guardado. Si persiste, recargue la página con Ctrl+F5."
+        },
+        {
+          "problema": "Alguien del personal dice que ya no ve los datos de la empresa.",
+          "solucion": "Es correcto: esas pestañas son de administración. Esa persona conserva «Mi cuenta» para su contraseña. Si necesita un dato del membrete, lo tiene al pie de cualquier impreso."
+        },
+        {
+          "problema": "Un documento del hospital aparece como «Vencido».",
+          "solucion": "Cargue la versión renovada con «Cargar documento» y su nueva fecha de vencimiento. El vencido se conserva como historial."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Módulos del sistema: qué está encendido",
+      "ruta": "Menú → Configuración → pestaña «Módulos del sistema»",
+      "descripcion": "Cada módulo opcional se enciende o se apaga aquí, por datos y no por programación: Quirófanos / AgendaQX, Expediente Quirúrgico, Inventario avanzado, Personal y checador, Firma electrónica (e.firma del SAT) y Residente IA. Dos merecen cuidado. «Personal y checador» publica la página «/checador», que acepta PINes sin iniciar sesión: enciéndalo sólo cuando la tableta del mostrador esté instalada. «Firma electrónica (e.firma del SAT)» VIENE APAGADA: al encenderla, los médicos pueden subir su e.firma y firmar recetas, notas, solicitudes y consentimientos con folio, sello y un QR que farmacias, laboratorios y otros hospitales verifican en línea. Si la vuelve a apagar, nadie puede firmar, pero lo ya firmado sigue siendo verificable.",
+      "pasos": [
+        "En «Configuración», haga clic en la pestaña «Módulos del sistema».",
+        "Cada renglón dice qué hace el módulo y debajo si está «Activado» o «Desactivado».",
+        "Para encender la e.firma, baje hasta «Firma electrónica (e.firma del SAT)» y haga clic en el interruptor de la derecha. Queda en azul cuando está encendido.",
+        "Avise a los médicos: cada uno sube su propia e.firma desde «Configuración → Mi cuenta → Abrir e.firma». Sólo los puestos médicos (médico, cirujano, anestesiólogo) pueden firmar.",
+        "Para el checador, encienda «Personal y checador» sólo cuando la tableta ya esté en su lugar y el personal tenga PIN (capítulo de Personal)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un médico dice que no ve el botón «Firmados» en Procedimientos.",
+          "solucion": "Revise que el módulo «Firma electrónica» esté encendido aquí. El botón sólo aparece con el módulo encendido."
+        },
+        {
+          "problema": "Apagué un módulo y desapareció una pestaña del menú.",
+          "solucion": "Es lo esperado: apagar un módulo oculta sus pantallas. Los datos NO se borran; al volver a encenderlo reaparecen."
+        },
+        {
+          "problema": "Cualquiera puede abrir «/checador» desde internet.",
+          "solucion": "Es una página pública por diseño (sólo acepta PINes). Si la tableta aún no está instalada, apague «Personal y checador»."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Cumplimiento regulatorio (COFEPRIS)",
+      "ruta": "Menú → Configuración → pestaña «Cumplimiento»",
+      "descripcion": "El tablero de requisitos del establecimiento con su vigencia: licencias sanitarias, personal, convenios (por ejemplo, con un hospital de mayor resolución y ambulancia), comités, NOM y tecnovigilancia. Arriba se cuentan los vigentes, pendientes y vencidos. Sirve para llegar a una visita de verificación sabiendo qué falta, no para descubrirlo ese día.",
+      "pasos": [
+        "En «Configuración», haga clic en la pestaña «Cumplimiento».",
+        "Revise los tres recuadros de arriba: verde «Vigentes», amarillo «Pendientes» y rojo «Vencidos».",
+        "Para agregar un requisito, haga clic en el botón azul «+ Requisito» de arriba a la derecha.",
+        "Capture el requisito, su categoría (Licencias, Personal, Convenios, Comités, NOM o Tecnovigilancia), el documento o folio y la fecha de vencimiento.",
+        "Cuando se renueve, cambie el estado en la columna «Estado» y actualice la fecha."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un requisito vencido sigue en verde.",
+          "solucion": "Revise la fecha «Vence» y el estado del renglón: el estado se cambia en el selector de la derecha."
+        },
+        {
+          "problema": "No sé en qué categoría poner un documento.",
+          "solucion": "Use la categoría por la que se lo pediría el verificador: licencia del establecimiento en «Licencias», cédulas y certificaciones en «Personal», actas en «Comités»."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Perfiles de acceso y usuarios",
+      "ruta": "Menú → Perfiles de acceso",
+      "descripcion": "Un perfil es un puesto: lo que puede ver, agregar, editar y eliminar. El sistema trae siete: Administrador, Admisión, Almacén, Enfermera quirúrgica, Enfermería (recuperación y hospitalaria), Jefa de enfermería y Médico especialista. Los permisos los aplica el SERVIDOR: ocultar un menú no protege nada; quitar la capacidad sí. Las cuentas de usuario se crean en «Configuración → Usuarios y permisos → Nuevo usuario»; el puesto se asigna aquí.",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Perfiles de acceso».",
+        "A la izquierda elija el perfil. A la derecha aparece su matriz: columnas «Ver», «Agregar», «Editar» y «Eliminar».",
+        "Marque o desmarque y haga clic en el botón azul «Guardar capacidades».",
+        "Los apartados con la etiqueta «Sensible» (Finanzas, Corte de Caja, Facturación…) délos sólo a quien los necesita.",
+        "Más abajo, en «Personas», asigne a cada usuario su perfil. Si aparece el aviso «Hay N persona(s) sin perfil», corríjalo: mientras tanto, sus permisos salen del rol anterior.",
+        "Para un puesto nuevo, haga clic en «+ Nuevo perfil» arriba a la derecha y marque sólo lo indispensable."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Le quité un permiso a alguien y lo sigue viendo.",
+          "solucion": "Pídale que cierre sesión y vuelva a entrar: los permisos se leen al iniciar sesión."
+        },
+        {
+          "problema": "Alguien pide acceso «sólo por hoy».",
+          "solucion": "Nunca preste cuentas. Dele la capacidad en su perfil y quítesela después: así queda registrado quién hizo qué."
+        },
+        {
+          "problema": "Una persona entra y ve un menú distinto al de sus compañeros del mismo puesto.",
+          "solucion": "Revise en «Personas» que tenga perfil asignado. Sin perfil, sus permisos salen del rol anterior."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Datos fiscales y facturación CFDI",
+      "ruta": "Menú → Config. Facturación",
+      "descripcion": "La empresa emisora con su RFC, razón social, régimen fiscal, código postal fiscal, serie, uso de CFDI y claves SAT por omisión. Una empresa puede tener varios RFC (grupo). Aquí también se sube el CSD (certificado de sello digital) para timbrar y se administran los motivos de descuento. El domicilio fiscal (el de la Constancia) puede no ser el mismo que el domicilio comercial del membrete: no es un error.",
+      "pasos": [
+        "En el menú, en el grupo «GESTIÓN», haga clic en «Config. Facturación».",
+        "Revise razón social, RFC, régimen fiscal y C.P. fiscal contra la Constancia de Situación Fiscal.",
+        "Revise la «Licencia sanitaria (COFEPRIS)»: se imprime al pie de todos los documentos clínicos.",
+        "Para timbrar, suba el «Archivo .cer», el «Archivo .key» y la «Contraseña de la llave» del CSD. Mientras no esté, la pantalla funciona pero NO timbra.",
+        "Haga clic en «Guardar configuración».",
+        "Para agregar otra razón social del grupo, use «Agregar RFC a esta empresa»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El domicilio fiscal no es donde atendemos.",
+          "solucion": "Correcto y esperado: el fiscal viene de la Constancia; el comercial (el del membrete) se captura en Configuración → Empresa."
+        },
+        {
+          "problema": "Las facturas no se timbran.",
+          "solucion": "Revise que el CSD esté cargado y vigente. El CSD es distinto de la e.firma: el CSD factura, la e.firma firma documentos clínicos."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Finanzas: ingresos, egresos y cuentas",
+      "ruta": "Menú → Finanzas",
+      "descripcion": "La vista de conjunto del dinero del periodo: ingresos totales (cobros de recepción más ajustes manuales), egresos totales (insumos, caja chica y egresos generales) y la utilidad neta o flujo. Abajo se listan las entradas y salidas, y a la izquierda las cuentas bancarias del hospital. Es una pantalla sensible: sólo la ven los perfiles que tienen «Finanzas».",
+      "pasos": [
+        "En el menú, haga clic en «Finanzas».",
+        "Arriba elija la unidad y el periodo («Desde» y «Hasta») y haga clic en «Filtrar».",
+        "Las pestañas «Entradas de Ingresos» y «Salidas de Egresos» muestran cada movimiento con su concepto y quién lo registró.",
+        "Para registrar un movimiento de caja que no viene del cobro, haga clic en «Nuevo», elija «Ingreso» o «Egreso», capture concepto, unidad y fecha, y haga clic en «Registrar Movimiento».",
+        "Para dar de alta una cuenta bancaria, haga clic en el «+» de «Cuentas Bancarias»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un cobro no aparece en los ingresos.",
+          "solucion": "Revise el periodo y la unidad de arriba. Los ingresos salen de los pagos registrados en caja: si el cobro no se confirmó en el punto de venta, no existe."
+        },
+        {
+          "problema": "Registré un egreso con monto equivocado.",
+          "solucion": "No lo compense con otro movimiento a ciegas: registre el ajuste con un concepto que diga qué corrige. Cada movimiento queda con su usuario."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Reportes",
+      "ruta": "Menú → Reportes",
+      "descripcion": "Los reportes del hospital en un solo lugar: Sábana (línea por servicio), Corte de caja, Productividad (por médico responsable y técnico), Por departamento, Directivo, Facturación, Rentabilidad, Residentes, Sin médico que envía, Pasivo de puntos y Terapias (semanal). Todos los de montos salen del mismo motor, así que deben cuadrar entre sí.",
+      "pasos": [
+        "En el menú, haga clic en «Reportes».",
+        "Arriba elija el tipo de reporte haciendo clic en su tarjeta.",
+        "En «Filtros» fije el periodo y, si hace falta, unidad, departamento, médico o convenio.",
+        "Haga clic en el botón azul «Generar».",
+        "Para compartirlo, haga clic en «Exportar CSV»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dos reportes dan cifras distintas del mismo periodo.",
+          "solucion": "No elija «el que se ve mejor». Avise: los montos salen de un solo motor y una diferencia es un defecto que hay que corregir."
+        },
+        {
+          "problema": "El reporte sale vacío.",
+          "solucion": "Revise el periodo y los filtros; un filtro de departamento o de médico olvidado deja el reporte en cero."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Reporte semanal de terapias de rehabilitación",
+      "ruta": "Menú → Reporte de Terapias",
+      "descripcion": "Cuántos pacientes asistieron a rehabilitación y qué terapia recibieron, por semana. Lo consultan dirección, médicos y enfermería. Se alimenta de las sesiones que se registran en la pestaña «Terapias» del expediente del procedimiento, agrupadas por el catálogo de tipos de terapia.",
+      "pasos": [
+        "En el menú, haga clic en «Reporte de Terapias».",
+        "Fije el periodo y los filtros que necesite.",
+        "Haga clic en «Generar». Abajo aparecen pacientes que asistieron, sesiones impartidas y porcentaje de asistencia.",
+        "Use «Exportar CSV» para compartirlo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El reporte sale en cero.",
+          "solucion": "Revise que las sesiones se estén registrando en el expediente (pestaña «Terapias») y que los tipos de terapia estén dados de alta en Catálogos."
+        },
+        {
+          "problema": "Una terapia aparece con otro nombre.",
+          "solucion": "El reporte agrupa por el catálogo. Corrija el nombre en Catálogos → «Terapias de rehabilitación»; no cree una terapia «parecida»."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Tarjeta Cliente Frecuente",
+      "ruta": "Menú → Tarjetas · Admin",
+      "descripcion": "El programa de puntos: 1 punto = $1. Cada servicio da el porcentaje que tenga en el catálogo («Puntos %»; 0 = no da puntos). Aquí se ve el «Pasivo total del programa» —lo que el hospital debe en puntos—, se buscan tarjetas y se hacen ajustes. Los ajustes manuales crean o destruyen pasivo y quedan registrados con su usuario; el tope por operación es de 500 puntos. Dar de baja una tarjeta corta la acumulación y el canje, pero conserva el saldo. Arriba a la derecha está la «Caducidad» de puntos, apagada por omisión.",
+      "pasos": [
+        "En el menú, haga clic en «Tarjetas · Admin».",
+        "Lea el «Pasivo total del programa» arriba a la derecha: es dinero comprometido.",
+        "Busque una tarjeta por expediente o nombre y haga clic en «Buscar».",
+        "En el renglón, use las acciones para ver movimientos, aplicar un ajuste (puntos con signo y motivo), registrar la reposición del plástico o dar de baja la tarjeta.",
+        "Las tarjetas se dan de alta desde el expediente del paciente o solas, en el primer cobro con puntos."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un paciente reclama puntos que no se le acumularon.",
+          "solucion": "Revise el «Puntos %» del servicio en Catálogos: si está en 0, ese servicio no da puntos."
+        },
+        {
+          "problema": "Necesito ajustar más de 500 puntos.",
+          "solucion": "Haga varios ajustes con el mismo motivo y una nota que los relacione. El tope existe para que un error de dedo no cree pasivo grande."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "El tablero de inicio",
+      "ruta": "Menú → Inicio",
+      "descripcion": "El tablero muestra indicadores según el PUESTO de quien entra: admisión ve cobros y citas, almacén ve existencias y caducidades, el médico ve sus notas pendientes. El administrador ve todos: notas pendientes y firmadas, procedimientos del día, recaudación, por cobrar, descuentos, cancelados, productos por caducar, materiales bajo stock y gráficas por día. Arriba se elige el periodo.",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Inicio».",
+        "Use las flechas del periodo de arriba (o «Mes») para cambiar las fechas.",
+        "Cada tarjeta dice qué cuenta. Haga clic en las que llevan a una lista para ver el detalle.",
+        "Si un indicador no le sirve, quítelo con «Personalizar» (capítulo siguiente)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un indicador siempre marca cero.",
+          "solucion": "Revise el periodo de arriba y el selector de unidad. Si de plano no aplica al hospital, quítelo con «Personalizar»."
+        },
+        {
+          "problema": "Alguien entra y no ve indicadores.",
+          "solucion": "Revise en Perfiles de acceso que tenga perfil asignado: el tablero por omisión sale del puesto."
+        }
+      ]
+    },
+    {
+      "id": "cap-12",
+      "titulo": "Personalizar el tablero",
+      "ruta": "Menú → Inicio → botón «Personalizar» de arriba a la derecha",
+      "descripcion": "Cada persona puede elegir qué indicadores ver, agrupados en «Clínico», «Caja» y «Dirección». La selección es personal: no afecta a sus compañeros del mismo puesto y se puede restablecer al predeterminado del rol.",
+      "pasos": [
+        "En «Inicio», haga clic en «Personalizar», arriba a la derecha.",
+        "Marque o desmarque los indicadores que quiere ver.",
+        "Haga clic en el botón azul «Guardar».",
+        "Para volver a lo que trae su puesto, haga clic en «Restablecer a mi rol», abajo a la izquierda."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Quité un indicador y ahora lo necesito.",
+          "solucion": "Abra «Personalizar» y vuelva a marcarlo, o use «Restablecer a mi rol»."
+        },
+        {
+          "problema": "Cambié mi tablero y un compañero dice que el suyo también cambió.",
+          "solucion": "No es posible: la selección es de cada usuario. Lo más probable es que su compañero tenga otro periodo o unidad seleccionados."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Documentos legales y consentimientos",
+      "ruta": "Menú → Doc. Legales",
+      "descripcion": "Aquí viven las plantillas del aviso de privacidad, la carta de derechos de los pacientes y los consentimientos informados (ingreso hospitalario, anestésico, procedimientos quirúrgicos) y la liberación de responsabilidad. Cada cambio genera una nueva versión vigente; los consentimientos ya generados conservan el texto con el que se firmaron (NOM-004).",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Doc. Legales».",
+        "En la tarjeta del documento, haga clic en el botón azul «Editar contenido».",
+        "Corrija el «Título del documento» o el «Contenido legal» y guarde: queda como versión nueva y vigente.",
+        "Los documentos que se generen a partir de ahora usan la versión nueva."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un consentimiento firmado tiene el texto viejo.",
+          "solucion": "Es correcto: lo firmado no cambia. Sólo los nuevos toman la versión nueva."
+        },
+        {
+          "problema": "No sé si un cambio de redacción requiere revisión jurídica.",
+          "solucion": "Ante la duda, no lo publique: todo consentimiento nuevo se imprime con la versión vigente desde el momento en que guarda."
+        }
+      ]
+    },
+    {
+      "id": "cap-13",
+      "titulo": "Derechos ARCO (protección de datos)",
+      "ruta": "Menú → Derechos ARCO",
+      "descripcion": "El registro de las solicitudes de Acceso, Rectificación, Cancelación y Oposición que hacen los pacientes sobre sus datos personales (LFPDPPP). La cancelación procede salvo la información que deba conservarse por obligación legal: el expediente clínico se conserva al menos 5 años (NOM-004). El export de los datos de un paciente se descarga desde su ficha en «Pacientes» (botón «Exportar datos (ARCO / portabilidad)»).",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Derechos ARCO».",
+        "Haga clic en el botón azul «+ Nueva solicitud» de arriba a la derecha.",
+        "Capture el solicitante (titular o representante), su contacto, el tipo de derecho y el detalle de la solicitud.",
+        "Guarde. La solicitud queda con folio y estatus para darle seguimiento hasta su respuesta."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un paciente pide que se borre su expediente.",
+          "solucion": "Registre la solicitud de cancelación, pero el expediente clínico no se borra: la NOM-004 obliga a conservarlo. Se cancela lo que no tenga obligación de conservarse."
+        },
+        {
+          "problema": "Un paciente pide una copia de todos sus datos.",
+          "solucion": "Registre la solicitud de acceso y descargue el export desde su ficha en «Pacientes» con «Exportar datos (ARCO / portabilidad)»."
+        }
+      ]
+    },
+    {
+      "id": "cap-14",
+      "titulo": "Personal: expediente laboral y PIN del checador",
+      "ruta": "Menú → Personal",
+      "descripcion": "El expediente laboral de cada trabajador: puesto, unidad, fecha de ingreso, NSS, CURP, RFC, cuenta del sistema (opcional) y su PIN de kiosco de 4 dígitos para checar entrada y salida. Las pestañas son «Empleados», «Asistencia del día», «Horas de la semana», «Incidencias» y «Horarios». Este menú sólo aparece con el módulo «Personal y checador» encendido. «Personal» es el expediente de trabajo; «Perfiles de acceso» son los permisos del sistema: son cosas distintas.",
+      "pasos": [
+        "En el menú, haga clic en «Personal».",
+        "Para dar de alta, haga clic en el botón azul «Dar de alta» de arriba a la derecha.",
+        "Capture nombre completo, puesto, unidad, fecha de ingreso, fecha de nacimiento y el PIN de kiosco (4 dígitos).",
+        "Si la persona usa el sistema, ligue su «Cuenta del sistema»; si no, deje «Sin cuenta».",
+        "En «Horarios» asígnele su plantilla de turno (incluidas guardias nocturnas); en «Incidencias» registre faltas, permisos y vacaciones.",
+        "Para una baja, use «Registrar baja» con fecha y motivo: el expediente se CONSERVA como prueba de jornada."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La persona no puede checar en la tableta.",
+          "solucion": "Revise que tenga PIN asignado, que no esté dada de baja y que el módulo «Personal y checador» esté encendido."
+        },
+        {
+          "problema": "No aparece el menú «Personal».",
+          "solucion": "El módulo está apagado. Enciéndalo en Configuración → Módulos del sistema."
+        }
+      ]
+    },
+    {
+      "id": "cap-15",
+      "titulo": "Médicos credencializados y solicitudes de registro",
+      "ruta": "Menú → Médicos",
+      "descripcion": "El expediente de cada médico que atiende en el hospital, en tres clasificaciones: especialista, general y anestesiólogo. Incluye datos profesionales (cédula, cédula de especialidad, universidad, consejo certificador y vigencia de la certificación), consultorio, firma autógrafa, datos bancarios y fiscales, y sus documentos en PDF o imagen. El botón «Solicitudes» muestra los registros que médicos, anestesiólogos y enfermería dejan desde el botón «Registro» de la pantalla de acceso: no crean cuentas solas, las revisa el administrador.",
+      "pasos": [
+        "En el menú, haga clic en «Médicos».",
+        "Los filtros de arriba separan por clasificación y dicen cuántos hay de cada una.",
+        "Para dar de alta, haga clic en el botón azul «+ Nuevo médico».",
+        "Capture los datos profesionales y la «Certificación vigente hasta»: es lo que permite saber cuándo se vence.",
+        "Suba la cédula y la certificación con «Cargar documento (PDF o imagen)».",
+        "Para revisar los registros recibidos, haga clic en «Solicitudes»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La columna «Certificación» dice «Sin fecha» o «Vencida».",
+          "solucion": "Capture o actualice la vigencia y suba el documento renovado. Una revisión sanitaria pide ver justo eso."
+        },
+        {
+          "problema": "Un médico no aparece al programar una cirugía.",
+          "solucion": "Revise que esté «Activo». El equipo quirúrgico (cirujanos y anestesiólogos) de AgendaQX se administra además en Catálogos, pestañas «Cirujanos» y «Anestesiólogos»."
+        }
+      ]
+    }
+  ]
+}

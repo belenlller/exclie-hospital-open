@@ -1,0 +1,1073 @@
+{
+  "slug": "manual-general",
+  "titulo": "Manual general del sistema",
+  "subtitulo": "Manual general del sistema hospitalario: de la admisión al egreso",
+  "audiencia": "todos",
+  "perfiles": [],
+  "version": "2026-11-24",
+  "resumen": "Manual general para todo el personal del hospital. Explica qué es el sistema y cómo se entra, el mapa de módulos, el flujo del paciente desde la admisión hasta el egreso, un capítulo por cada módulo y un apartado de cumplimiento: expediente clínico NOM-004, impresos con folio y QR, e.firma del SAT y privacidad. Los cuadernillos de cada puesto amplían el detalle de su trabajo diario.",
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Qué es el sistema y cómo entrar",
+      "ruta": "Navegador → https://hospital.example.com/",
+      "descripcion": "Es el sistema de información hospitalaria del hospital: un solo lugar para el paciente desde que llega a Admisión, Urgencias o Consulta Externa hasta que se va de alta con su cuenta cobrada y facturada. Reúne el expediente clínico (NOM-004), enfermería, quirófano, laboratorio, banco de sangre, dietas, farmacia y almacén, caja, facturación CFDI y la configuración del hospital. Funciona en el navegador: no se instala nada en la computadora. Cada persona tiene su propia cuenta y ve solo los módulos de su puesto (su «perfil de acceso»). Dirección de la demostración: https://hospital.example.com/ (también funciona escribiendo hospital.example.com). Es una dirección temporal para demostraciones; la definitiva la dará Sistemas cuando el hospital adopte el sistema.",
+      "pasos": [
+        "Abra el navegador (Chrome, Edge o Safari) y escriba https://hospital.example.com/ (o la dirección que le dé Sistemas).",
+        "En la demostración, abajo del botón de entrar aparecen los «Accesos rápidos de prueba»: un botón por puesto (Administrador, Médico, Admisión, Enfermería, Almacén…). Un clic y entra con ese puesto, sin escribir correo ni contraseña. Los pacientes y precios que verá son ficticios.",
+        "En «Inicia sesión», escriba su correo institucional y su contraseña. El ojo a la derecha de la contraseña la muestra para revisar que esté bien escrita.",
+        "Haga clic en el botón azul «Iniciar sesión». El sistema abre en «Inicio», el tablero de su puesto.",
+        "Si olvidó su contraseña, haga clic en «¿Olvidaste tu contraseña?»: le llega un enlace a su correo para crear una nueva.",
+        "Al terminar su turno, cierre sesión con el botón de salida que está junto a su nombre, abajo a la izquierda del menú. Nunca deje su sesión abierta en una computadora compartida: todo lo que se haga con ella queda a su nombre."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La página tarda mucho en abrir o se queda en blanco.",
+          "solucion": "Revise su conexión a internet y recargue la página una sola vez. Si sigue sin abrir, avise a Sistemas."
+        },
+        {
+          "problema": "Dice que el correo o la contraseña no son correctos.",
+          "solucion": "Revise mayúsculas y que no haya un espacio al final del correo. Si sigue igual, use «¿Olvidaste tu contraseña?» o pida a Sistemas que le restablezca el acceso."
+        },
+        {
+          "problema": "Entro pero no veo un módulo que necesito.",
+          "solucion": "El menú muestra solo lo que su perfil de acceso permite. Pídale al administrador que revise su perfil en «Perfiles de acceso»; no use la cuenta de un compañero."
+        },
+        {
+          "problema": "La sesión se cerró sola.",
+          "solucion": "Por seguridad la sesión caduca tras un rato sin uso. Vuelva a entrar; lo que ya había guardado no se pierde."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Cómo se lee la pantalla",
+      "ruta": "Cualquier pantalla del sistema",
+      "descripcion": "Todas las pantallas tienen la misma forma. A la izquierda está el menú, agrupado en «Principal» (la atención del paciente), «Gestión» (caja, inventarios, catálogos) y «Más» (configuración, documentos legales). Arriba a la izquierda, el recuadro «Entrenamiento» abre los manuales. En la barra superior están el selector de unidad, el pin de seguimientos, la campana de avisos y su nombre con su puesto. El centro es el área de trabajo.",
+      "pasos": [
+        "Para ir a un módulo, haga clic en su nombre en el menú de la izquierda; el módulo abierto queda resaltado en azul.",
+        "El botón de dos paneles junto al título de la pantalla esconde o muestra el menú para ganar espacio.",
+        "El selector de unidad de la barra superior filtra lo que ve por unidad; si «no aparece» algo, revise primero que esté en la unidad correcta.",
+        "La campana muestra sus avisos sin leer (el número rojo es cuántos).",
+        "El pin verde guarda a los pacientes que usted fijó para seguimiento cercano: un clic y regresa a su expediente desde cualquier pantalla.",
+        "Los botones azules son la acción principal de cada pantalla («+ Nuevo…», «Guardar», «Cobrar»)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro un registro que sé que existe.",
+          "solucion": "Revise el selector de unidad y el rango de fechas «Desde / Hasta» de la pantalla: casi todas abren filtradas en el día de hoy."
+        },
+        {
+          "problema": "El menú desapareció.",
+          "solucion": "Se ocultó con el botón de dos paneles de la barra superior; haga clic otra vez para mostrarlo."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Mapa de módulos",
+      "ruta": "Menú de la izquierda (vista del administrador)",
+      "descripcion": "Así se reparte el sistema. Cada módulo tiene su capítulo en este manual. El administrador ve todo; los demás puestos ven solo su parte.",
+      "pasos": [
+        "Atención del paciente — Pacientes (alta y expediente del paciente), Lista de Trabajo (cada atención con su cobro), Procedimientos (el expediente clínico del episodio), Agendas y AgendaQX (quirófano), Urgencias (triage), Consulta Externa, Interconsultas.",
+        "Servicios de apoyo — Laboratorio (LIS: solicitud, captura y reporte), Banco de Sangre, Dietas, Bitácoras por área.",
+        "Caja y finanzas — Cobro en Lista de Trabajo (POS) con IVA por concepto, Cotizaciones, Facturación CFDI, Corte de Caja, Finanzas, Reportes, Convenios.",
+        "Farmacia y almacén — Inventarios (existencias, lotes, caducidades, CEYE, camas y carro rojo, órdenes de compra), Farmacia, Libro de controlados, Proveedores.",
+        "Administración — Catálogos, Médicos, Personal, Perfiles de acceso, Configuración (empresa, módulos, cumplimiento, e.firma), Doc. Legales, Derechos ARCO, Config. Facturación.",
+        "Para el paciente y para terceros — Portal del paciente (registro previo), Mi espacio de resultados y la página pública que verifica el folio y el QR de cada impreso."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un compañero ve un módulo que yo no.",
+          "solucion": "Es normal: cada perfil ve lo de su puesto. Si su trabajo lo necesita, que su jefe lo pida al administrador."
+        },
+        {
+          "problema": "Un módulo aparece en el manual pero no en el menú de nadie.",
+          "solucion": "Algunos módulos se encienden por hospital desde Configuración → Módulos del sistema (por ejemplo, Personal y checador, o la e.firma). Consulte al administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "El flujo del paciente, de la admisión al egreso",
+      "ruta": "Admisión → expediente → servicios → caja → egreso",
+      "descripcion": "Lo más importante de entender del sistema: cada atención del paciente es un renglón de la Lista de Trabajo (un «episodio» o «procedimiento») y de él cuelga todo lo demás: notas, enfermería, cama, laboratorio, dieta, cargos y factura. Si nadie abre el episodio, el médico y la enfermera no tienen dónde escribir.",
+      "pasos": [
+        "Llegada: Admisión busca al paciente en «Pacientes» y, si no existe, lo da de alta. El paciente pudo haberse registrado antes en el portal; Admisión revisa su pre-registro.",
+        "Apertura del episodio: según por dónde entra — «Nuevo Registro» en Lista de Trabajo, «Programar Cirugía» en AgendaQX, «Pasar a consulta» en Consulta Externa o «Ingresar» desde Urgencias. Todos crean el renglón del episodio.",
+        "Cama: al hospitalizar se asigna una cama disponible (desde Urgencias o en la pestaña Enfermería del expediente).",
+        "Atención clínica: en «Procedimientos» el médico escribe historia clínica, notas de evolución e indicaciones; enfermería registra signos, kárdex e insumos; se piden laboratorios, interconsultas, transfusiones y la dieta.",
+        "Quirófano (si aplica): cirugía segura, anestesia, registro trans-operatorio, nota quirúrgica y recuperación (Aldrete).",
+        "Cuenta: insumos, medicamentos y cargos hospitalarios se acumulan en la cuenta del episodio; Caja la cobra desde «$ Cobrar».",
+        "Egreso: el médico finaliza la nota de egreso, enfermería libera la cama (queda en limpieza), Caja cobra y factura, y el paciente se lleva sus impresos con folio y QR."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El médico dice que no ve al paciente en su bandeja.",
+          "solucion": "Revise que el episodio exista en la Lista de Trabajo, en la fecha correcta y con el médico responsable asignado."
+        },
+        {
+          "problema": "Se abrió el episodio dos veces.",
+          "solucion": "No capture en los dos. Avise al administrador para cancelar el duplicado con motivo; un episodio no se borra."
+        },
+        {
+          "problema": "La cuenta sale en ceros.",
+          "solucion": "Los cargos se cargan desde el cobro («Cargar cargos de la cirugía») o llegan del consumo de insumos; revise que enfermería haya registrado lo consumido."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Entrenamiento: dónde están los manuales",
+      "ruta": "Menú → recuadro «Entrenamiento» (arriba a la izquierda)",
+      "descripcion": "Este manual y los cuadernillos de cada puesto viven dentro del propio sistema. El buscador encuentra una palabra en todos los manuales que usted puede ver y le dice en qué capítulo está.",
+      "pasos": [
+        "Haga clic en el recuadro «Entrenamiento», arriba a la izquierda del menú.",
+        "Escriba lo que quiere hacer en la caja «¿Qué necesita hacer?» (por ejemplo «asignar cama») y haga clic en «Buscar».",
+        "Haga clic en un resultado para abrir el manual justo en ese capítulo.",
+        "Con «Leer en pantalla» lo lee en el sistema; con «Descargar PDF» se lleva una copia para imprimir."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el cuadernillo de mi puesto.",
+          "solucion": "Cada perfil ve los suyos y los generales. Si falta, el administrador debe revisar su perfil de acceso."
+        },
+        {
+          "problema": "El buscador no encuentra nada.",
+          "solucion": "Escriba palabras sueltas y sin acentos («cama», «cobrar»). Todas las palabras deben estar en el mismo capítulo."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Pacientes: alta y expediente del paciente",
+      "ruta": "Menú → Pacientes",
+      "descripcion": "El padrón de pacientes del hospital. Antes de dar de alta, busque: un paciente duplicado parte su expediente en dos. Desde cada renglón se abre el expediente del paciente (resumen clínico, alergias, antecedentes, procedimientos y compras), su historial, su estado de cuenta y la exportación de sus datos para derechos ARCO.",
+      "pasos": [
+        "En el menú haga clic en «Pacientes» y escriba nombre, expediente, correo o teléfono en la caja de búsqueda; haga clic en «Buscar».",
+        "Si no existe, haga clic en el botón azul «Nuevo Paciente» (arriba a la derecha). Capture nombre y apellidos separados, sexo, fecha de nacimiento, CURP y teléfono; «Escanear identificación (IA)» llena los datos desde una foto de la identificación, que usted revisa.",
+        "Haga clic en «Siguiente», capture los antecedentes clínicos y alergias que conozca, y guarde.",
+        "Para ver todo lo del paciente, haga clic en el ícono de carpeta («Expediente Clínico») de su renglón.",
+        "Si el paciente se registró en el portal, su solicitud está en el botón «Pre-registros»: ábrala, revise y «Abrir expediente nuevo» o «Unir a este expediente»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Di de alta al mismo paciente dos veces.",
+          "solucion": "Avise al administrador de inmediato, antes de abrir episodios en los dos registros."
+        },
+        {
+          "problema": "No encuentro al paciente.",
+          "solucion": "Busque por un solo apellido o por teléfono; el buscador no corrige errores de dedo del alta original."
+        },
+        {
+          "problema": "El pre-registro del portal ya tiene expediente.",
+          "solucion": "Use «Unir a este expediente» en lugar de abrir uno nuevo."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Admisión: abrir la atención en la Lista de Trabajo",
+      "ruta": "Menú → Lista de Trabajo → «+ Nuevo Registro»",
+      "descripcion": "La Lista de Trabajo es el tablero de las atenciones: paciente, unidad, convenio, servicio, importe, estado clínico y pago. Las cirugías de AgendaQX y las consultas aparecen solas; el «Nuevo Registro» es para todo lo demás (por ejemplo, un estudio de laboratorio).",
+      "pasos": [
+        "En el menú, haga clic en «Lista de Trabajo» y luego en el botón azul «+ Nuevo Registro».",
+        "Busque al paciente por nombre o teléfono; si no existe, dese de alta primero en «Pacientes».",
+        "Elija la unidad, el convenio (de él depende el precio) y el médico que envía.",
+        "Elija el servicio del catálogo y haga clic en «Registrar». El renglón aparece con estado y pago.",
+        "Use los filtros «Desde / Hasta», «Estado» y «Buscar» para encontrar atenciones de otros días."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el servicio que necesito.",
+          "solucion": "No elija uno «parecido»: el precio y los reportes saldrían mal. Pídale al administrador que lo dé de alta en Catálogos."
+        },
+        {
+          "problema": "No veo lo que registré.",
+          "solucion": "La lista abre en el día de hoy; amplíe «Desde» o revise el selector de unidad."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Caja: cobrar con IVA por concepto",
+      "ruta": "Menú → Lista de Trabajo → botón «$ Cobrar» del renglón",
+      "descripcion": "El punto de venta (POS) cobra el episodio. El sistema calcula el IVA por concepto en el servidor: los servicios y cargos hospitalarios llevan 16 % y los medicamentos van sin IVA; usted no teclea montos de impuestos. Se pueden combinar formas de pago, aplicar un descuento con su motivo y cobrar con puntos de la Tarjeta Cliente Frecuente.",
+      "pasos": [
+        "En la Lista de Trabajo, haga clic en el botón azul «$ Cobrar» del renglón del paciente.",
+        "Revise los conceptos de arriba y, si el servicio es de cuenta desglosada, la cuenta (capítulo siguiente).",
+        "Si aplica un descuento, elija «Tipo descuento», la cantidad y el motivo (obligatorio).",
+        "En «Forma(s) de pago» elija efectivo, tarjeta o transferencia; con «+ Agregar forma» divide el pago.",
+        "Revise el resumen: subtotal sin IVA, descuento, base gravable, IVA y total. «Cambio» le dice cuánto devolver.",
+        "Haga clic en «Confirmar y cobrar». La nota de venta recibe su folio consecutivo automáticamente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El total no cuadra con lo que esperaba el paciente.",
+          "solucion": "El precio sale del catálogo y del convenio del episodio. Revise que el convenio sea el correcto antes de cobrar."
+        },
+        {
+          "problema": "Me equivoqué de forma de pago.",
+          "solucion": "No cobre de nuevo: avise al administrador o a su jefe para corregir el cobro; queda registrado quién lo hizo."
+        },
+        {
+          "problema": "El botón «Confirmar y cobrar» no se activa.",
+          "solucion": "La suma de las formas de pago debe cubrir el total y el descuento debe llevar motivo."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "La cuenta del paciente y los cargos hospitalarios",
+      "ruta": "Lista de Trabajo → «$ Cobrar» → bloque «Cuenta desglosada»",
+      "descripcion": "Cuando el servicio se cobra como cuenta desglosada (no como paquete), el cobro muestra la cuenta del episodio: insumos y medicamentos que vienen del consumo registrado por enfermería, y cargos hospitalarios (día-cama, quirófano, recuperación, oxígeno…) del catálogo. El precio y la tasa los pone el catálogo; los honorarios médicos se cobran aparte.",
+      "pasos": [
+        "Abra el cobro con «$ Cobrar». Si el servicio es de cuenta desglosada verá el bloque «Cuenta desglosada».",
+        "Haga clic en «Cargar cargos de la cirugía» para traer la plantilla de cargos del servicio.",
+        "Para agregar otro cargo, elíjalo en «Agregar cargo hospitalario», ponga la cantidad y haga clic en «+ Agregar».",
+        "Si un cargo sobra, haga clic en la X de su renglón y escriba el motivo: el cargo se anula, no se borra, y queda a la vista en «Ver cargos anulados».",
+        "Cuando el episodio ya está cobrado, la cuenta queda cerrada y no se modifica."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el bloque de cuenta desglosada.",
+          "solucion": "El servicio está en modo paquete. El modo de cobro lo cambia el administrador en Catálogos."
+        },
+        {
+          "problema": "Falta un insumo en la cuenta.",
+          "solucion": "Los insumos llegan de la pestaña «Insumos Consumidos» del expediente; pida a enfermería que lo registre allí."
+        },
+        {
+          "problema": "Un cargo no está en la lista.",
+          "solucion": "El catálogo de cargos hospitalarios lo administra el administrador (Catálogos → Cargos hospitalarios)."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Cotizaciones",
+      "ruta": "Menú → Cotizaciones → «+ Nueva cotización»",
+      "descripcion": "Presupuestos para pacientes y prospectos: insumos, medicamentos, cargos hospitalarios y honorarios, con el IVA por concepto calculado en el servidor. Una cotización se imprime y se puede ligar al expediente.",
+      "pasos": [
+        "En el menú haga clic en «Cotizaciones» y luego en «+ Nueva cotización».",
+        "Busque al paciente o escriba el nombre del prospecto, y elija la vigencia.",
+        "Elija el procedimiento y agregue los conceptos: insumos, medicamentos, cargos hospitalarios y honorarios.",
+        "Revise el total y haga clic en «Guardar»; imprímala con el botón «Imprimir» de su renglón."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El precio cotizado no es el que se cobró.",
+          "solucion": "La cotización es un presupuesto con vigencia; el cobro usa el precio del catálogo y el convenio vigentes el día del cobro."
+        },
+        {
+          "problema": "La cotización venció.",
+          "solucion": "Haga una nueva con los precios actuales."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Facturación CFDI",
+      "ruta": "Menú → Facturación",
+      "descripcion": "Las facturas CFDI emitidas por el hospital, con su PDF y XML. Arriba están la factura global al público en general y la factura concentradora. Los datos fiscales y el certificado de sello digital del hospital se configuran en «Config. Facturación».",
+      "pasos": [
+        "En el menú haga clic en «Facturación» para ver las facturas emitidas.",
+        "Desde cada factura descargue el PDF y el XML o reenvíela por correo.",
+        "Para facturar las ventas de mostrador del periodo, use «Factura global PG».",
+        "Para juntar varios cobros en una sola factura, use «Factura concentradora»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No timbra.",
+          "solucion": "El administrador debe cargar el certificado de sello digital (CSD) del hospital en Config. Facturación."
+        },
+        {
+          "problema": "El RFC del paciente está mal.",
+          "solucion": "Corríjalo en su expediente antes de facturar; una factura timbrada con error se cancela y se emite otra."
+        }
+      ]
+    },
+    {
+      "id": "cap-12",
+      "titulo": "Corte de caja",
+      "ruta": "Menú → Corte de Caja",
+      "descripcion": "El corte del día por cobrador: detalle de cobros, resumen por forma de pago, lo pendiente de cobro y el total. Quien tiene el permiso ve el «Corte Maestro» de todos los cobradores.",
+      "pasos": [
+        "En el menú haga clic en «Corte de Caja».",
+        "Revise el detalle de cobros, el resumen general del día y los pacientes pendientes de pago.",
+        "Si tiene permiso, elija otro cobrador en «Ver corte de».",
+        "Haga clic en «Imprimir» para entregar el corte firmado."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El corte no cuadra con el efectivo.",
+          "solucion": "Revise cobros con varias formas de pago y descuentos; cada cobro dice quién lo hizo."
+        },
+        {
+          "problema": "Falta un cobro de un compañero.",
+          "solucion": "Cada quien ve su corte; el maestro lo ve quien tiene el permiso de ver el corte de todos."
+        }
+      ]
+    },
+    {
+      "id": "cap-13",
+      "titulo": "Urgencias: llegada y triage",
+      "ruta": "Menú → Urgencias",
+      "descripcion": "El tablero del día de Urgencias. El triage tiene cinco niveles y la fila se ordena por prioridad clínica: Rojo (resucitación, atención inmediata), Naranja (emergencia, 10 minutos o menos), Amarillo (urgencia, 60 minutos o menos), Verde (menos urgente, 2 horas o menos) y Azul (no urgente, 4 horas o menos).",
+      "pasos": [
+        "Para registrar a quien llega, haga clic en el botón azul «+ Registrar llegada», elija al paciente y escriba el motivo de consulta.",
+        "En el renglón, haga clic en «Triage» (o «Asignar triage»): elija el nivel, capture los signos vitales y haga clic en «Registrar triage».",
+        "Cuando el médico lo recibe, haga clic en «Atender»; el estado pasa a «En atención».",
+        "Para egresar desde Urgencias haga clic en «Alta»; para hospitalizar, vea el capítulo siguiente.",
+        "El ícono de impresora del renglón imprime la Hoja de Urgencias."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente grave aparece abajo de la lista.",
+          "solucion": "La fila se ordena por triage: si no tiene nivel asignado, asígnelo de inmediato."
+        },
+        {
+          "problema": "Registré la llegada de la persona equivocada.",
+          "solucion": "No le asigne triage; avise a su jefe para darla de alta con la observación del error."
+        }
+      ]
+    },
+    {
+      "id": "cap-14",
+      "titulo": "Hospitalización: ingreso desde Urgencias",
+      "ruta": "Menú → Urgencias → botón «Ingresar» del renglón",
+      "descripcion": "Ingresar a un paciente de Urgencias abre su episodio de hospitalización (un renglón nuevo en la Lista de Trabajo y su expediente en Procedimientos) y, si se elige, le asigna una cama disponible. A partir de ahí todo se documenta en ese episodio.",
+      "pasos": [
+        "En el renglón del paciente en atención, haga clic en «Ingresar».",
+        "En «Cama (disponible)» elija la cama; puede dejar «Sin asignar cama por ahora» y asignarla después.",
+        "Haga clic en «Confirmar ingreso». El estado de Urgencias pasa a «Hospitalizado» y la cama queda ocupada.",
+        "Abra el expediente del nuevo episodio en «Procedimientos» para la nota de ingreso y las indicaciones."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece la cama que quiero.",
+          "solucion": "Solo se ofrecen camas disponibles. Una cama en limpieza o mantenimiento se libera desde Inventarios → Camas / Carro rojo."
+        },
+        {
+          "problema": "Ingresé sin cama.",
+          "solucion": "Asígnela en Procedimientos → expediente → pestaña «Enfermería» → barra de cama."
+        }
+      ]
+    },
+    {
+      "id": "cap-15",
+      "titulo": "Camas: asignar, liberar y el tablero de camas",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería»; Inventarios → «Camas / Carro rojo»",
+      "descripcion": "Cada cama tiene área y estado: disponible, ocupada, limpieza o mantenimiento. En el expediente del episodio se asigna y se libera la cama del paciente; al liberarla pasa a limpieza. El tablero «Camas / Carro rojo» muestra todas las camas del hospital por área y lleva el registro de revisión del carro rojo.",
+      "pasos": [
+        "Para asignar: abra el expediente en «Procedimientos», pestaña «Enfermería»; en la barra «Sin cama asignada» elija la cama y haga clic en «Asignar».",
+        "Para liberar (egreso o traslado): en la misma barra, libere la cama; quedará en «Limpieza».",
+        "Para ver la ocupación: menú «Inventarios», pestaña «Camas / Carro rojo»; filtre por unidad o área.",
+        "Cuando la cama quede limpia, cambie su estado a «Disponible» en ese tablero."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una cama aparece ocupada pero el paciente ya se fue.",
+          "solucion": "Libérela desde el expediente del paciente; así queda la hora del egreso de la cama."
+        },
+        {
+          "problema": "No puedo asignar una cama.",
+          "solucion": "Solo se asignan camas «Disponible»; revise su estado en el tablero."
+        }
+      ]
+    },
+    {
+      "id": "cap-16",
+      "titulo": "Consulta Externa",
+      "ruta": "Menú → Consulta Externa",
+      "descripcion": "La agenda del día por consultorio. Cada cita sigue su ciclo: confirmada, llegada, en espera, en consulta, atendida o no acudió. «Pasar a consulta» abre el episodio del paciente en el expediente.",
+      "pasos": [
+        "Para agendar, haga clic en «+ Nueva cita»: paciente, tipo de cita, consultorio, médico, fecha y hora.",
+        "Cuando el paciente llega, haga clic en «Llegada»; el sistema cuenta su tiempo de espera.",
+        "El médico hace clic en «Pasar a consulta» y, al terminar, en «Terminar».",
+        "Si no se presentó, «No acudió». «Hoja del día» imprime la agenda y «Comprobante de cita» el comprobante para el paciente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dos citas a la misma hora en el mismo consultorio.",
+          "solucion": "Revise la agenda antes de guardar y mueva una de las dos con «Editar»."
+        },
+        {
+          "problema": "El médico no ve al paciente en su expediente.",
+          "solucion": "Hasta «Pasar a consulta» no existe el episodio clínico."
+        }
+      ]
+    },
+    {
+      "id": "cap-17",
+      "titulo": "Interconsultas",
+      "ruta": "Menú → Interconsultas",
+      "descripcion": "Una sola bandeja para urgencias, hospitalización y consulta. Cada interconsulta cuelga del episodio del paciente, lleva especialidad y prioridad, y la respuesta se guarda como nota de interconsulta NOM-004 en el expediente. Se imprime con su folio ITC.",
+      "pasos": [
+        "Para pedir una, haga clic en «Solicitar interconsulta»: paciente/episodio, especialidad, prioridad y motivo.",
+        "El especialista hace clic en «Atender» para tomarla.",
+        "Para contestar, haga clic en «Responder», escriba hallazgos, impresión diagnóstica y recomendaciones, y envíe.",
+        "Use las pestañas «Abiertas», «Respondidas», «Canceladas» y «Todas»; el ícono de impresora imprime la ITC."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La interconsulta urgente lleva horas sin atender.",
+          "solucion": "Revise la columna «Transcurrido» y avise al jefe de servicio."
+        },
+        {
+          "problema": "Respondí con un error.",
+          "solucion": "La respuesta queda como nota firmada: corrija con una nota nueva, no se edita la anterior."
+        }
+      ]
+    },
+    {
+      "id": "cap-18",
+      "titulo": "El expediente clínico del episodio (Procedimientos)",
+      "ruta": "Menú → Procedimientos",
+      "descripcion": "A la izquierda está la bandeja de episodios; a la derecha, el expediente del que elija, con sus pestañas: diagnóstico, insumos, anestesia, cirugía segura, consentimientos, notas Qx, enfermería, hoja de ingreso, laboratorios, archivos, notas de ingreso, preoperatoria, evoluciones, egreso, kárdex, indicaciones, implantes, histopatología, terapias y dieta. Cada perfil ve solo las pestañas de su puesto.",
+      "pasos": [
+        "En el menú haga clic en «Procedimientos».",
+        "Use «Buscar paciente», las fechas «Desde / Hasta», «Médico responsable» y «Estado», y haga clic en «Buscar Procedimientos».",
+        "Haga clic en la tarjeta del paciente para abrir su expediente a la derecha.",
+        "Recorra las pestañas con las flechas a los lados. El aviso amarillo de arriba le dice qué falta (por ejemplo, un preoperatorio incompleto).",
+        "Arriba están «Imprimir» (todos los impresos del expediente) y, si la e.firma está encendida, «Firmados»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La bandeja está vacía.",
+          "solucion": "Abre filtrada en hoy y en sus pacientes; amplíe fechas o cambie «Médico responsable»."
+        },
+        {
+          "problema": "No veo una pestaña que necesito.",
+          "solucion": "Las pestañas dependen de su perfil; pídale al administrador que lo revise."
+        }
+      ]
+    },
+    {
+      "id": "cap-19",
+      "titulo": "Notas médicas: historia clínica, evolución y egreso",
+      "ruta": "Procedimientos → expediente → pestañas «Nota de ingreso», «Evoluciones», «Nota de egreso»",
+      "descripcion": "Las notas siguen la NOM-004: historia clínica y nota de ingreso, nota preoperatoria, notas de evolución con signos vitales, nota quirúrgica, nota de egreso con el plan de alta, y nota de interconsulta. Cada nota se puede dictar. Al finalizarla queda inmutable.",
+      "pasos": [
+        "Abra la pestaña de la nota que va a escribir.",
+        "Capture los campos o use «Dictar» para llenarlos con la voz; revise el texto.",
+        "Guarde como borrador mientras trabaja.",
+        "Cuando esté completa, finalícela: queda sellada con su nombre, fecha y versión, y ya no se edita.",
+        "Para corregir una nota finalizada, cree una nueva versión; la anterior se conserva."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No puedo editar una nota.",
+          "solucion": "Está finalizada (NOM-004). Haga una nueva versión con la corrección."
+        },
+        {
+          "problema": "El dictado no entendió bien.",
+          "solucion": "Corrija el texto antes de guardar; el dictado solo propone."
+        }
+      ]
+    },
+    {
+      "id": "cap-20",
+      "titulo": "Indicaciones médicas y kárdex de enfermería",
+      "ruta": "Procedimientos → expediente → pestañas «Evoluciones», «Indicaciones» y «Kárdex»",
+      "descripcion": "El médico da las órdenes en la «Hoja de indicaciones médicas» (pestaña «Evoluciones») y escribe la hoja de indicaciones con soluciones y medicamentos en la pestaña «Indicaciones»; cada cambio es una versión nueva. Enfermería ve las órdenes en las pestañas «Enfermería» y «Kárdex», marca «Enterado» y «Aplicada», y registra cada medicamento en el kárdex con dosis, vía y horario.",
+      "pasos": [
+        "Médico: en «Evoluciones», bloque «Hoja de indicaciones médicas», agregue la orden; en «Indicaciones», capture soluciones y medicamentos y guarde la hoja.",
+        "Enfermería: en «Kárdex» o «Enfermería», revise la «Hoja de indicaciones médicas» y haga clic en «Enterado»; al cumplirla, en «Aplicada».",
+        "En «Kárdex», registre cada medicamento con «Agregar medicamento» y su horario.",
+        "Imprima la hoja de indicaciones o el kárdex desde «Imprimir»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La indicación cambió y aplicaron la anterior.",
+          "solucion": "Revise siempre la versión vigente de la hoja antes de aplicar; las versiones anteriores quedan marcadas."
+        },
+        {
+          "problema": "No veo el botón «Enterado».",
+          "solucion": "Solo lo ve quien atiende las órdenes (enfermería); el médico las da, no las marca."
+        }
+      ]
+    },
+    {
+      "id": "cap-21",
+      "titulo": "Enfermería: hoja por turno y registro clínico",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería»",
+      "descripcion": "La pestaña de enfermería reúne la cama del paciente, las hojas de enfermería por turno y el registro clínico: signos vitales horarios, control de líquidos con balance, sondas y catéteres, y soluciones y hemoderivados. Cada renglón queda con su autor y hora; un dato equivocado se anula con motivo.",
+      "pasos": [
+        "Abra el expediente y la pestaña «Enfermería».",
+        "En «Registro clínico de enfermería» capture la toma de signos y haga clic en «Registrar toma».",
+        "En «Control de líquidos» registre ingresos y egresos por turno; el balance se calcula solo.",
+        "Registre sondas y catéteres con «Instalar», y soluciones con «Registrar solución».",
+        "Imprima la gráfica con «Imprimir hoja»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Capturé signos en el paciente equivocado.",
+          "solucion": "Anule el renglón con el motivo y captúrelos en el expediente correcto."
+        },
+        {
+          "problema": "El balance no cuadra.",
+          "solucion": "Revise que cada ingreso y egreso tenga el turno correcto."
+        }
+      ]
+    },
+    {
+      "id": "cap-22",
+      "titulo": "Quirófano: AgendaQX",
+      "ruta": "Menú → AgendaQX",
+      "descripcion": "La programación quirúrgica por quirófano en vistas de día, semana, mes o recurso. Programar una cirugía crea su episodio y queda en la Lista de Trabajo. «Reportes quirúrgicos» da productividad por cirujano y ocupación de quirófanos.",
+      "pasos": [
+        "En el menú haga clic en «AgendaQX» y elija la vista «Día», «Semana», «Mes» o «Recurso».",
+        "Haga clic en el botón azul «Programar Cirugía»: paciente, servicio quirúrgico, quirófano, fecha y hora, duración estimada y equipo (cirujano, ayudantes, anestesiólogo, instrumentista, circulante).",
+        "Haga clic en «Programar». La cirugía aparece en el calendario del quirófano.",
+        "Para indicadores, haga clic en «Reportes quirúrgicos»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El horario choca con otra cirugía.",
+          "solucion": "El sistema no deja programar si el quirófano, el cirujano o el anestesiólogo ya están ocupados a esa hora, y dice qué cirugía estorba. Elija otro horario o recurso."
+        },
+        {
+          "problema": "El cirujano no aparece en la lista.",
+          "solucion": "Debe estar dado de alta en Catálogos → Cirujanos."
+        },
+        {
+          "problema": "Dice «Quirófano BLOQUEADO por biomédica».",
+          "solucion": "Un equipo indispensable de ese quirófano está fuera de servicio; avise a biomédica o use otro quirófano."
+        }
+      ]
+    },
+    {
+      "id": "cap-23",
+      "titulo": "Expediente quirúrgico: cirugía segura y consentimientos",
+      "ruta": "Procedimientos → expediente → pestañas «Cirugía segura» y «Consentimientos»",
+      "descripcion": "La lista de verificación de cirugía segura tiene sus tres momentos: entrada (antes de la anestesia), pausa quirúrgica (antes de la incisión) y salida. Cada respuesta queda con quién la marcó y a qué hora. Los consentimientos informados se generan de las plantillas de Doc. Legales y se firman con testigos.",
+      "pasos": [
+        "En «Cirugía segura», marque Sí, No o N/A en cada punto en el momento que corresponde.",
+        "En «Consentimientos», elija la plantilla del procedimiento, revise el texto y capture quién otorga el consentimiento y los testigos.",
+        "Imprima el consentimiento para la firma autógrafa desde «Imprimir consentimiento»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un punto se marcó «No».",
+          "solucion": "Es una alerta de seguridad: detenga y resuélvalo antes de continuar, y documéntelo."
+        },
+        {
+          "problema": "La plantilla del consentimiento no aplica.",
+          "solucion": "El administrador la ajusta en Doc. Legales."
+        }
+      ]
+    },
+    {
+      "id": "cap-24",
+      "titulo": "Anestesia y recuperación (NOM-006)",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia»",
+      "descripcion": "La valoración preanestésica (ASA, Mallampati, ayuno, plan), la hoja trans-anestésica con signos y ventilación cada 5 minutos, fármacos y líquidos, y la recuperación posanestésica (UCPA) con escala de Aldrete por intervalos y la autorización de egreso de recuperación. Al finalizar, el registro queda inmutable.",
+      "pasos": [
+        "Llene la «Valoración pre-anestésica» antes de la cirugía.",
+        "Durante el procedimiento, registre las tomas con «Toma +5 min» y los fármacos, soluciones y hemocomponentes.",
+        "En «Recuperación post-anestésica (UCPA)» registre ingreso, Aldrete y dolor con «+ Intervalo».",
+        "Haga clic en «Guardar recuperación» y, cuando cumpla criterios, «Autorizar egreso y finalizar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No me deja autorizar el egreso.",
+          "solucion": "El Aldrete de salida debe alcanzar el mínimo del hospital, salvo indicación del médico en el expediente."
+        },
+        {
+          "problema": "Ya finalicé y falta un dato.",
+          "solucion": "El registro es inmutable; documente el dato en una nota de evolución."
+        }
+      ]
+    },
+    {
+      "id": "cap-25",
+      "titulo": "Registro trans-operatorio, insumos e implantes",
+      "ruta": "Procedimientos → expediente → pestañas «Enfermería», «Insumos Consumidos» e «Implantes»",
+      "descripcion": "Enfermería quirúrgica registra el equipo y los tiempos (ingreso a sala, anestesia, cirugía, salida), la cuenta de materiales, los insumos consumidos (que alimentan inventario y la cuenta del paciente) y cada implante con marca, modelo, lote, serie y caducidad para su trazabilidad (tecnovigilancia).",
+      "pasos": [
+        "En «Enfermería», bloque «Registro trans-operatorio», haga clic en «Ahora» en cada tiempo.",
+        "En «Insumos Consumidos», busque el insumo, ponga la cantidad y haga clic en «+ Agregar».",
+        "En «Implantes», capture los datos del dispositivo (puede escanear el UDI) y guarde; imprima la tarjeta de implante para el paciente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Registré un insumo de más.",
+          "solucion": "Quítelo antes del cierre de materiales; después pida al almacén el ajuste."
+        },
+        {
+          "problema": "Falta el lote del implante.",
+          "solucion": "Sin lote no hay trazabilidad: búsquelo en el empaque antes de cerrar."
+        }
+      ]
+    },
+    {
+      "id": "cap-26",
+      "titulo": "Laboratorio (LIS): solicitud, captura y reporte",
+      "ruta": "Procedimientos → pestaña «Laboratorios»; Lista de Trabajo → «Capturar resultados de laboratorio»",
+      "descripcion": "El médico solicita estudios desde la pestaña «Laboratorios» del expediente (también el checklist preoperatorio). El laboratorio captura cada analito con su valor; el sistema pinta la bandera (alto, bajo, normal) contra el rango de referencia según sexo y edad. Corregir un valor crea una versión nueva. El reporte se imprime con folio y QR.",
+      "pasos": [
+        "Médico: en la pestaña «Laboratorios», marque los estudios en «Nueva solicitud de estudios» y haga clic en «Crear solicitud».",
+        "Laboratorio: en la Lista de Trabajo, haga clic en el ícono de matraz «Capturar resultados de laboratorio» del renglón.",
+        "Capture el valor de cada analito y haga clic en «Guardar»; revise la bandera.",
+        "Haga clic en «Imprimir reporte» para el reporte con banderas y rangos de referencia."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El analito no aparece para capturar.",
+          "solucion": "Solo se capturan analitos de los estudios ordenados en ese episodio."
+        },
+        {
+          "problema": "Capturé un valor equivocado.",
+          "solucion": "Capture el valor correcto: queda como versión nueva y la anterior se conserva."
+        }
+      ]
+    },
+    {
+      "id": "cap-27",
+      "titulo": "Banco de Sangre",
+      "ruta": "Menú → Banco de Sangre",
+      "descripcion": "El inventario de hemocomponentes vigentes por componente y grupo, las unidades con su folio de donación y caducidad, y las solicitudes de transfusión. Al reservar, el sistema toma primero lo que caduca antes (FEFO). La solicitud se imprime (NOM-253).",
+      "pasos": [
+        "Para registrar una unidad recibida, haga clic en «Registrar unidad».",
+        "Para pedir sangre, haga clic en «Nueva solicitud»: paciente, componente, grupo y Rh, unidades, urgencia (programada, urgente, inmediata) e indicación clínica.",
+        "El banco de sangre hace clic en «Reservar» para apartar las unidades; después la solicitud se cierra como transfundida o se cancela.",
+        "Imprima la solicitud con el ícono de impresora."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No hay unidades del grupo pedido.",
+          "solucion": "El tablero lo muestra en cero; avise al banco de sangre para gestionarlas."
+        },
+        {
+          "problema": "Una unidad está por caducar.",
+          "solucion": "La caducidad se ve en días; se reservan primero las que caducan antes."
+        }
+      ]
+    },
+    {
+      "id": "cap-28",
+      "titulo": "Dietas",
+      "ruta": "Menú → Dietas",
+      "descripcion": "El censo de dietas por cama ocupada, con la dieta activa, restricciones y ayuno (NPO). La dieta es una orden médica: el cambio genera una orden nueva y el historial se conserva (NOM-004). La cocina recibe su lista impresa.",
+      "pasos": [
+        "Revise el censo: camas ocupadas, con dieta, sin dieta y en ayuno.",
+        "El médico indica o cambia la dieta con «Asignar dieta» o «Cambiar» (o desde la pestaña «Dieta» del expediente).",
+        "Haga clic en «Lista de cocina» para imprimir la lista del turno.",
+        "Las órdenes recientes se suspenden con «Suspender» y se imprimen con su folio DIE."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un paciente aparece «Sin dieta activa».",
+          "solucion": "Avise al médico tratante: la dieta solo la indica quien escribe notas clínicas."
+        },
+        {
+          "problema": "La cocina sirvió la dieta anterior.",
+          "solucion": "Reimprima la lista de cocina después de cada cambio."
+        }
+      ]
+    },
+    {
+      "id": "cap-29",
+      "titulo": "Farmacia, almacén y compras",
+      "ruta": "Menú → Inventarios (y Farmacia)",
+      "descripcion": "Existencias por unidad con stock crítico, catálogo de materiales y medicamentos, productos por caducar, almacenes y lotes, traspasos, bitácora de movimientos, CEYE, órdenes de compra y facturas de proveedor. Cada entrada lleva lote y caducidad.",
+      "pasos": [
+        "En «Stock por Unidad» revise existencias y el estado (estable o crítico).",
+        "Para recibir mercancía, haga clic en «Entrada Stock» y capture material, cantidad, lote y caducidad.",
+        "Revise «Por caducar» cada semana.",
+        "Para mover existencias, «Traspaso»; cada movimiento queda en «Bitácora de Movimientos».",
+        "Las compras se llevan en «Órdenes de compra» y «Facturas de proveedor»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La existencia no coincide con el físico.",
+          "solucion": "Revise la bitácora de movimientos del material: consumos en procedimientos, entradas y traspasos."
+        },
+        {
+          "problema": "Un material no aparece.",
+          "solucion": "Debe darse de alta en «Catálogo de Materiales» con su categoría."
+        }
+      ]
+    },
+    {
+      "id": "cap-30",
+      "titulo": "Libro de medicamentos controlados (COFEPRIS)",
+      "ruta": "Menú → Libro de controlados",
+      "descripcion": "El libro se alimenta solo: cada receta finalizada con medicamento de fracción I-III y cada movimiento de almacén de esos productos deja su asiento. Aquí se consulta, se filtra y se imprime; no se capturan ni se corrigen asientos.",
+      "pasos": [
+        "Elija el periodo «Desde / Hasta», el medicamento, la fracción y la unidad.",
+        "Haga clic en «Consultar» para ver prescrito, salidas, entradas y existencia al cierre.",
+        "Haga clic en «Imprimir libro» para el formato oficial."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta un asiento.",
+          "solucion": "El asiento nace de la receta finalizada o del movimiento de almacén: revise que se haya finalizado."
+        },
+        {
+          "problema": "Hay un asiento equivocado.",
+          "solucion": "No se corrige aquí: se corrige el movimiento de origen con su motivo."
+        }
+      ]
+    },
+    {
+      "id": "cap-31",
+      "titulo": "Bitácoras por área",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "Las bitácoras de cada área (quirófano, recuperación, hospitalización, almacén, biomédica, CEYE, limpieza, farmacia y controlados, RPBI, anestesia, temperaturas, incidentes y eventos adversos, capacitación). Cada registro lleva responsable y adjuntos; la jefatura ve todas las áreas y el médico puede firmar las que le corresponden.",
+      "pasos": [
+        "Elija el área en las pestañas de arriba.",
+        "Haga clic en «+ Nueva bitácora»: área, fecha y turno, título, contenido, responsable y adjuntos.",
+        "Haga clic en «Guardar».",
+        "Filtre por fechas o texto e imprima con «Imprimir»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo el botón «Nueva bitácora».",
+          "solucion": "Su perfil solo consulta bitácoras; la captura la hace quien tiene permiso de edición."
+        },
+        {
+          "problema": "No veo las bitácoras de otra área.",
+          "solucion": "Ver todas las áreas es un permiso de jefatura."
+        }
+      ]
+    },
+    {
+      "id": "cap-32",
+      "titulo": "Catálogos",
+      "ruta": "Menú → Catálogos",
+      "descripcion": "Lo que se llena primero: servicios y precios con su tarifario por convenio y su modo de cobro (paquete o cuenta desglosada), convenios y dependencias, categorías de producto, cargos hospitalarios, unidades, departamentos, quirófanos, consultorios, cirujanos, anestesiólogos y enfermería. White label: el hospital cambia datos, no código.",
+      "pasos": [
+        "Elija la pestaña del catálogo.",
+        "Haga clic en el botón azul «+ Nuevo…» de la pestaña para agregar un registro.",
+        "Use el lápiz para editar y el chevron para ver el tarifario por convenio.",
+        "Si el registro ya se usó, el sistema no deja borrarlo: desactívelo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No me deja eliminar un registro.",
+          "solucion": "Está en uso (por ejemplo, un servicio con cobros). Desactívelo."
+        },
+        {
+          "problema": "El precio cobrado no cambió.",
+          "solucion": "Revise el precio del convenio en el tarifario, no solo el precio general."
+        }
+      ]
+    },
+    {
+      "id": "cap-33",
+      "titulo": "Perfiles de acceso",
+      "ruta": "Menú → Perfiles de acceso",
+      "descripcion": "Un perfil es un puesto: qué puede ver y qué puede editar cada quien. El administrador marca por apartado Ver, Agregar, Editar y Eliminar. Las vistas sensibles (finanzas, corte, facturación) están señaladas.",
+      "pasos": [
+        "Elija el perfil de la lista de la izquierda.",
+        "Marque o desmarque las capacidades de cada apartado.",
+        "Haga clic en «Guardar capacidades».",
+        "Para crear un puesto nuevo, «+ Nuevo perfil»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Alguien sigue sin ver un apartado.",
+          "solucion": "Que recargue la página; si sigue igual, que cierre sesión y vuelva a entrar."
+        },
+        {
+          "problema": "Hay personas sin perfil.",
+          "solucion": "El aviso amarillo lo indica; asígneles su perfil en Usuarios."
+        }
+      ]
+    },
+    {
+      "id": "cap-34",
+      "titulo": "Configuración del hospital",
+      "ruta": "Menú → Configuración",
+      "descripcion": "Los datos del hospital que salen en los membretes (nombre, domicilio, teléfono, logo), su cuenta, la región, los módulos del sistema que se encienden o apagan, usuarios y permisos, y el cumplimiento regulatorio (licencias y avisos COFEPRIS con su vigencia).",
+      "pasos": [
+        "En la pestaña «Empresa» capture los datos del hospital y haga clic en «Guardar empresa».",
+        "En «Módulos del sistema» encienda o apague módulos (quirófano, expediente quirúrgico, inventario avanzado, personal y checador, firma electrónica).",
+        "En «Cumplimiento» registre licencias, avisos y certificaciones con su vigencia.",
+        "En «Mi cuenta» cada usuario cambia su correo y su contraseña."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Apagué un módulo y desapareció su menú.",
+          "solucion": "Es lo esperado; enciéndalo de nuevo y los datos siguen ahí."
+        },
+        {
+          "problema": "El membrete sale con datos viejos.",
+          "solucion": "Revise la pestaña «Empresa» y Config. Facturación."
+        }
+      ]
+    },
+    {
+      "id": "cap-35",
+      "titulo": "Portal del paciente y Mi espacio",
+      "ruta": "hospital.example.com/portal",
+      "descripcion": "El paciente crea su cuenta, acepta el aviso de privacidad y da su consentimiento expreso para datos sensibles, llena sus datos, responsable, facturación e historia clínica, sube estudios y lo envía a recepción. Admisión lo revisa en Pacientes → Pre-registros. Los resultados se entregan en «Mi espacio» con un enlace o QR personal, sin contraseñas.",
+      "pasos": [
+        "El paciente entra a /portal y elige «Crea tu cuenta».",
+        "Llena sus datos y acepta el aviso de privacidad y el consentimiento de datos sensibles.",
+        "Completa sus pestañas y pulsa «Enviar a recepción».",
+        "Admisión lo revisa en «Pre-registros» y abre o une el expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente olvidó su contraseña del portal.",
+          "solucion": "En recepción se le da una contraseña temporal."
+        },
+        {
+          "problema": "El paciente perdió su enlace de resultados.",
+          "solucion": "En «Mi espacio» escribe su correo y recibe uno nuevo, válido por 7 días."
+        }
+      ]
+    },
+    {
+      "id": "cap-36",
+      "titulo": "Reportes y finanzas",
+      "ruta": "Menú → Reportes y Finanzas",
+      "descripcion": "Reportes: sábana por servicio, corte, productividad, por departamento, directivo, facturación, rentabilidad, pasivo de puntos y terapias, con exportación CSV. Finanzas: ingresos (cobros), egresos y cuentas bancarias.",
+      "pasos": [
+        "En «Reportes» elija el tipo de reporte.",
+        "Ajuste los filtros (fechas, unidad, convenio, médico) y haga clic en «Generar».",
+        "Haga clic en «Exportar CSV» para trabajarlo en hoja de cálculo.",
+        "En «Finanzas» revise ingresos y egresos del periodo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El reporte sale vacío.",
+          "solucion": "Revise el rango de fechas y la unidad."
+        },
+        {
+          "problema": "No veo Finanzas.",
+          "solucion": "Es una vista sensible; solo la ven los perfiles autorizados."
+        }
+      ]
+    },
+    {
+      "id": "cap-37",
+      "titulo": "Personal y checador",
+      "ruta": "Menú → Personal; kiosco /checador",
+      "descripcion": "Si el hospital lo enciende, Personal lleva el expediente laboral, horarios e incidencias (art. 132 LFT), y el kiosco del checador registra entradas y salidas con el PIN de cada empleado.",
+      "pasos": [
+        "En el kiosco, teclee su PIN de cuatro dígitos; el sistema registra su checada con la hora.",
+        "En «Personal», el administrador da de alta empleados, horarios e incidencias.",
+        "Revise «Asistencia» y «Semana» para ver la jornada de cada quien."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El PIN no funciona.",
+          "solucion": "Pida al administrador que revise su PIN en Personal."
+        },
+        {
+          "problema": "No aparece Personal en el menú.",
+          "solucion": "El módulo está apagado en Configuración → Módulos del sistema."
+        }
+      ]
+    },
+    {
+      "id": "cap-38",
+      "titulo": "Cumplimiento: el expediente clínico (NOM-004)",
+      "ruta": "Todo el expediente",
+      "descripcion": "El expediente cumple la NOM-004-SSA3-2012: las notas, hojas y registros finalizados quedan inmutables; corregir es crear una versión nueva y la anterior se conserva. Cada acción sobre datos del paciente queda en una bitácora de auditoría que no se borra, ni aunque se elimine al paciente. Los catálogos no se borran si están en uso.",
+      "pasos": [
+        "Finalice sus notas cuando estén completas: es su firma en el expediente.",
+        "Para corregir, haga una nueva versión; nunca pida que se edite o borre una nota finalizada.",
+        "Use su propia cuenta: la auditoría registra quién hizo cada cosa y cuándo.",
+        "Para la copia del expediente, use «Imprimir»: los impresos llevan membrete, folio y QR."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito borrar una nota hecha por error.",
+          "solucion": "No se borra: haga una nueva versión que explique la corrección."
+        },
+        {
+          "problema": "Un compañero escribió con mi sesión.",
+          "solucion": "Avise a su jefe y a Sistemas; cambie su contraseña."
+        }
+      ]
+    },
+    {
+      "id": "cap-39",
+      "titulo": "Impresos con folio y código QR",
+      "ruta": "Pie de cualquier impreso del sistema",
+      "descripcion": "Cada impreso (notas, recetas, reportes de laboratorio, solicitudes, cortes) lleva en el pie el membrete del hospital, un código de verificación y un QR. Así cualquiera puede comprobar que el documento lo emitió el hospital y cuándo.",
+      "pasos": [
+        "Desde el expediente, haga clic en «Imprimir» y elija el documento.",
+        "Revise el pie: código de verificación y QR.",
+        "Haga clic en «Imprimir» de la barra superior."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El QR no se lee.",
+          "solucion": "Imprima en buena calidad y sin reducir la escala."
+        },
+        {
+          "problema": "El pie no trae QR.",
+          "solucion": "Imprima desde el sistema, no una fotocopia de otro impreso: el código se genera al emitir el documento."
+        }
+      ]
+    },
+    {
+      "id": "cap-40",
+      "titulo": "La página pública de verificación",
+      "ruta": "Escanear el QR del impreso",
+      "descripcion": "Al escanear el QR se abre una página pública que confirma el folio, el tipo de documento, la fecha y la huella del contenido. Por privacidad no muestra datos del paciente: para cotejar el contenido, se pide el documento al hospital.",
+      "pasos": [
+        "Escanee el QR con la cámara del teléfono.",
+        "Revise que el folio y el documento coincidan con el papel.",
+        "Si no coinciden, no acepte el documento."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La página dice que el folio no existe.",
+          "solucion": "El documento no fue emitido por el sistema: repórtelo."
+        },
+        {
+          "problema": "Piden ver el diagnóstico desde el QR.",
+          "solucion": "La página no muestra PHI a propósito (LFPDPPP)."
+        }
+      ]
+    },
+    {
+      "id": "cap-41",
+      "titulo": "e.firma del SAT: configurarla",
+      "ruta": "Configuración → Mi cuenta → «Abrir e.firma»",
+      "descripcion": "Los médicos firman recetas, notas, solicitudes y consentimientos con su e.firma (FIEL) del SAT. El módulo viene apagado: el administrador lo enciende en Configuración → Módulos del sistema. El médico sube una vez su .cer y su .key; la llave se custodia cifrada y la contraseña no se guarda.",
+      "pasos": [
+        "En «Configuración», pestaña «Mi cuenta», haga clic en «Abrir e.firma».",
+        "Paso 1: capture cédula profesional, RFC, institución, especialidad y cédula de especialidad; «Guardar datos».",
+        "Paso 2: suba su .cer y su .key, escriba la contraseña, acepte la custodia y haga clic en «Validar y guardar».",
+        "Paso 3: para firmar durante la jornada, escriba su contraseña y «Desbloquear» (12 horas o hasta «Bloquear ahora»)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice que mi e.firma no está vigente.",
+          "solucion": "Renuévela en el SAT y súbala de nuevo."
+        },
+        {
+          "problema": "El RFC no coincide.",
+          "solucion": "El RFC de sus datos profesionales debe ser el del certificado."
+        },
+        {
+          "problema": "Dice que subí un CSD.",
+          "solucion": "El CSD es para facturar; se necesita la e.firma (FIEL)."
+        }
+      ]
+    },
+    {
+      "id": "cap-42",
+      "titulo": "e.firma: firmar documentos («Firmados»)",
+      "ruta": "Procedimientos → expediente → botón «Firmados» (también en Pacientes → expediente del paciente)",
+      "descripcion": "El botón «Firmados» del expediente lista los documentos finalizados que el médico puede firmar y los ya emitidos. Cada documento firmado recibe folio por serie, sello y QR verificable; las notas médicas quedan solo en el expediente y las recetas, solicitudes y consentimientos dan copia al paciente.",
+      "pasos": [
+        "Abra el expediente y haga clic en «Firmados».",
+        "Si está bloqueada, desbloquee su e.firma con su contraseña.",
+        "En «Para firmar», haga clic en «Firmar»; también puede redactar y firmar un informe o una constancia médica.",
+        "En «Emitidos», use «Ver / imprimir», «Verificación» o «Cancelar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el botón «Firmados».",
+          "solucion": "El módulo está apagado."
+        },
+        {
+          "problema": "No hay documentos para firmar.",
+          "solucion": "Finalice primero la receta o la nota."
+        }
+      ]
+    },
+    {
+      "id": "cap-43",
+      "titulo": "e.firma: verificar un documento firmado",
+      "ruta": "QR del documento firmado → página de verificación",
+      "descripcion": "La verificación pública confirma que el documento es auténtico y vigente: médico, cédula, establecimiento, iniciales del paciente y, en recetas, los medicamentos. Ofrece la cadena y el sello y el certificado para descargar.",
+      "pasos": [
+        "Escanee el QR del documento firmado.",
+        "Revise «Documento auténtico y vigente» y que los datos coincidan con el papel.",
+        "Un documento cancelado lo dice en esa misma página.",
+        "En la demostración la página dice «Estado: Demostración» y una banda roja: es un ejemplo sin validez legal."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La página dice «cancelado».",
+          "solucion": "El médico lo canceló; pida el documento vigente."
+        },
+        {
+          "problema": "Los medicamentos no coinciden con el papel.",
+          "solucion": "No surta la receta y repórtelo al hospital."
+        }
+      ]
+    },
+    {
+      "id": "cap-45",
+      "titulo": "e.firma en la demostración: el ejemplo y cómo escanear el QR",
+      "ruta": "Pacientes → Mariana Demo Quirúrgico → «Firmados»  ·  Configuración → e.firma",
+      "descripcion": "En la demostración la firma electrónica ya viene encendida y con ejemplos: el médico de la demostración (acceso rápido «Médico») tiene cargado un certificado de DEMOSTRACIÓN, ficticio y sin validez legal, y la paciente insignia Mariana Demo Quirúrgico tiene firmados su receta de egreso, su nota de egreso, la solicitud de laboratorio, el consentimiento y una constancia. Cada documento lleva folio, sello y un código QR que abre su página de verificación. Todo lo emitido en la demostración lleva la banda «DOCUMENTO DE DEMOSTRACIÓN — SIN VALIDEZ LEGAL» y la verificación dice «Estado: Demostración», nunca «auténtico».",
+      "pasos": [
+        "Entre con el acceso rápido «Médico», abra «Pacientes», busque «Mariana Demo Quirúrgico» y haga clic en «Firmados», arriba a la derecha de la ficha.",
+        "En la lista «Emitidos», haga clic en «Ver / imprimir» del documento que quiera ver: sale sobre el membrete con la banda roja de demostración y, al pie, el QR, el certificado, la huella SHA-256 y el sello.",
+        "Para escanear: apunte la cámara del celular al QR del pie del documento (impreso o en pantalla) y abra el enlace. La página muestra el médico, la cédula, el establecimiento, las iniciales de la paciente y el estado «Demostración».",
+        "Ejemplo directo de la receta de egreso: https://hospital.example.com/v/DemoEjemploRecetaEgresoGeneral00 (también NotaEgreso, SolicitudLab, Consentimiento y Constancia con la misma forma de dirección).",
+        "Para firmar usted mismo: en «Configuración → e.firma» el recuadro rojo muestra la contraseña de demostración; desbloquee y use «Firmar» desde el botón «Firmados» de Procedimientos.",
+        "Los ejemplos sembrados no se pueden cancelar, para que el siguiente visitante los vea igual."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el botón «Firmados».",
+          "solucion": "El módulo de firma está apagado o la base ya está en modo real (Configuración → Módulos del sistema)."
+        },
+        {
+          "problema": "El QR abre una página «no encontrada».",
+          "solucion": "Verifique que la dirección sea la de su instalación y que los ejemplos de demostración ya se sembraron."
+        },
+        {
+          "problema": "La verificación dice «Demostración» en lugar de «auténtico».",
+          "solucion": "Es lo correcto: un documento de demostración nunca debe pasar por real."
+        }
+      ]
+    },
+    {
+      "id": "cap-46",
+      "titulo": "e.firma: qué datos requerirá la instalación real",
+      "ruta": "Configuración → e.firma (recuadro rojo de demostración)",
+      "descripcion": "La demostración no pide datos reales: usa un certificado ficticio y deja rotulado lo que falta con «[se requiere en la instalación real]». Para firmar con validez legal la instalación del hospital requiere: e.firma vigente del médico (SAT), CLUES y domicilio del establecimiento, y la llave de custodia en un servicio de llaves administrado (KMS). Cuando el hospital declara que la base ya tiene datos reales (ajuste «clinic_live»), el modo demostración se apaga solo: el certificado de demostración deja de servir y vuelven a exigirse todos los datos.",
+      "pasos": [
+        "Cada médico: su e.firma (FIEL) vigente del SAT (.cer, .key y contraseña), cédula profesional, institución que expidió el título y, si es especialista, cédula de especialidad.",
+        "El hospital: CLUES y domicilio del establecimiento capturados en Facturación → Emisor (salen en cada documento firmado).",
+        "Sistemas: la llave de custodia en Cloud KMS (variable SIGNING_KMS_KEY) con permiso solo para la cuenta del servicio.",
+        "Opcional: constancia de conservación NOM-151 con un prestador de servicios de certificación (PSC) contratado."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Al subir mi e.firma real en la demostración no pasa.",
+          "solucion": "La demostración acepta e.firmas del SAT, pero no las necesita: use el certificado de demostración. No suba credenciales reales a un entorno de prueba."
+        },
+        {
+          "problema": "En la instalación real dice que falta el domicilio o la llave de custodia.",
+          "solucion": "Son requisitos legales y de seguridad: complételos antes de firmar."
+        }
+      ]
+    },
+    {
+      "id": "cap-44",
+      "titulo": "Privacidad y derechos ARCO (LFPDPPP)",
+      "ruta": "Menú → Derechos ARCO",
+      "descripcion": "Los datos de salud son datos sensibles. El paciente acepta el aviso de privacidad y da su consentimiento expreso en el portal. Las solicitudes de Acceso, Rectificación, Cancelación y Oposición se registran aquí; la cancelación procede salvo lo que deba conservarse por obligación legal (expediente clínico NOM-004, mínimo 5 años). La exportación de datos del paciente se descarga desde su ficha en Pacientes.",
+      "pasos": [
+        "Haga clic en «+ Nueva solicitud» y capture solicitante, tipo de derecho, contacto y detalle.",
+        "Dé seguimiento al estatus hasta responder en plazo.",
+        "Para un acceso o portabilidad, use «Exportar datos (ARCO / portabilidad)» en Pacientes."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Piden borrar todo el expediente.",
+          "solucion": "El expediente clínico se conserva por obligación legal; explíquelo al titular."
+        },
+        {
+          "problema": "Alguien pide datos de otro paciente.",
+          "solucion": "Solo el titular o su representante acreditado."
+        }
+      ]
+    }
+  ]
+}

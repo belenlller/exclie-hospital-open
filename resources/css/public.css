@@ -1,0 +1,81 @@
+/*
+ * Páginas PÚBLICAS que abre un externo al escanear un QR (/v/{token}, /impreso/{code}): misma identidad que
+ * el sistema y los impresos — azul primario, navy de texto, Figtree autohospedada — sin Tailwind ni
+ * Vue (son Blade puras y deben cargar rápido en un celular). Los colores son los tokens de app.css.
+ */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+
+:root {
+    --pub-primary: #1d4ed8;
+    --pub-primary-2: #002d8a;
+    --pub-nav: #0c1e45;
+    --pub-aqua: #8fb0ea;
+    --pub-text: #172a54;
+    --pub-muted: #45577c;
+    --pub-subtle: #8a93a3;
+    --pub-line: #e6eaf2;
+    --pub-bg: #eef1f7;
+    --pub-surface: #ffffff;
+    --pub-ok: #047857;
+    --pub-ok-bg: #ecfdf5;
+    --pub-bad: #b00020;
+    --pub-bad-bg: #fff1f2;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--pub-bg);
+    color: var(--pub-text);
+    font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+}
+
+.pub-band { background: var(--pub-primary); color: #fff; border-bottom: 3px solid var(--pub-aqua); }
+.pub-band-inner { max-width: 680px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pub-band img { height: 44px; width: auto; display: block; }
+.pub-band .pub-org { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.pub-band .pub-kicker { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #dbe6ff; text-align: right; }
+
+.pub-main { max-width: 680px; margin: 0 auto; padding: 18px 16px 32px; }
+.pub-card { background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 18px rgba(20, 42, 84, .06); }
+.pub-card h1 { font-size: 19px; margin: 0 0 4px; line-height: 1.3; }
+.pub-card p { margin: 8px 0 0; }
+
+.pub-status { display: flex; gap: 12px; align-items: flex-start; }
+.pub-status .pub-icon { flex-shrink: 0; width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+.pub-status.ok .pub-icon { background: var(--pub-ok-bg); color: var(--pub-ok); }
+.pub-status.bad .pub-icon { background: var(--pub-bad-bg); color: var(--pub-bad); }
+.pub-status.info .pub-icon { background: #e8efff; color: var(--pub-primary); }
+.pub-status.ok h1 { color: var(--pub-ok); }
+.pub-status.bad h1 { color: var(--pub-bad); }
+.pub-status.info h1 { color: var(--pub-primary); }
+
+/* Banda de demostración: integrada a la identidad, pero inconfundible. */
+.pub-demo { border: 2px solid var(--pub-bad); background: var(--pub-bad-bg); color: #7f1d1d; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.pub-demo strong { display: block; color: var(--pub-bad); font-size: 15px; letter-spacing: .3px; }
+
+.pub-dl { display: grid; grid-template-columns: 11rem 1fr; gap: 8px 14px; margin: 0; }
+.pub-dl dt { color: var(--pub-muted); font-size: 13px; }
+.pub-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pub-dl ul { margin: 0; padding-left: 18px; font-weight: 600; }
+
+.pub-small { font-size: 13px; color: var(--pub-muted); }
+.pub-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; word-break: break-all; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pub-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--pub-line); background: #fff; color: var(--pub-primary); font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+.pub-btn:hover { background: #f4f7ff; }
+
+.pub-foot { max-width: 680px; margin: 0 auto; padding: 4px 16px 28px; font-size: 12px; color: var(--pub-subtle); }
+.pub-foot .pub-foot-org { color: var(--pub-primary); font-weight: 700; }
+
+@media (max-width: 520px) {
+    .pub-dl { grid-template-columns: 1fr; gap: 2px; }
+    .pub-dl dt { margin-top: 8px; }
+    .pub-band img { height: 36px; }
+    .pub-card { padding: 16px; }
+}

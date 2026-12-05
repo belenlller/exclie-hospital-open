@@ -1,0 +1,21 @@
+{
+  "_comentario": "Identidad visual de los PDF de manuales de ESTA instalación (generar-manual.py). Solo colores, tipografía y rutas a los logos de la instalación, relativas a esta carpeta (vacías: el PDF sale sin logos; el repositorio no trae ninguno). El nombre de la institución no va aquí (lo dicen el logo y los datos de Configuración). Para otra instalación se cambia este archivo o se pasa --marca=<ruta>; --sin-marca genera la versión neutra.",
+  "primario": "#1d4ed8",
+  "primario_oscuro": "#0C1E45",
+  "acento": "#8FB0EA",
+  "texto": "#172A54",
+  "texto_suave": "#45577C",
+  "fondo_suave": "#EEF1F7",
+  "logo_blanco": "",
+  "logo_color": "",
+  "simbolo": "",
+  "tipografia": {
+    "familia": "Figtree",
+    "archivos": {
+      "400": "../../node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2",
+      "600": "../../node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2",
+      "700": "../../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2",
+      "800": "../../node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2"
+    }
+  }
+}

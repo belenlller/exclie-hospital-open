@@ -1,0 +1,12 @@
+# Solo para la consulta OCSP al SAT (cfdi.sat.gob.mx usa DH de 1024 bits y OpenSSL 3 la rechaza).
+# La integridad no depende del TLS: la respuesta OCSP se verifica con -VAfile contra los respondedores del SAT.
+openssl_conf = exclie_ocsp
+
+[exclie_ocsp]
+ssl_conf = exclie_ssl
+
+[exclie_ssl]
+system_default = exclie_tls
+
+[exclie_tls]
+CipherString = DEFAULT@SECLEVEL=0

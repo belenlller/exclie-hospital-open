@@ -1,0 +1,114 @@
+{
+  "slug": "primeros-pasos",
+  "titulo": "Primeros pasos: entrar y entender la pantalla",
+  "subtitulo": "Para todo el personal del hospital, sin importar el puesto",
+  "audiencia": "todos",
+  "version": "2026-11-24",
+  "resumen": "Esta hojita es la primera que hay que leer, sea usted de admisión, del almacén, de enfermería, del laboratorio o médico. No enseña ningún trámite: enseña a moverse. Cómo entrar, qué es cada zona de la pantalla, dónde están los manuales, qué es una ventana emergente y cómo se cierra, y qué hacer cuando algo no aparece. Casi todos los problemas que el personal reporta el primer mes son de esta hojita, no del sistema.",
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Cómo entrar al sistema",
+      "ruta": "Navegador → https://hospital.example.com/",
+      "descripcion": "El sistema no se instala: vive en internet y se abre con el navegador, igual que el correo. Puede entrar desde la computadora de su estación, desde una tableta o desde su teléfono; lo que verá es lo mismo, solo cambia el tamaño. Su cuenta es personal: todo lo que se hace con ella queda registrado a su nombre en la bitácora del hospital (NOM-004). En este manual la dirección de ejemplo es https://hospital.example.com/; la de su hospital se la da Sistemas.",
+      "pasos": [
+        "Abra el navegador (Chrome, Edge o Safari) y escriba en la barra de arriba https://hospital.example.com/ (o la dirección que le dé Sistemas).",
+        "En la demostración, abajo del botón de entrar aparecen los «Accesos rápidos de prueba»: un botón por puesto (Administrador, Médico, Admisión, Enfermería, Almacén…). Un clic y entra con ese puesto, sin escribir correo ni contraseña. Los pacientes y precios que verá son ficticios.",
+        "Escriba su correo en la caja «Correo electrónico». Es el correo que le dio el administrador, normalmente el institucional.",
+        "Escriba su contraseña en la caja de abajo. Si quiere verla para comprobar que no se equivocó, haga clic en el ojito del extremo derecho de la caja.",
+        "Haga clic en el botón azul «Iniciar sesión».",
+        "Guarde la dirección en favoritos la primera vez. Así no tiene que escribirla nunca más."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La página tarda mucho en abrir o se queda en blanco.",
+          "solucion": "Revise su conexión a internet y recargue la página una sola vez. Si sigue sin abrir, avise a Sistemas."
+        },
+        {
+          "problema": "Dice que el correo o la contraseña no son correctos.",
+          "solucion": "Revise que no esté activada la tecla de mayúsculas y que no haya un espacio al final del correo. Si sigue igual, use «¿Olvidaste tu contraseña?». NUNCA pida ni preste una contraseña: lo que usted haga con la cuenta de otra persona queda a nombre de esa persona en el expediente."
+        },
+        {
+          "problema": "Entra pero la pantalla se ve rara o incompleta.",
+          "solucion": "Cierre la pestaña, ábrala de nuevo y recargue con Ctrl+F5 (en Mac, Cmd+Shift+R). Eso obliga al navegador a traer la versión nueva."
+        },
+        {
+          "problema": "Se le cerró la sesión sola mientras trabajaba.",
+          "solucion": "Por seguridad la sesión se cierra tras un tiempo sin actividad. Vuelva a entrar: lo que ya había guardado está guardado. Lo que estaba escribiendo sin guardar se pierde, así que en capturas largas conviene ir guardando."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Cómo se lee la pantalla",
+      "ruta": "Cualquier pantalla del sistema",
+      "descripcion": "Todas las pantallas están armadas igual. Si entiende estas cuatro zonas, ya sabe moverse por todo el sistema aunque nunca haya visto la pantalla en la que está. La pantalla de inicio es el Tablero: indicadores del día que cambian según su puesto.",
+      "pasos": [
+        "LA COLUMNA DE LA IZQUIERDA es el menú. Está siempre ahí y es por donde se llega a todo. Viene en grupos: «PRINCIPAL» es el trabajo clínico del día (Lista de Trabajo, Procedimientos, Pacientes, Urgencias, Consulta Externa…); «GESTIÓN» son los catálogos, el dinero, los inventarios y los reportes; «MÁS» son cosas que se tocan de vez en cuando, como Configuración.",
+        "ARRIBA DE TODO está el recuadro «Entrenamiento». Ahí viven este manual y el de su puesto (capítulo siguiente).",
+        "LA BARRA DE ARRIBA tiene: el selector de unidad, el pin de pacientes en seguimiento, la campanita de avisos y su nombre con su puesto. Al final de la columna izquierda está el botón para cerrar sesión.",
+        "EL SELECTOR DE UNIDAD es el que más confusiones causa. Si el hospital tiene más de una unidad, usted solo ve lo de la unidad elegida. Si captura algo y «no aparece», lo primero que hay que revisar es ese selector.",
+        "EL CENTRO es la pantalla en la que está trabajando. Casi siempre el botón que crea algo nuevo está arriba a la derecha y es azul."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro una opción del menú que un compañero sí tiene.",
+          "solucion": "No es un error: el menú cambia según el perfil de acceso de cada puesto. Si necesita algo que no ve, pídalo al administrador; no hay forma de entrarle escribiendo la dirección."
+        },
+        {
+          "problema": "Capturé algo y no aparece en la lista.",
+          "solucion": "Dos causas, en este orden: (1) el selector de unidad de la barra de arriba está en otra unidad; (2) el filtro de fechas de la pantalla está puesto solo en hoy y lo que busca es de otro día. Amplíe la fecha «Desde» y vuelva a filtrar."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "La zona de Entrenamiento: sus manuales",
+      "ruta": "Menú → recuadro «Entrenamiento» (arriba a la izquierda)",
+      "descripcion": "Los manuales del sistema viven dentro del propio sistema. Cada quien ve los de su puesto, más los que son para todo el personal: esta hojita, la del checador y el Manual general del sistema completo. Cada manual se lee en pantalla o se descarga en PDF, y tiene un buscador que le dice en qué capítulo está lo que busca.",
+      "pasos": [
+        "Haga clic en el recuadro «Entrenamiento» de arriba a la izquierda.",
+        "En la caja «¿Qué necesita hacer?» escriba lo que quiere hacer con sus palabras, por ejemplo «cobrar» o «agendar cita», y haga clic en «Buscar». El resultado le dice el manual y el número de capítulo.",
+        "Para leer un manual completo, haga clic en «Leer en pantalla».",
+        "Para tenerlo impreso o en su teléfono, haga clic en «Descargar PDF».",
+        "Si algún día no se acuerda de cómo se hace algo, empiece por aquí antes de preguntar."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo el manual de otro puesto.",
+          "solucion": "Es a propósito: cada perfil ve sus cuadernillos y los que son para todos. El administrador ve todos. Si cambió de puesto, pida al administrador que le actualice el perfil de acceso."
+        },
+        {
+          "problema": "El buscador no encuentra nada.",
+          "solucion": "Use palabras sencillas y al menos dos letras. El buscador ignora acentos y mayúsculas, pero exige que estén todas las palabras: quite las que sobren."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Las ventanas emergentes",
+      "ruta": "Cualquier botón que diga «Nuevo…», «Registrar…» o «Editar»",
+      "descripcion": "Muchas acciones no abren una pantalla nueva: abren una ventanita encima de lo que estaba viendo, con el fondo oscurecido. Mientras esté abierta, el sistema no lo deja tocar lo de atrás, y eso es a propósito: es para que termine lo que empezó.",
+      "pasos": [
+        "Para cerrarla sin guardar: haga clic en «Cancelar», o en la ✕ de la esquina superior derecha de la ventanita.",
+        "Para guardar: el botón azul de abajo a la derecha, que dice «Guardar», «Registrar», «Siguiente» o «Confirmar».",
+        "Si la ventana es larga, tiene barra de desplazamiento propia: ruede la rueda del ratón CON EL CURSOR ENCIMA DE LA VENTANITA, no afuera.",
+        "Los campos con asterisco (*) son obligatorios. Si el botón de guardar está gris o no hace nada, casi siempre es que falta uno."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Le di guardar y no pasó nada.",
+          "solucion": "Suba dentro de la ventanita: seguro hay un campo obligatorio marcado en rojo que quedó vacío o mal escrito."
+        },
+        {
+          "problema": "Cerré la ventana por error y perdí lo que llevaba.",
+          "solucion": "Se pierde, no hay deshacer. En capturas largas, guarde primero con lo mínimo y complete después: es más seguro que llenar todo de un tirón."
+        },
+        {
+          "problema": "Guardé una nota clínica y ya no la puedo cambiar.",
+          "solucion": "Es correcto: las notas clínicas finalizadas no se editan (NOM-004). Para corregir se hace una nueva versión o una nota aclaratoria, y la anterior queda en el historial."
+        }
+      ]
+    }
+  ]
+}

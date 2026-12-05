@@ -1,0 +1,231 @@
+{
+  "slug": "enfermeria",
+  "titulo": "Manual de Enfermería (recuperación y hospitalaria)",
+  "subtitulo": "Cama, hoja de enfermería, registro clínico, kárdex, insumos y dietas",
+  "audiencia": "perfil",
+  "perfiles": [
+    "enfermeria"
+  ],
+  "version": "2026-10-20",
+  "resumen": "Enfermería de hospitalización y recuperación trabaja sobre el expediente de cada episodio: asigna y libera la cama, lleva la hoja de enfermería por turno y el registro clínico (signos, líquidos, sondas, soluciones), el kárdex, atiende las indicaciones médicas con «Enterado» y «Aplicada», carga los insumos que se usan, consulta el censo de dietas y la bitácora de su área.",
+  "flujo": {
+    "recibe_de": "Del médico (indicaciones, kárdex y dieta), de quirófano cuando el paciente pasa a recuperación u hospitalización, y de Urgencias cuando el médico lo ingresa.",
+    "entrega_a": "Al expediente (hojas y registro clínico, que sostienen la NOM-004), al almacén y a caja: lo que usted carga es lo que se descuenta y lo que se cobra. A cocina, a través del censo de dietas."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Ver a sus pacientes",
+      "ruta": "Menú → Procedimientos",
+      "descripcion": "Cada paciente hospitalizado, en recuperación o en observación tiene un episodio en la Bandeja de Procedimientos. Al abrirlo, a la derecha aparece su expediente con las pestañas que su puesto usa: Enfermería, Kárdex, Insumos Consumidos y Dieta, además de consulta de consentimientos, laboratorios y archivos.",
+      "pasos": [
+        "En el menú, haga clic en «Procedimientos».",
+        "La bandeja abre en HOY. Si busca a alguien que ingresó días antes, amplíe la fecha «Desde» y haga clic en «Buscar Procedimientos».",
+        "También puede escribir el nombre del paciente en la caja de búsqueda.",
+        "Haga clic en el renglón del paciente: el expediente se abre a la derecha.",
+        "Las pestañas se recorren con las flechas ‹ › de los extremos de la fila."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo al paciente.",
+          "solucion": "Revise la fecha «Desde» y el selector de unidad de la barra de arriba: son las dos causas de casi todos los casos."
+        },
+        {
+          "problema": "El paciente llegó por Urgencias y no aparece.",
+          "solucion": "Aparece cuando el médico lo ingresa con «Ingresar» en el tablero de Urgencias: ahí se crea su episodio de hospitalización."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Asignar y liberar la cama del paciente",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería» → barra de cama",
+      "descripcion": "Arriba de la pestaña «Enfermería» está la cama del paciente. Asignarla lo pone en el censo del hospital (y en el censo de dietas que usa cocina); liberarla al alta deja la cama disponible para el siguiente ingreso.",
+      "pasos": [
+        "Abra el expediente del paciente y la pestaña «Enfermería».",
+        "Si dice «Sin cama asignada», elija en la lista una cama disponible (aparece la unidad, el nombre de la cama y su área).",
+        "Haga clic en el botón azul «Asignar». La barra muestra la cama y su área.",
+        "Cuando el paciente egrese, haga clic en «Liberar cama (alta)»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La cama que necesito no aparece en la lista.",
+          "solucion": "Solo se listan camas disponibles. Si está ocupada o en limpieza, avise a la jefa de enfermería: el estado de las camas se maneja en Inventarios → Camas / Carro rojo."
+        },
+        {
+          "problema": "Asigné la cama equivocada.",
+          "solucion": "Haga clic en «Liberar cama (alta)» y asigne la correcta enseguida."
+        },
+        {
+          "problema": "El paciente ya se fue y la cama sigue ocupada.",
+          "solucion": "Falta liberarla. Abra su expediente y haga clic en «Liberar cama (alta)»."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "La hoja de enfermería por turno",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería» → «Nueva hoja de enfermería»",
+      "descripcion": "La hoja de enfermería se registra por turno (matutino, vespertino, nocturno): signos vitales, medicamentos administrados (MAR), ingresos y egresos, dolor (EVA), Caprini, riesgo de caídas y observaciones. A la derecha quedan las hojas ya registradas, con su autor.",
+      "pasos": [
+        "En la pestaña «Enfermería», busque «Nueva hoja de enfermería» y elija el turno.",
+        "Capture los signos vitales: TA, FC, FR, temperatura y SpO₂.",
+        "En «Medicamentos administrados (MAR)» capture fármaco, dosis, vía y hora; con «+» agrega otro.",
+        "Capture ingresos y egresos en ml, el dolor (EVA 0-10), Caprini y el riesgo de caídas.",
+        "Escriba sus observaciones (o use «Dictar») y haga clic en «Registrar hoja».",
+        "Para imprimir: botón «Imprimir» de arriba del expediente → «Notas de enfermería»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El botón «Registrar hoja» no responde.",
+          "solucion": "Revise que el turno esté elegido y que el fármaco de cada renglón del MAR tenga nombre: es el dato obligatorio."
+        },
+        {
+          "problema": "Necesito registrar la recuperación post-anestésica (UCPA).",
+          "solucion": "Ese registro vive en la pestaña «Anestesia», que su perfil no trae. Si su puesto la necesita, pídala al administrador en Perfiles de acceso."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "El registro clínico: signos, líquidos, sondas y soluciones",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería» → «Registro clínico de enfermería»",
+      "descripcion": "Es la versión digital de las hojas de enfermería del hospital: gráfica horaria de signos vitales, control de líquidos con su balance por turno, sondas y catéteres, y soluciones parenterales y hemoderivados. Cada renglón queda con su autor y su hora. Un dato equivocado NO se edita: se anula con motivo y queda tachado en la hoja impresa.",
+      "pasos": [
+        "SIGNOS VITALES (GRÁFICA HORARIA): capture la fecha y hora y los signos de la toma, y haga clic en «+ Registrar toma».",
+        "CONTROL DE LÍQUIDOS: elija el turno, si es ingreso o egreso, la vía y los mililitros, y haga clic en «+ Registrar». La tabla suma por turno (TM, TV, TN) y da el balance del día y el acumulado.",
+        "SONDAS Y CATÉTER: elija el tipo, capture tipo, fecha de instalación, calibre y globo, y haga clic en «+ Instalar». Cuando se retire, use «Retirar» en el mismo renglón.",
+        "SOLUCIONES PARENTERALES Y HEMODERIVADOS: capture la solución, la prescripción, la dosis y el horario, y haga clic en «+ Registrar solución».",
+        "Para la hoja completa en papel, use «Imprimir hoja», arriba a la derecha del registro."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Capturé mal un signo o un volumen.",
+          "solucion": "No se borra ni se edita: haga clic en «Anular» en ese renglón y escriba el motivo. Queda tachado en la hoja impresa, con su nombre. Después capture el dato correcto."
+        },
+        {
+          "problema": "El balance de líquidos no cuadra.",
+          "solucion": "Revise que cada registro tenga el turno correcto y que no haya un egreso capturado como ingreso: eso cambia el signo del balance."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Kárdex de medicamentos",
+      "ruta": "Procedimientos → expediente → pestaña «Kárdex»",
+      "descripcion": "El kárdex es la lista de medicamentos que se le están ministrando al paciente, con dosis, frecuencia, vía, horario y turnos (matutino, vespertino, nocturno). Arriba trae los datos del paciente (cama, diagnóstico, alergias) y el encabezado con dieta, fórmula y signos.",
+      "pasos": [
+        "Abra la pestaña «Kárdex». Revise arriba la cama, el diagnóstico y las alergias del paciente.",
+        "En «Encabezado e indicaciones» capture la dieta, la fórmula y los signos, y haga clic en «Guardar encabezado». Puede usar «Dictar kárdex».",
+        "En «Agregar medicamento» capture fecha, medicamento, dosis, frecuencia, vía y horario; marque los turnos en que se ministra y haga clic en «+ Agregar».",
+        "Si el médico suspende un medicamento, use «Suspender» en su renglón; «Reactivar» lo devuelve.",
+        "Para imprimir: botón «Imprimir» de arriba del expediente → «Kárdex de enfermería»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El medicamento no aparece en el impreso.",
+          "solucion": "Revise que haya quedado agregado con «+ Agregar» y que no esté suspendido."
+        },
+        {
+          "problema": "Las alergias dicen «Negadas / sin registro» y el paciente sí tiene.",
+          "solucion": "Avise al médico y a Admisión: las alergias se capturan en el expediente del paciente y salen en todos los impresos."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Indicaciones médicas: «Enterado» y «Aplicada»",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería» o «Kárdex» → «Hoja de indicaciones médicas»",
+      "descripcion": "El médico registra sus indicaciones en el expediente; a enfermería le llegan en la «Hoja de indicaciones médicas», al final de las pestañas «Enfermería» y «Kárdex». Cada indicación lleva fecha, hora y el médico que la dio. Enfermería deja constancia en dos tiempos: que se enteró y que la aplicó.",
+      "pasos": [
+        "Abra la pestaña «Enfermería» (o «Kárdex») y baje hasta «Hoja de indicaciones médicas».",
+        "Lea la indicación y haga clic en «Enterado». Queda su nombre y la hora.",
+        "Cuando la cumpla, haga clic en «Aplicada». Si hace falta, agregue una nota de cómo la aplicó.",
+        "Si el médico suspende una indicación, aparece como suspendida, con quién la suspendió y por qué. No la aplique.",
+        "Para tener la hoja en papel, use «Imprimir» en el encabezado del bloque."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice «Sin indicaciones registradas» y el médico dice que ya las dio.",
+          "solucion": "El médico las registra en la pestaña «Evoluciones». Si las dio de palabra, pídale que las capture: una orden verbal no queda en el expediente."
+        },
+        {
+          "problema": "Marqué «Aplicada» por error.",
+          "solucion": "Avise a la jefa de enfermería y anótelo en su hoja de enfermería con la hora. La constancia no se borra."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Cargar insumos y medicamentos",
+      "ruta": "Procedimientos → expediente → pestaña «Insumos Consumidos»",
+      "descripcion": "Lo que se usa en el paciente se carga aquí. «Guardar avance» lo deja anotado sin descontar; «Procedimiento terminado» descuenta del inventario lo realmente usado y lo carga a la cuenta del paciente. En las cuentas desglosadas, lo que usted carga es exactamente lo que Admisión cobra: medicamentos sin IVA, insumos con 16 %.",
+      "pasos": [
+        "Abra la pestaña «Insumos Consumidos».",
+        "Busque el insumo por nombre o presentación en «Insumo / Material».",
+        "Capture la cantidad realmente usada y haga clic en «+ Agregar». Si se usó una charola completa, agréguela con «Agregar charola».",
+        "Haga clic en «Guardar consumo» y elija: «Guardar avance» si el paciente sigue usando material, o «Procedimiento terminado» para cerrar y descontar.",
+        "Si después se cerró por error, «Reabrir consumo» pide un motivo, que queda en la bitácora."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El insumo que usé no aparece en la lista.",
+          "solucion": "No cargue «uno parecido»: el descuento y el cobro saldrían mal. Avise a almacén para que lo dé de alta en el catálogo."
+        },
+        {
+          "problema": "Cargué de más.",
+          "solucion": "Mientras esté como avance, corrija la cantidad o quite el renglón y vuelva a guardar. Si ya se cerró, pida reabrir el consumo con su motivo."
+        },
+        {
+          "problema": "Aparece «No se guardó el consumo».",
+          "solucion": "Lea el mensaje que aparece debajo: dice qué impidió guardar. Si habla de existencias o del catálogo, avise a almacén; si no, a la jefa de enfermería."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Dietas: el censo por cama y la lista de cocina",
+      "ruta": "Menú → Dietas",
+      "descripcion": "El censo muestra cada cama ocupada con su dieta activa, restricciones y desde cuándo. La dieta es una orden MÉDICA: la indica o la cambia el médico. Enfermería consulta el censo, imprime la lista de cocina y puede suspender o reanudar una orden (por ejemplo, ayuno para un estudio), con su motivo.",
+      "pasos": [
+        "En el menú, haga clic en «Dietas». Arriba ve camas ocupadas, con dieta activa, sin dieta y en ayuno (NPO).",
+        "Revise el renglón de cada paciente: dieta, restricciones y hora de inicio.",
+        "Para la cocina, haga clic en «Lista de cocina» (arriba a la derecha) e imprímala.",
+        "Para suspender una orden, en «Órdenes de dieta recientes» haga clic en «Suspender» y escriba el motivo; «Reanudar» la reactiva.",
+        "Cada orden se imprime con el icono de impresora de su renglón."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Al cambiar la dieta, el sistema no me deja guardar.",
+          "solucion": "Indicar o cambiar una dieta es orden médica. Pídale al médico que la registre; usted ya la verá en el censo."
+        },
+        {
+          "problema": "Un paciente no aparece en el censo.",
+          "solucion": "El censo lista camas ocupadas: asígnele su cama en la pestaña «Enfermería» de su expediente."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Bitácoras del área",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "Las bitácoras son el registro diario por área: quirófano, recuperación, hospitalización, CEYE, RPBI, temperaturas, incidentes y eventos adversos. Su perfil las CONSULTA; la captura y la firma las hacen la jefa de enfermería y el personal con ese permiso. Cada asiento queda con su autor y su hora.",
+      "pasos": [
+        "En el menú, haga clic en «Bitácoras».",
+        "Arriba están las áreas. Haga clic en la suya para filtrar.",
+        "Use «Desde», «Hasta» y la búsqueda por título, contenido o responsable, y haga clic en «Filtrar».",
+        "Para tener la bitácora en papel, haga clic en «Imprimir»: sale membretada, con las firmas al pie."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito anotar algo y no veo el botón «Nueva bitácora».",
+          "solucion": "Su perfil solo consulta. Dígaselo a la jefa de enfermería para que lo anote, o pida al administrador el permiso de captura."
+        },
+        {
+          "problema": "No encuentro mi área.",
+          "solucion": "Las áreas que trae el sistema están marcadas como provisionales. Si falta la suya, pídala al administrador."
+        }
+      ]
+    }
+  ]
+}

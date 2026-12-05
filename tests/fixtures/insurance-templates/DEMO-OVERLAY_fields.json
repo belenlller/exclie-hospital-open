@@ -1,0 +1,34 @@
+{
+  "paciente_nombre_completo": {
+    "type": "text",
+    "page": 0,
+    "x": 100,
+    "y": 80,
+    "width": 300,
+    "height": 14
+  },
+  "tratamiento": {
+    "type": "text",
+    "page": 0,
+    "x": 100,
+    "y": 110,
+    "width": 400,
+    "height": 14
+  },
+  "apellido_paterno": {
+    "type": "text",
+    "page": 1,
+    "x": 100,
+    "y": 80,
+    "width": 300,
+    "height": 14
+  },
+  "especialidad": {
+    "type": "text",
+    "page": 1,
+    "x": 100,
+    "y": 110,
+    "width": 300,
+    "height": 14
+  }
+}

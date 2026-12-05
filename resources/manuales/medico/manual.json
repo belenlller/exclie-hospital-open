@@ -1,0 +1,722 @@
+{
+  "slug": "medico",
+  "titulo": "Manual del Médico especialista",
+  "subtitulo": "Expediente clínico, urgencias, interconsultas, impresos y e.firma",
+  "audiencia": "perfil",
+  "perfiles": [
+    "medico"
+  ],
+  "version": "2026-11-24",
+  "resumen": "El trabajo del médico en el sistema se concentra en el expediente de cada episodio: revisar el preoperatorio, capturar la historia clínica y las notas, dar indicaciones y dieta, pedir laboratorios, histopatología, transfusiones e interconsultas, hacer la nota de egreso e imprimir. En urgencias asigna triage y decide el ingreso. Con el módulo de firma electrónica encendido, firma los documentos con su e.firma del SAT y cada uno se verifica por QR.",
+  "flujo": {
+    "recibe_de": "De Admisión (Lista de Trabajo), de Urgencias y de Consulta Externa: cada uno crea el episodio que usted abre en Procedimientos. Si nadie registró el episodio, su bandeja está vacía; no es que el sistema falle.",
+    "entrega_a": "A enfermería (indicaciones, kárdex y dieta), al laboratorio, al Banco de Sangre y al interconsultante (solicitudes), y al paciente (impresos con folio y QR, documentos firmados y resultado por portal). Todo queda en el expediente, que es lo que sostiene al hospital ante una revisión."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Encontrar a su paciente",
+      "ruta": "Menú → Procedimientos",
+      "descripcion": "La Bandeja de Procedimientos de la izquierda es su lista de trabajo: cada renglón es un episodio de atención (hospitalización, cirugía, urgencias o consulta) de un paciente. Al elegir un renglón, a la derecha se abre el expediente completo de ese episodio, con sus pestañas.",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Procedimientos».",
+        "La bandeja abre filtrada en HOY. Si busca un episodio de otro día, cambie la fecha «Desde» y haga clic en el botón azul «Buscar Procedimientos».",
+        "También puede escribir el nombre del paciente en la caja de búsqueda de arriba: encuentra por nombre o apellidos en cualquier orden.",
+        "Con «Médico responsable» y «Estado» acota la lista; la bandeja muestra los episodios donde usted es el médico responsable.",
+        "Haga clic en el renglón del paciente. El expediente se abre a la derecha, con sus datos arriba y la fila de pestañas debajo.",
+        "Para moverse entre pestañas use las flechas ‹ › de los extremos de la fila."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece ningún paciente.",
+          "solucion": "Casi siempre es la fecha: la bandeja abre en hoy. Amplíe «Desde» y vuelva a buscar. Si aun así no está, Admisión todavía no registra el episodio en la Lista de Trabajo."
+        },
+        {
+          "problema": "Veo al paciente en la Lista de Trabajo pero no en mi bandeja.",
+          "solucion": "La bandeja muestra lo que tiene asignado como médico responsable. Pida a Admisión que lo asigne a su nombre en el episodio."
+        },
+        {
+          "problema": "Arriba aparece un aviso amarillo de «Preoperatorio incompleto».",
+          "solucion": "No es un bloqueo: le dice qué falta (laboratorios, consentimiento, valoración preanestésica). Complételo o pida que lo completen antes de la cirugía."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Técnica, hallazgos y diagnóstico del procedimiento",
+      "ruta": "Procedimientos → expediente → pestaña «Diagnóstico»",
+      "descripcion": "En «Diagnóstico» se captura la técnica, los hallazgos, la impresión diagnóstica y los diagnósticos CIE-10 / CIE-11 del procedimiento. Puede escribir o dictar, y usar plantillas. El reporte aprobado es el que después se entrega al paciente.",
+      "pasos": [
+        "En el expediente, abra la pestaña «Diagnóstico».",
+        "Si hay una plantilla que le sirva, elíjala en «Plantilla» y haga clic en «Cargar».",
+        "Escriba la técnica en «Técnica / Procedimiento».",
+        "Escriba los hallazgos. Para dictar, haga clic en «Dictar» a la derecha y hable con normalidad; revise siempre lo transcrito.",
+        "Escriba la «Impresión diagnóstica» y agregue los diagnósticos CIE-10 / CIE-11.",
+        "Haga clic en «Guardar Borrador». Cuando esté completo, haga clic en «Aprobar Reporte».",
+        "Con «Ver PDF de Reporte» revisa el documento tal como sale impreso. Si va a repetir el texto seguido, use «Guardar como plantilla»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El dictado transcribió mal un término.",
+          "solucion": "Corríjalo a mano antes de guardar. El dictado ahorra tiempo, no revisa: lo que quede escrito es lo que usted aprueba."
+        },
+        {
+          "problema": "No veo el botón «Aprobar Reporte».",
+          "solucion": "Aparece cuando ya hay un borrador guardado. Haga clic primero en «Guardar Borrador»."
+        },
+        {
+          "problema": "Recepción dice que no puede entregar el resultado.",
+          "solucion": "Solo se entrega un reporte aprobado. Revise que haya hecho clic en «Aprobar Reporte»."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Historia clínica y nota de ingreso",
+      "ruta": "Procedimientos → expediente → pestaña «Nota de ingreso»",
+      "descripcion": "La historia clínica estructurada (datos generales, antecedentes heredofamiliares, personales patológicos y no patológicos, padecimiento actual y exploración física) vive en la pestaña «Nota de ingreso», junto con la nota de ingreso del episodio. Una nota finalizada es inmutable (NOM-004).",
+      "pasos": [
+        "Abra la pestaña «Nota de ingreso» del episodio.",
+        "Despliegue «Historia clínica», revise la fecha de elaboración y llene las secciones. Puede imprimirla con su botón «Imprimir».",
+        "Baje a la nota de ingreso, escríbala (o díctela) y haga clic en «Guardar».",
+        "Cuando esté completa, haga clic en «Finalizar (inmutable)»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito corregir una nota ya finalizada.",
+          "solucion": "No se edita: al guardar de nuevo, el sistema crea una nueva versión y conserva la anterior. Así lo exige la NOM-004."
+        },
+        {
+          "problema": "El botón «Guardar» está apagado.",
+          "solucion": "La nota está vacía o su perfil no tiene permiso para escribir notas. Si ya escribió y sigue apagado, avise al administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Nota preoperatoria",
+      "ruta": "Procedimientos → expediente → pestaña «Preoperatoria»",
+      "descripcion": "La nota preoperatoria registra el tipo de cirugía (programada o urgencia), los signos vitales, el diagnóstico, el plan quirúrgico, el tipo de intervención y el riesgo quirúrgico, antes de entrar a quirófano.",
+      "pasos": [
+        "Abra la pestaña «Preoperatoria».",
+        "Marque si la cirugía es programada o de urgencia y capture los signos vitales.",
+        "Escriba el diagnóstico, el plan quirúrgico y el tipo de intervención; puede usar «Dictar».",
+        "Capture el riesgo quirúrgico y haga clic en «Guardar».",
+        "Cuando esté completa, haga clic en «Finalizar (inmutable)»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El aviso de «Preoperatorio incompleto» sigue apareciendo.",
+          "solucion": "Lea lo que dice: suele faltar un laboratorio, el consentimiento o la valoración preanestésica, no la nota."
+        },
+        {
+          "problema": "Me equivoqué en una nota finalizada.",
+          "solucion": "Guarde de nuevo con la corrección: queda como nueva versión y la anterior se conserva."
+        }
+      ]
+    },
+    {
+      "id": "cap-12",
+      "titulo": "Notas de evolución e indicaciones médicas",
+      "ruta": "Procedimientos → expediente → pestaña «Evoluciones»",
+      "descripcion": "En «Evoluciones» se escribe cada nota de evolución (signos vitales, evolución y cuadro clínico, resultados relevantes, diagnósticos y tratamiento). Ahí mismo está la «Hoja de indicaciones médicas»: cada indicación que registra le llega a enfermería, que marca «Enterado» y «Aplicada» con su nombre y la hora.",
+      "pasos": [
+        "Abra la pestaña «Evoluciones».",
+        "En «Nueva nota de evolución» capture los signos vitales y escriba la evolución, los resultados relevantes, los diagnósticos y el tratamiento. Guarde.",
+        "Baje a «Hoja de indicaciones médicas», escriba la indicación y haga clic en «Registrar indicación».",
+        "Debajo de cada indicación verá quién la marcó «Enterado» y «Aplicado», con la hora.",
+        "Para cambiar una indicación, use «Suspender» y registre una nueva: una indicación registrada no se edita."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Enfermería dice que no ve mi indicación.",
+          "solucion": "Revise que haya hecho clic en «Registrar indicación»: si solo la escribió, no se guardó."
+        },
+        {
+          "problema": "Quiero corregir una indicación ya registrada.",
+          "solucion": "Suspéndala con «Suspender» y registre la correcta. Queda firmada con su nombre y no se edita."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Hoja de indicaciones: soluciones, medicamentos e indicaciones al alta",
+      "ruta": "Procedimientos → expediente → pestaña «Indicaciones»",
+      "descripcion": "La hoja de indicaciones (la receta) se arma con soluciones intravenosas y medicamentos renglón por renglón. Si es el alta, el botón «Alta» agrega las indicaciones al alta para el paciente. Al finalizar queda inmutable; un cambio es una «Nueva versión».",
+      "pasos": [
+        "Abra la pestaña «Indicaciones».",
+        "En «Nueva hoja de indicaciones», agregue las soluciones con «Agregar solución» (solución, volumen, tiempo, velocidad y aditivos).",
+        "Agregue los medicamentos. Para un medicamento controlado, elija el producto del catálogo: es obligatorio.",
+        "Si es la receta de egreso, haga clic en «Alta» y llene las indicaciones al alta.",
+        "Haga clic en «Finalizar». La hoja aparece a la derecha, en «Hojas de indicaciones del estudio».",
+        "Imprímala desde «Imprimir» de arriba del expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito cambiar una hoja finalizada.",
+          "solucion": "Use «Nueva versión» en la hoja de la derecha. La anterior se conserva."
+        },
+        {
+          "problema": "El botón «Finalizar» no se activa.",
+          "solucion": "Falta un dato obligatorio, o un medicamento controlado no está elegido del catálogo."
+        },
+        {
+          "problema": "La receta controlada no aparece en el Libro de controlados.",
+          "solucion": "El asiento se crea al finalizar. Revise que la hoja diga «Finalizada»."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Consentimientos informados",
+      "ruta": "Procedimientos → expediente → pestaña «Consentimientos»",
+      "descripcion": "Los consentimientos (procedimiento, anestesia, ingreso hospitalario) se generan con el texto oficial del hospital, que vive en «Doc. Legales». Al generarlo, el texto se COPIA al consentimiento del paciente: si después cambia la plantilla, los ya generados no cambian. Nace «Pendiente de firma».",
+      "pasos": [
+        "Abra la pestaña «Consentimientos». A la izquierda verá los que ya tiene el episodio y su estado.",
+        "A la derecha, en «Generar consentimiento», elija el tipo. El texto del hospital se carga solo.",
+        "Capture quién otorga el consentimiento, si el procedimiento es electivo o urgente, el diagnóstico previo, el procedimiento proyectado, los riesgos más frecuentes, los beneficios y las alternativas.",
+        "Haga clic en «Generar (pendiente de firma)».",
+        "Imprímalo con «Imprimir consentimientos», fírmelo con el paciente y los testigos, y regístrelo con «Marcar firmado»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El texto del consentimiento tiene un error.",
+          "solucion": "No lo corrija en el del paciente. Avise al administrador para que corrija la plantilla en «Doc. Legales»; los siguientes saldrán bien."
+        },
+        {
+          "problema": "El preoperatorio sigue incompleto aunque ya firmó el paciente.",
+          "solucion": "Falta registrar la firma: haga clic en «Marcar firmado» en el consentimiento."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Anestesia: valoración preanestésica y hoja trans-operatoria",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia»",
+      "descripcion": "Para el anestesiólogo. La pestaña tiene la VALORACIÓN PREANESTÉSICA (ASA, Mallampati, ayuno, Caprini, técnica, medicación y plan), la HOJA TRANS-OPERATORIA (monitoreo, signos y ventilación cada 5 minutos, fármacos, soluciones y hemocomponentes) y la RECUPERACIÓN POST-ANESTÉSICA (UCPA) con el Aldrete por intervalos. La gráfica de signos sale en el impreso.",
+      "pasos": [
+        "Abra la pestaña «Anestesia» y llene la valoración preanestésica: el aviso de preoperatorio la toma en cuenta.",
+        "En la hoja trans-operatoria capture el monitoreo pre-inducción y la técnica anestésica.",
+        "Durante la cirugía, use «Toma +5 min» para agregar cada renglón de signos y ventilación.",
+        "Capture fármacos, cristaloides, coloides, hemocomponentes y egresos.",
+        "En «Recuperación post-anestésica (UCPA)» registre el Aldrete por intervalo; enfermería cierra con «Guardar recuperación».",
+        "El impreso sale desde «Imprimir» → hoja de anestesia."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El aviso de «Preoperatorio incompleto» no se quita.",
+          "solucion": "La valoración preanestésica cuenta cuando tiene plan anestésico capturado. Revise ese campo."
+        },
+        {
+          "problema": "No encuentro dónde agregar la siguiente toma.",
+          "solucion": "Use el botón «Toma +5 min» de la hoja trans-operatoria: agrega un renglón a la hora actual, redondeada a 5 minutos."
+        }
+      ]
+    },
+    {
+      "id": "cap-13",
+      "titulo": "Nota quirúrgica",
+      "ruta": "Procedimientos → expediente → pestaña «Notas Qx»",
+      "descripcion": "La nota quirúrgica (postoperatoria) toma el equipo de AgendaQX (cirujano, ayudantes, anestesiólogo, instrumentista y circulante) y se completa con los diagnósticos pre y postoperatorio, la operación planeada y la realizada. El tiempo quirúrgico se calcula de los tiempos trans-operatorios que registra enfermería.",
+      "pasos": [
+        "Abra la pestaña «Notas Qx».",
+        "Revise el «Equipo Quirúrgico». Viene heredado de AgendaQX; corríjalo solo si cambió.",
+        "Capture el diagnóstico preoperatorio y el postoperatorio, la operación planeada y la realizada.",
+        "Complete el resto de la nota y guárdela; al terminar, finalícela."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Aparece «Hay una nota quirúrgica sin guardar».",
+          "solucion": "Es un borrador que quedó en su navegador. Haga clic en «Recuperar» para seguir o en «Descartar»."
+        },
+        {
+          "problema": "El tiempo quirúrgico no se calcula.",
+          "solucion": "Faltan las horas de incisión y cierre en el registro trans-operatorio de enfermería. Pídalas o capture el tiempo a mano."
+        }
+      ]
+    },
+    {
+      "id": "cap-14",
+      "titulo": "Laboratorios: solicitud y resultados",
+      "ruta": "Procedimientos → expediente → pestaña «Laboratorios»",
+      "descripcion": "Arriba está el checklist preoperatorio (NOM-026) en verde o ámbar. Debajo se pide una «Nueva solicitud de estudios» marcando los exámenes. Cuando llegan los resultados, cada analito se ve con su valor, su referencia y la marca de valor anormal. Un resultado de laboratorio externo se anexa como PDF o imagen.",
+      "pasos": [
+        "Abra la pestaña «Laboratorios» y revise el checklist preoperatorio.",
+        "En «Nueva solicitud de estudios» marque los exámenes; agregue indicaciones para el paciente o el laboratorio si hace falta.",
+        "Haga clic en «Crear solicitud». La solicitud aparece abajo y se imprime con su botón.",
+        "Cuando el laboratorio capture los resultados, aparecen en la solicitud. Los valores fuera de referencia se marcan como anormales.",
+        "Si el paciente trae un resultado de laboratorio externo, súbalo como PDF o imagen en esa misma solicitud."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo el resultado.",
+          "solucion": "El laboratorio aún no lo captura. El reporte con banderas lo imprime el laboratorio desde «Capturar resultados de laboratorio»."
+        },
+        {
+          "problema": "Pedí un estudio por error.",
+          "solucion": "Haga la solicitud correcta y avise al laboratorio. Borrar una solicitud requiere permiso de eliminar: pídalo al administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-15",
+      "titulo": "Histopatología",
+      "ruta": "Procedimientos → expediente → pestaña «Histopatología»",
+      "descripcion": "Aquí se solicita el estudio histopatológico de una pieza: médico patólogo, espécimen, tipo de estudio, fecha de toma y diagnóstico clínico. Cada solicitud lleva folio y sale con su etiqueta de muestra.",
+      "pasos": [
+        "Abra la pestaña «Histopatología».",
+        "Elija o escriba el médico patólogo y describa el espécimen o pieza.",
+        "Elija el tipo de estudio, la fecha de toma, el diagnóstico clínico y sus observaciones.",
+        "Haga clic en «Registrar solicitud».",
+        "En la solicitud registrada imprima la «Solicitud» y la «Etiqueta de muestra» para el frasco."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El patólogo no aparece en la lista.",
+          "solucion": "Escriba su nombre. Para que quede en el directorio, pida al administrador que lo dé de alta en Catálogos → Patólogos."
+        },
+        {
+          "problema": "La etiqueta sale sin datos.",
+          "solucion": "Revise que la solicitud esté registrada; la etiqueta sale de la solicitud guardada."
+        }
+      ]
+    },
+    {
+      "id": "cap-16",
+      "titulo": "Archivos del expediente",
+      "ruta": "Procedimientos → expediente → pestaña «Archivos»",
+      "descripcion": "Para anexar documentos al expediente del paciente: estudios externos, laboratorios en PDF, imágenes. Lo que se anexa aquí se ve en todos los episodios del paciente.",
+      "pasos": [
+        "Abra la pestaña «Archivos».",
+        "Elija el tipo y escriba un título claro (por ejemplo «Biometría hemática 14/07/2026»).",
+        "Elija el archivo: PDF, JPG, PNG, WebP o DICOM, de hasta 25 MB.",
+        "Haga clic en «Anexar archivo». Aparece en la lista «Archivos del paciente»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El archivo no sube.",
+          "solucion": "Revise el tamaño (máximo 25 MB) y el formato. Una foto del celular muy pesada conviene reducirla o pasarla a PDF."
+        },
+        {
+          "problema": "Anexé el archivo al paciente equivocado.",
+          "solucion": "Avise al administrador de inmediato: es información clínica de otra persona."
+        }
+      ]
+    },
+    {
+      "id": "cap-17",
+      "titulo": "Indicar la dieta del episodio",
+      "ruta": "Procedimientos → expediente → pestaña «Dieta»",
+      "descripcion": "La dieta es una orden médica: indicarla o cambiarla genera una orden nueva con folio, y la anterior queda en el historial (NOM-004). La cocina la recibe en la lista de cocina del módulo «Dietas».",
+      "pasos": [
+        "Abra la pestaña «Dieta».",
+        "Elija la dieta del catálogo del hospital. Sus indicaciones sugeridas se precargan.",
+        "Escriba las restricciones (por ejemplo «sin irritantes, sin lácteos») y las indicaciones a cocina o al paciente.",
+        "Haga clic en «Registrar orden de dieta». La orden aparece debajo con su folio."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La dieta que necesito no está en la lista.",
+          "solucion": "El catálogo de dietas lo mantiene el hospital en el módulo «Dietas». Pida que la agreguen."
+        },
+        {
+          "problema": "Quiero corregir la dieta.",
+          "solucion": "Registre una orden nueva: la anterior se cierra y queda en el historial."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Nota de egreso",
+      "ruta": "Procedimientos → expediente → pestaña «Nota de egreso»",
+      "descripcion": "La nota de egreso (NOM-004) resume la estancia: planificación del alta, motivo y estado del egreso, diagnósticos finales, evolución, manejo, pendientes, plan y datos de alarma. Si el paciente pasó por recuperación, el impreso toma el Aldrete de SALIDA que registró enfermería.",
+      "pasos": [
+        "Abra la pestaña «Nota de egreso».",
+        "Marque lo que el paciente requiere al alta y el motivo y estado del egreso.",
+        "Escriba los diagnósticos finales, el resumen de la evolución, el plan y los datos de alarma.",
+        "Haga clic en «Guardar» y luego en «Finalizar (inmutable)».",
+        "Imprímala desde «Imprimir» → Nota de egreso / alta."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El impreso no trae el Aldrete.",
+          "solucion": "Enfermería aún no cierra la recuperación. Pídales que la autoricen."
+        },
+        {
+          "problema": "Debo agregar algo a una nota de egreso finalizada.",
+          "solucion": "Guarde de nuevo: se crea una nueva versión y la anterior se conserva."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Imprimir del expediente",
+      "ruta": "Procedimientos → expediente → botón «Imprimir» de arriba",
+      "descripcion": "Un solo menú da todos los impresos del expediente: ficha de identificación, hoja de ingreso, historia clínica, notas, hoja de anestesia, cirugía segura, indicaciones, kárdex, notas de enfermería y más. Todos salen con el membrete del hospital, su folio y su código QR de verificación. El encabezado nombra como médico tratante a quien realiza el procedimiento.",
+      "pasos": [
+        "En el expediente, haga clic en el botón «Imprimir» de arriba (el del icono de impresora).",
+        "Se despliega la lista de documentos. Elija el que necesita.",
+        "El documento abre listo para imprimir o guardar como PDF: use el botón azul «Imprimir» de arriba a la derecha.",
+        "Las recetas de medicamento controlado se imprimen siempre: su registro es obligatorio."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El impreso sale sin datos del hospital.",
+          "solucion": "Avise al administrador: la identidad se toma de Configuración, y si algo falta ahí, falta en todos los impresos."
+        },
+        {
+          "problema": "Falta mi firma.",
+          "solucion": "La firma digitalizada se carga una vez en su expediente de Menú → Médicos. Pídalo al administrador."
+        },
+        {
+          "problema": "El impreso dice «A QUIEN CORRESPONDA».",
+          "solucion": "El episodio no tiene médico asignado. Asigne el cirujano en AgendaQX o el médico en la Lista de Trabajo y genere de nuevo."
+        }
+      ]
+    },
+    {
+      "id": "cap-18",
+      "titulo": "El folio y el código QR de cada impreso",
+      "ruta": "Pie de cualquier impreso del expediente",
+      "descripcion": "Cada impreso lleva al pie un folio de verificación y un código QR. Quien recibe el papel (otro hospital, una aseguradora, una farmacia) escanea el QR y confirma que el documento existe, qué es y cuándo se emitió. Por privacidad, esa página no muestra datos del paciente.",
+      "pasos": [
+        "Al final de cada impreso verá el texto «Verificación», el folio (por ejemplo RK5Y-WR46-FB85) y el código QR.",
+        "Para comprobar un documento, escanee el QR con la cámara del celular o abra la dirección que indica.",
+        "La página muestra el folio, el tipo de documento, la fecha de emisión y una huella del contenido.",
+        "Si alguien le presenta un papel cuyo folio no existe, no es un documento emitido por el sistema."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El QR no abre nada.",
+          "solucion": "Revise que el celular tenga internet. La página de verificación es pública y no pide usuario."
+        },
+        {
+          "problema": "Quieren ver el contenido completo al escanear.",
+          "solucion": "La verificación no muestra datos clínicos a propósito (LFPDPPP). El contenido se pide al hospital."
+        }
+      ]
+    },
+    {
+      "id": "cap-19",
+      "titulo": "Urgencias: tablero y triage",
+      "ruta": "Menú → Urgencias",
+      "descripcion": "El tablero de Urgencias muestra las llegadas del día ordenadas por prioridad clínica, con el triage de 5 niveles (N1 rojo atención inmediata, N2 naranja hasta 10 minutos, N3 amarillo hasta 60 minutos, N4 y N5 menos urgentes), los signos vitales y el estado de cada paciente.",
+      "pasos": [
+        "En el menú, haga clic en «Urgencias». Arriba ve cuántos están en espera, en atención, críticos y llegadas de hoy.",
+        "Si un paciente dice «Asignar triage», haga clic en «Triage» de su renglón.",
+        "Elija el nivel de urgencia, capture los signos vitales (T/A, FC, FR, temperatura y SpO₂) y las observaciones, y registre el triage.",
+        "Haga clic en «Atender» cuando lo pase a valoración.",
+        "Con el icono de impresora sale la Hoja de Urgencias."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente no aparece para registrarlo.",
+          "solucion": "La llegada la registra Admisión con «Registrar llegada»; si el paciente es nuevo, primero se da de alta en Pacientes."
+        },
+        {
+          "problema": "Asigné un nivel equivocado.",
+          "solucion": "Vuelva a hacer clic en «Triage» y registre el correcto: la fila se reordena sola."
+        }
+      ]
+    },
+    {
+      "id": "cap-20",
+      "titulo": "Hospitalizar desde Urgencias",
+      "ruta": "Menú → Urgencias → botón «Ingresar» del renglón",
+      "descripcion": "Cuando el paciente se queda, «Ingresar» crea su episodio de hospitalización (un procedimiento nuevo en la Lista de Trabajo) y, si lo elige, le asigna una cama o sillón disponible. Si se va a casa, use «Alta».",
+      "pasos": [
+        "En el renglón del paciente en atención, haga clic en «Ingresar».",
+        "En «Cama / sillón (opcional)» elija una cama disponible, o deje «Sin asignar cama por ahora».",
+        "Haga clic en «Confirmar ingreso». El sistema crea el episodio y le avisa su número.",
+        "Desde ese momento el paciente aparece en Procedimientos: ahí se escriben las notas, indicaciones y todo el expediente.",
+        "Si no se hospitaliza, use «Alta» en su renglón."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece la cama que quiero.",
+          "solucion": "Solo se listan camas disponibles. Si está ocupada o en limpieza, asígnela después desde la pestaña «Enfermería» del expediente."
+        },
+        {
+          "problema": "Ingresé al paciente equivocado.",
+          "solucion": "Avise al administrador de inmediato para cancelar el episodio; no escriba notas en él."
+        }
+      ]
+    },
+    {
+      "id": "cap-21",
+      "titulo": "Interconsultas: la bandeja",
+      "ruta": "Menú → Interconsultas",
+      "descripcion": "Una sola bandeja para las interconsultas de urgencias, hospitalización y consulta externa: todas cuelgan del episodio del paciente. Muestra especialidad, prioridad, estado, quién solicitó, quién atiende y el tiempo transcurrido.",
+      "pasos": [
+        "En el menú, haga clic en «Interconsultas». Arriba ve las abiertas, las urgentes, las que están en atención y las respondidas hoy.",
+        "Para pedir una, haga clic en «Solicitar interconsulta»: elija el episodio, la especialidad, la prioridad, la pregunta clínica y un resumen. Puede dirigirla a un médico o dejarla en la bandeja de la especialidad.",
+        "Si a usted le toca, haga clic en «Atender»: queda a su nombre.",
+        "Use los filtros «Abiertas», «Respondidas», «Canceladas» y «Todas» para buscar.",
+        "El impreso sale con el icono «Imprimir ITC»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro el episodio al solicitar.",
+          "solucion": "La interconsulta cuelga de un episodio abierto. Si el paciente no tiene episodio, pida a Admisión que lo registre."
+        },
+        {
+          "problema": "Se pidió por error.",
+          "solucion": "Use «Cancelar» y escriba el motivo; queda registrado."
+        }
+      ]
+    },
+    {
+      "id": "cap-22",
+      "titulo": "Responder una interconsulta",
+      "ruta": "Menú → Interconsultas → botón «Responder» del renglón",
+      "descripcion": "La respuesta se sella como nota de interconsulta en el expediente (NOM-004): una vez sellada no se edita.",
+      "pasos": [
+        "En el renglón, haga clic en «Responder».",
+        "Escriba los «Hallazgos y valoración».",
+        "Escriba la impresión diagnóstica (opcional) y las «Recomendaciones / plan sugerido».",
+        "Haga clic en «Sellar respuesta». El médico que la pidió la ve en el expediente del paciente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Me equivoqué en la respuesta sellada.",
+          "solucion": "No se edita: escriba una nota de evolución que aclare."
+        },
+        {
+          "problema": "El botón «Sellar respuesta» está apagado.",
+          "solucion": "Faltan los hallazgos o las recomendaciones."
+        }
+      ]
+    },
+    {
+      "id": "cap-23",
+      "titulo": "Solicitar una transfusión al Banco de Sangre",
+      "ruta": "Menú → Banco de Sangre → botón «Nueva solicitud»",
+      "descripcion": "El Banco de Sangre muestra el inventario disponible por hemocomponente y grupo, las solicitudes de transfusión y las unidades con su caducidad. La solicitud la hace el médico; el banco reserva las unidades que caducan primero.",
+      "pasos": [
+        "En el menú, haga clic en «Banco de Sangre» y revise la tabla de disponibles por grupo.",
+        "Haga clic en el botón azul «Nueva solicitud».",
+        "Elija el paciente, el componente, el grupo y Rh, el número de unidades y la urgencia.",
+        "Escriba la indicación clínica (por ejemplo «Anemia aguda posquirúrgica, Hb 6.8 g/dL»).",
+        "Registre la solicitud. Aparece en «Solicitudes de transfusión»; imprímala con su icono."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No hay unidades del grupo que necesito.",
+          "solucion": "Comuníquese con el Banco de Sangre: la solicitud queda registrada aunque no haya existencia."
+        },
+        {
+          "problema": "La solicitud ya no se necesita.",
+          "solucion": "Use «Cancelar» en su renglón."
+        }
+      ]
+    },
+    {
+      "id": "cap-24",
+      "titulo": "El censo de dietas por cama",
+      "ruta": "Menú → Dietas",
+      "descripcion": "El censo muestra cada cama ocupada con su dieta activa, sus restricciones y desde cuándo. Desde aquí también se asigna o cambia la dieta de un paciente, sin entrar a su expediente.",
+      "pasos": [
+        "En el menú, haga clic en «Dietas». Arriba ve camas ocupadas, con dieta, sin dieta y en ayuno.",
+        "En el renglón del paciente haga clic en «Cambiar» (o «Asignar dieta» si no tiene).",
+        "Elija la dieta, escriba restricciones e indicaciones a cocina, y haga clic en «Guardar orden».",
+        "La orden nueva aparece en «Órdenes de dieta recientes» con su folio DIE-; la cocina la ve en la «Lista de cocina»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El paciente no aparece en el censo.",
+          "solucion": "El censo lista camas ocupadas. Si no tiene cama asignada, asígnela en la pestaña «Enfermería» de su expediente."
+        },
+        {
+          "problema": "Cambié la dieta equivocada.",
+          "solucion": "Registre otra orden con la dieta correcta: la anterior queda en el historial."
+        }
+      ]
+    },
+    {
+      "id": "cap-25",
+      "titulo": "e.firma: dónde se configura",
+      "ruta": "Menú → Configuración → «Mi cuenta» → «Abrir e.firma»",
+      "descripcion": "Con su e.firma del SAT usted firma recetas, notas, solicitudes y consentimientos: cada documento lleva folio, sello y un QR que farmacias, laboratorios y otros hospitales verifican en línea. El módulo viene APAGADO: lo enciende el administrador en Configuración → Módulos del sistema → «Firma electrónica (e.firma del SAT)». Mientras esté apagado, no verá esta opción.",
+      "pasos": [
+        "En el menú, haga clic en «Configuración» y luego en la pestaña «Mi cuenta».",
+        "En el recuadro «Mi e.firma y datos profesionales», haga clic en «Abrir e.firma».",
+        "Se abre la pantalla «Mi e.firma» con tres pasos: datos profesionales, la e.firma del SAT y firmar durante la jornada."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo «Mi e.firma y datos profesionales».",
+          "solucion": "El módulo está apagado o su usuario no es de médico. Pídale al administrador que lo encienda en Módulos del sistema."
+        },
+        {
+          "problema": "No tengo e.firma vigente.",
+          "solucion": "Se tramita o renueva en el SAT. Sin una e.firma vigente puede seguir trabajando, pero no firmar con ella."
+        }
+      ]
+    },
+    {
+      "id": "cap-26",
+      "titulo": "e.firma: datos profesionales y subir su certificado",
+      "ruta": "Configuración → Mi cuenta → Abrir e.firma → pasos 1 y 2",
+      "descripcion": "El RFC de sus datos profesionales debe ser el mismo de su e.firma. La contraseña solo se usa para comprobar que la llave abre: no se guarda. La llave se guarda cifrada bajo custodia del hospital; nadie puede firmar sin su contraseña.",
+      "pasos": [
+        "En «1. Datos profesionales» capture su cédula profesional, RFC, la institución que expidió el título, su especialidad y cédula de especialidad. Haga clic en «Guardar datos».",
+        "En «2. e.firma del SAT», en «Certificado (.cer)» elija su archivo .cer, y en «Llave privada (.key)» su archivo .key, tal como se los dio el SAT.",
+        "Escriba la contraseña de su e.firma.",
+        "Lea y marque la casilla de custodia de su e.firma cifrada.",
+        "Haga clic en «Validar y guardar». Si todo es correcto, el recuadro dice «Lista para firmar» con su RFC y vigencia."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice que el RFC no coincide.",
+          "solucion": "El RFC de sus datos profesionales debe ser el de su e.firma. Corríjalo en el paso 1, guarde y vuelva a subir."
+        },
+        {
+          "problema": "Dice que la e.firma no está vigente.",
+          "solucion": "Su certificado venció. Renuévelo en el SAT y suba el nuevo."
+        },
+        {
+          "problema": "Subí el certificado de facturación (CSD).",
+          "solucion": "Ese no sirve para firmar documentos clínicos: se necesita la e.firma (FIEL). Suba el .cer y .key de su e.firma."
+        }
+      ]
+    },
+    {
+      "id": "cap-27",
+      "titulo": "e.firma: desbloquear para firmar durante la jornada",
+      "ruta": "Configuración → Mi cuenta → Abrir e.firma → paso 3",
+      "descripcion": "Para no teclear la contraseña en cada documento, se desbloquea una vez y firma durante 12 horas desde ese navegador. Se cierra al salir de sesión o con «Bloquear ahora».",
+      "pasos": [
+        "En «3. Firmar durante la jornada», escriba la contraseña de su e.firma.",
+        "Haga clic en «Desbloquear». Verá hasta qué hora queda desbloqueada.",
+        "Al terminar su turno, o si deja la computadora, haga clic en «Bloquear ahora».",
+        "También puede desbloquear desde la ventana «Firmados» del expediente, cuando se la pida."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice que la contraseña es incorrecta.",
+          "solucion": "Es la contraseña de su e.firma del SAT, no la del sistema. Tras varios intentos fallidos se bloquea un rato por seguridad."
+        },
+        {
+          "problema": "Me pide la contraseña otra vez.",
+          "solucion": "Pasaron las 12 horas, cerró sesión o cambió de navegador. Vuelva a desbloquear."
+        }
+      ]
+    },
+    {
+      "id": "cap-31",
+      "titulo": "e.firma en la demostración: el ejemplo y cómo escanear el QR",
+      "ruta": "Pacientes → Mariana Demo Quirúrgico → «Firmados»  ·  Configuración → e.firma",
+      "descripcion": "En la demostración la firma electrónica ya viene encendida y con ejemplos: el médico de la demostración (acceso rápido «Médico») tiene cargado un certificado de DEMOSTRACIÓN, ficticio y sin validez legal, y la paciente insignia Mariana Demo Quirúrgico tiene firmados su receta de egreso, su nota de egreso, la solicitud de laboratorio, el consentimiento y una constancia. Cada documento lleva folio, sello y un código QR que abre su página de verificación. Todo lo emitido en la demostración lleva la banda «DOCUMENTO DE DEMOSTRACIÓN — SIN VALIDEZ LEGAL» y la verificación dice «Estado: Demostración», nunca «auténtico».",
+      "pasos": [
+        "Entre con el acceso rápido «Médico», abra «Pacientes», busque «Mariana Demo Quirúrgico» y haga clic en «Firmados», arriba a la derecha de la ficha.",
+        "En la lista «Emitidos», haga clic en «Ver / imprimir» del documento que quiera ver: sale sobre el membrete con la banda roja de demostración y, al pie, el QR, el certificado, la huella SHA-256 y el sello.",
+        "Para escanear: apunte la cámara del celular al QR del pie del documento (impreso o en pantalla) y abra el enlace. La página muestra el médico, la cédula, el establecimiento, las iniciales de la paciente y el estado «Demostración».",
+        "Ejemplo directo de la receta de egreso: https://hospital.example.com/v/DemoEjemploRecetaEgresoGeneral00 (también NotaEgreso, SolicitudLab, Consentimiento y Constancia con la misma forma de dirección).",
+        "Para firmar usted mismo: en «Configuración → e.firma» el recuadro rojo muestra la contraseña de demostración; desbloquee y use «Firmar» desde el botón «Firmados» de Procedimientos.",
+        "Los ejemplos sembrados no se pueden cancelar, para que el siguiente visitante los vea igual."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el botón «Firmados».",
+          "solucion": "El módulo de firma está apagado o la base ya está en modo real (Configuración → Módulos del sistema)."
+        },
+        {
+          "problema": "El QR abre una página «no encontrada».",
+          "solucion": "Verifique que la dirección sea la de su instalación y que los ejemplos de demostración ya se sembraron."
+        },
+        {
+          "problema": "La verificación dice «Demostración» en lugar de «auténtico».",
+          "solucion": "Es lo correcto: un documento de demostración nunca debe pasar por real."
+        }
+      ]
+    },
+    {
+      "id": "cap-32",
+      "titulo": "e.firma: qué datos requerirá la instalación real",
+      "ruta": "Configuración → e.firma (recuadro rojo de demostración)",
+      "descripcion": "La demostración no pide datos reales: usa un certificado ficticio y deja rotulado lo que falta con «[se requiere en la instalación real]». Para firmar con validez legal la instalación del hospital requiere: e.firma vigente del médico (SAT), CLUES y domicilio del establecimiento, y la llave de custodia en un servicio de llaves administrado (KMS). Cuando el hospital declara que la base ya tiene datos reales (ajuste «clinic_live»), el modo demostración se apaga solo: el certificado de demostración deja de servir y vuelven a exigirse todos los datos.",
+      "pasos": [
+        "Cada médico: su e.firma (FIEL) vigente del SAT (.cer, .key y contraseña), cédula profesional, institución que expidió el título y, si es especialista, cédula de especialidad.",
+        "El hospital: CLUES y domicilio del establecimiento capturados en Facturación → Emisor (salen en cada documento firmado).",
+        "Sistemas: la llave de custodia en Cloud KMS (variable SIGNING_KMS_KEY) con permiso solo para la cuenta del servicio.",
+        "Opcional: constancia de conservación NOM-151 con un prestador de servicios de certificación (PSC) contratado."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Al subir mi e.firma real en la demostración no pasa.",
+          "solucion": "La demostración acepta e.firmas del SAT, pero no las necesita: use el certificado de demostración. No suba credenciales reales a un entorno de prueba."
+        },
+        {
+          "problema": "En la instalación real dice que falta el domicilio o la llave de custodia.",
+          "solucion": "Son requisitos legales y de seguridad: complételos antes de firmar."
+        }
+      ]
+    },
+    {
+      "id": "cap-28",
+      "titulo": "Firmar documentos: el botón «Firmados»",
+      "ruta": "Procedimientos → expediente → botón «Firmados» de arriba",
+      "descripcion": "Con el módulo encendido, el expediente muestra arriba el botón «Firmados». Ahí aparecen, en «Para firmar», los documentos FINALIZADOS del episodio: hoja de indicaciones (receta), notas de ingreso, evolución, egreso y quirúrgica, solicitudes de laboratorio y consentimientos. Las notas médicas se firman para el expediente y no se entregan al paciente; recetas, notas de egreso, solicitudes y consentimientos llevan copia para el paciente.",
+      "pasos": [
+        "Abra el expediente del paciente y haga clic en «Firmados», junto a «Imprimir».",
+        "Si su e.firma está bloqueada, escriba su contraseña y haga clic en «Desbloquear».",
+        "En «Para firmar», haga clic en «Firmar» en el documento. El sistema le da un folio (por ejemplo R-000001).",
+        "Para un informe o una constancia que no existen como nota, use «Redactar informe médico» o «Redactar constancia médica», escriba el texto y haga clic en «Firmar y emitir»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece el documento que quiero firmar.",
+          "solucion": "Solo se firman documentos finalizados. Finalice la receta o la nota primero."
+        },
+        {
+          "problema": "No veo el botón «Firmados».",
+          "solucion": "El módulo de firma electrónica está apagado. Lo enciende el administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-29",
+      "titulo": "Documentos emitidos: ver, verificar y cancelar",
+      "ruta": "Expediente → «Firmados» → sección «Emitidos»",
+      "descripcion": "Cada documento firmado aparece en «Emitidos» con su folio, su estado (Vigente o Cancelado) y quién lo firmó. Desde aquí se imprime, se abre su verificación pública y, si hace falta, se cancela con motivo: el motivo queda visible en la verificación.",
+      "pasos": [
+        "En la ventana «Firmados», baje a «Emitidos».",
+        "Haga clic en «Ver / imprimir» para abrir el documento con su sello y QR, y entréguelo al paciente si es copia para él.",
+        "Haga clic en «Verificación» para ver lo que verá quien escanee el QR.",
+        "Si un documento se emitió por error, haga clic en «Cancelar» y escriba el motivo. Para corregir, firme el documento de nuevo («Firmar de nuevo»)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Cancelé un documento por error.",
+          "solucion": "La cancelación no se revierte: firme el documento de nuevo para emitir uno vigente."
+        },
+        {
+          "problema": "El motivo de cancelación no se acepta.",
+          "solucion": "Escriba un motivo de al menos cinco letras: queda en la verificación pública."
+        }
+      ]
+    },
+    {
+      "id": "cap-30",
+      "titulo": "El documento firmado y su verificación",
+      "ruta": "Expediente → «Firmados» → «Ver / imprimir» y «Verificación»",
+      "descripcion": "El documento firmado sale con membrete, folio, la leyenda de firma electrónica, el sello y el código QR. Quien lo recibe escanea el QR y ve si es auténtico y vigente: documento, fecha, médico, cédula, especialidad, establecimiento y las iniciales del paciente. La página no muestra datos clínicos del paciente.",
+      "pasos": [
+        "Abra el documento con «Ver / imprimir» e imprímalo con el botón azul de arriba a la derecha.",
+        "Al pie verá el QR y la cadena de firma.",
+        "Para comprobarlo, escanee el QR: la página dice «Documento auténtico y vigente» o que fue cancelado.",
+        "Desde esa página se pueden descargar la cadena y el sello, y el certificado."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La farmacia dice que el QR no abre.",
+          "solucion": "Pídales que revisen su conexión. La página es pública: no pide usuario ni contraseña."
+        },
+        {
+          "problema": "La verificación dice «cancelado».",
+          "solucion": "Ese documento ya no vale. Entregue al paciente el documento vigente."
+        }
+      ]
+    }
+  ]
+}
